@@ -171,7 +171,7 @@
       if (immediate) { void back.offsetWidth; back.style.transition = ""; }
       layers[front].classList.remove("visible");
       front = 1 - front;
-      showCredit(item);
+      showCredit(item, immediate);
       schedule();
     });
   }
@@ -180,14 +180,19 @@
   var creditB  = creditEl && creditEl.querySelector("b");
   var creditS  = creditEl && creditEl.querySelector("span");
 
-  function showCredit(item) {
+  // Swap the credit at the midpoint of the image cross-fade. Updating it when
+  // the fade begins would name the incoming course while the outgoing photo is
+  // still on screen — misattributing the photograph for the length of the fade.
+  function showCredit(item, immediate) {
     if (!creditEl || typeof item === "string") return;
-    creditEl.classList.remove("visible");
-    setTimeout(function () {
+    var apply = function () {
       if (creditB) creditB.textContent = item.course || "";
       if (creditS) creditS.textContent = item.credit || "";
       creditEl.classList.add("visible");
-    }, 140);
+    };
+    if (immediate) return apply();
+    creditEl.classList.remove("visible");
+    setTimeout(apply, (FADE * 1000) / 2);
   }
 
   function schedule() {

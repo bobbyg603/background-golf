@@ -19,6 +19,11 @@
   function Slideshow(stage, items, opts) {
     opts = opts || {};
     var duration = opts.duration || 7000;
+    // Must match the .hero-layer opacity transition in style.css. The caption
+    // is swapped at the midpoint of the cross-fade, not at its start —
+    // otherwise it names the incoming course while the outgoing photo is
+    // still on screen, which misattributes the photograph for ~2 seconds.
+    var fadeMs = opts.fadeMs || 2200;
     var layers = stage.querySelectorAll(".hero-layer");
     if (!layers.length || !items.length) return;
 
@@ -56,7 +61,10 @@
         if (immediate) { void back.offsetWidth; back.style.transition = ""; }
         layers[front].classList.remove("visible");
         front = 1 - front;
-        if (opts.onShow) opts.onShow(item);
+        if (opts.onShow) {
+          if (immediate) opts.onShow(item);
+          else setTimeout(function () { opts.onShow(item); }, fadeMs / 2);
+        }
         queue();
       };
       pre.onerror = function () {          // skip a missing asset instead of stalling
@@ -70,6 +78,7 @@
       clearTimeout(timer);
       if (document.hidden || items.length < 2) return;
       timer = setTimeout(function () {
+        if (opts.onLeave) opts.onLeave();
         index = (index + 1) % items.length;
         show(index, false);
       }, duration);
@@ -91,8 +100,12 @@
     Slideshow(heroStage, HERO, {
       duration: 7000,
       onShow: function (item) {
+        if (creditEl) creditEl.classList.remove("fading");
         if (cb) cb.textContent = item.course;
         if (cs) cs.textContent = item.where;
+      },
+      onLeave: function () {
+        if (creditEl) creditEl.classList.add("fading");
       }
     });
   }

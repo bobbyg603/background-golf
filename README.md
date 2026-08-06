@@ -20,8 +20,15 @@ Grab a ZIP from the [latest release](https://github.com/bobbyg603/background-gol
 |------|-----------|----------|
 | `background-golf-16x9.zip` | 3840×2160 | Most external monitors, Windows PCs, TVs |
 | `background-golf-16x10.zip` | 3456×2234 | MacBook Pro / Air and other 16:10 displays |
+| `background-golf-ios.zip` | 1290×2796 | iPhone |
+| `background-golf-android.zip` | 1440×3120 | Android phones |
 
-Not sure? Take **16×9** — it fits the large majority of displays.
+On desktop, not sure? Take **16×9** — it fits the large majority of displays.
+
+**A note on the phone packs:** every source photograph is landscape, so the portrait versions
+are a centre crop. They look dramatic and full-bleed, but the far edges of a wide panorama are
+not in frame. Blur-fill and partial-crop alternatives were tried and looked worse — the photo
+ended up marooned in a large blurred field.
 
 ## Install
 
@@ -53,6 +60,18 @@ there is no reliable way to automate it, which is why this repo ships no install
 
 **KDE Plasma** — right-click the desktop → **Configure Desktop and Wallpaper** →
 set **Wallpaper type** to **Slideshow** → add the folder.
+
+### iPhone
+
+Save the images to Photos and put them in their own album, then
+**Settings → Wallpaper → Add New Wallpaper → Photo Shuffle**, pick the album, and set
+**Shuffle Frequency**. Photo Shuffle needs iOS 16 or later.
+
+### Android
+
+Save the images to your gallery, then **Settings → Wallpaper & style → Change wallpaper →
+My photos** (wording varies by manufacturer). Android has no built-in folder rotation; most
+launchers offer it, or a wallpaper changer app can point at the folder.
 
 ## Live wallpaper
 
@@ -167,9 +186,11 @@ add an entry to `TARGETS`:
 
 ```python
 TARGETS = {
-    "16x9":  (3840, 2160),
-    "16x10": (3456, 2234),
-    "21x9":  (5120, 2160),   # ultrawide
+    "16x9":    {"size": (3840, 2160), "style": "landscape"},
+    "16x10":   {"size": (3456, 2234), "style": "landscape"},
+    "ios":     {"size": (1290, 2796), "style": "portrait"},
+    "android": {"size": (1440, 3120), "style": "portrait"},
+    "21x9":    {"size": (5120, 2160), "style": "landscape"},   # ultrawide
 }
 ```
 

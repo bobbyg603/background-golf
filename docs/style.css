@@ -152,9 +152,21 @@ h1 {
 .btn-primary:hover { background: var(--green-hi); }
 .btn-primary em { color: #05130cad; }
 
+.cta-phone {
+  margin-top: 18px;
+  font-size: 14px; color: var(--ink-dim);
+  text-shadow: 0 1px 10px #00000080;
+}
+.cta-phone a { color: var(--ink); border-bottom: 1px solid #ffffff3d; }
+.cta-phone a:hover { text-decoration: none; border-bottom-color: var(--green); }
+.cta-phone em { font-style: normal; color: var(--ink-mut); font-size: 12.5px; }
+.cta-phone span { margin: 0 8px; color: var(--ink-mut); }
+
+.dim { color: var(--ink-mut); }
+
 .facts {
   display: flex; flex-wrap: wrap; gap: 12px 34px;
-  list-style: none; margin-top: 40px;
+  list-style: none; margin-top: 34px;
   font-size: 14px; color: var(--ink-dim);
 }
 .facts b { color: var(--ink); font-size: 17px; margin-right: 5px; }
@@ -166,7 +178,9 @@ h1 {
   text-align: left; font-size: 12px; line-height: 1.45;
   color: #ffffffb0; text-shadow: 0 1px 6px #000000a6;
   pointer-events: none;
+  transition: opacity .9s ease;
 }
+.hero-credit.fading { opacity: 0; }
 .hero-credit b { display: block; font-weight: 560; color: #fffffff0; font-size: 13px; }
 
 /* ── sections ───────────────────────────────────────── */

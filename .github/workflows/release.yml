@@ -99,11 +99,14 @@ jobs:
           |------|-----------|----------|
           | `background-golf-16x9.zip` | 3840×2160 | Most external monitors, Windows PCs, TVs |
           | `background-golf-16x10.zip` | 3456×2234 | MacBook Pro / Air and other 16:10 displays |
+          | `background-golf-ios.zip` | 1290×2796 | iPhone |
+          | `background-golf-android.zip` | 1440×3120 | Android phones |
 
-          Not sure? Take **16×9**.
+          On desktop, not sure? Take **16×9**.
 
-          Each pack contains 60 wallpapers, a `live/` folder for animated wallpaper
-          (Plash on macOS, Lively on Windows), plus `CREDITS.md` and `LICENSE`.
+          Each pack contains 60 wallpapers plus `CREDITS.md` and `LICENSE`. The desktop packs
+          also include a `live/` folder for animated wallpaper (Plash on macOS, Lively on
+          Windows). The phone packs are a centre crop of the same landscape photographs.
 
           Install instructions: <https://background.golf>
 
