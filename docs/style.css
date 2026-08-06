@@ -276,6 +276,38 @@ h3 {
 .grid figcaption b { display: block; font-size: 14.6px; font-weight: 600; }
 .grid figcaption span { font-size: 13px; color: var(--ink-mut); }
 
+/* ── phone mockups ──────────────────────────────────── */
+.phones {
+  margin-top: 36px;
+  display: flex; flex-wrap: wrap; gap: 26px;
+}
+.phone { width: 180px; }
+.phone-screen {
+  display: block; position: relative;
+  border-radius: 24px; overflow: hidden;
+  border: 2px solid #2e3d35;
+  background: #000;
+  box-shadow: 0 14px 34px #00000059;
+  transition: transform .18s ease, border-color .18s ease;
+}
+.phone-screen::after {           /* dynamic-island style pill */
+  content: ""; position: absolute; top: 9px; left: 50%;
+  transform: translateX(-50%);
+  width: 46px; height: 8px; border-radius: 99px;
+  background: #000; opacity: .82;
+}
+.phone:hover .phone-screen { transform: translateY(-4px); border-color: #43584c; }
+.phone img { display: block; width: 100%; aspect-ratio: 1290 / 2796; object-fit: cover; }
+.phone figcaption {
+  margin-top: 11px; text-align: center;
+  font-size: 13px; color: var(--ink-dim);
+}
+
+@media (max-width: 620px) {
+  .phones { gap: 16px; justify-content: center; }
+  .phone { width: 136px; }
+}
+
 /* ── footer ─────────────────────────────────────────── */
 .footer { padding: 46px 0; border-top: 1px solid var(--line); background: var(--bg-alt); }
 .footer-in {
