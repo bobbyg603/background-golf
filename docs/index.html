@@ -40,7 +40,7 @@
       <a href="#install">Install</a>
       <a href="#live">Live</a>
       <a href="#gallery">Gallery</a>
-      <a href="https://github.com/bobbyg603/background-golf" class="nav-gh">GitHub</a>
+      <a target="_blank" rel="noopener" href="https://github.com/bobbyg603/background-golf" class="nav-gh">GitHub</a>
     </div>
   </nav>
 
@@ -52,7 +52,7 @@
     </p>
 
     <div class="cta">
-      <a id="ctaMain" class="btn btn-primary" href="https://github.com/bobbyg603/background-golf/releases/latest">
+      <a target="_blank" rel="noopener" id="ctaMain" class="btn btn-primary" href="https://github.com/bobbyg603/background-golf/releases/latest">
         <span id="ctaLabel">Download wallpapers</span><em id="ctaSub">60 courses · every screen</em>
       </a>
     </div>
@@ -65,7 +65,7 @@
       <a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-16x9.zip" data-platform="linux">Linux</a> ·
       <a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-ios.zip" data-platform="ios">iPhone</a> ·
       <a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-android.zip" data-platform="android">Android</a> ·
-      <a href="https://github.com/bobbyg603/background-golf/releases/latest">all downloads</a>
+      <a target="_blank" rel="noopener" href="https://github.com/bobbyg603/background-golf/releases/latest">all downloads</a>
     </p>
 
     <ul class="facts">
@@ -107,8 +107,10 @@
       </ol>
       <p class="note">
         <b>Keep the folder images-only.</b> If you unzipped the pack, move
-        <code>CREDITS.md</code>, <code>LICENSE</code> and the <code>live</code> folder
-        elsewhere first — macOS can refuse a folder containing other files.
+        <code>CREDITS.md</code>, <code>LICENSE</code>, <code>live-wallpaper.html</code>
+        and <code>wallpapers.js</code> elsewhere first — macOS can refuse a folder
+        containing other files. Skip this if you are using the live wallpaper, which
+        needs those last two sitting with the images.
       </p>
       <p class="note">
         macOS 14 Sonoma removed the scriptable wallpaper API, so this step is manual on
@@ -134,7 +136,7 @@
       <ol class="steps">
         <li><b>KDE Plasma</b> — right-click the desktop → <b>Configure Desktop and Wallpaper</b>
             → set type to <b>Slideshow</b> → add the folder.</li>
-        <li><b>GNOME</b> — no built-in slideshow UI. <a href="https://peterlevi.com/variety/">Variety</a>
+        <li><b>GNOME</b> — no built-in slideshow UI. <a target="_blank" rel="noopener" href="https://peterlevi.com/variety/">Variety</a>
             handles rotation and points straight at a folder.</li>
         <li><b>Sway / Hyprland</b> — point <code>swaybg</code> or <code>hyprpaper</code> at the
             folder from a shell loop.</li>
@@ -176,24 +178,31 @@
     <div>
       <h2>Live wallpaper</h2>
       <p class="sub">
-        Every pack includes a <b>live</b> folder — a single page that cross-fades the whole set
-        with a slow drifting zoom. The hero at the top of this page is exactly that effect.
+        Every desktop pack includes <b>live-wallpaper.html</b> — a single page that cross-fades
+        the whole set with a slow drifting zoom. The hero at the top of this page is exactly that
+        effect.
       </p>
 
       <h3>macOS — Plash</h3>
       <ol class="steps">
-        <li>Install <a href="https://sindresorhus.com/plash">Plash</a> (free, App Store).</li>
+        <li>Install <a target="_blank" rel="noopener" href="https://sindresorhus.com/plash">Plash</a> (free, App Store).</li>
         <li>Plash menu → <b>Open URL…</b> → <b>Choose File…</b></li>
-        <li>Pick <code>live/index.html</code> from the unzipped pack.</li>
+        <li>Pick <code>live-wallpaper.html</code> from the unzipped pack.</li>
       </ol>
 
       <h3>Windows — Lively Wallpaper</h3>
       <ol class="steps">
-        <li>Install <a href="https://github.com/rocksdanister/lively">Lively Wallpaper</a>
+        <li>Install <a target="_blank" rel="noopener" href="https://github.com/rocksdanister/lively">Lively Wallpaper</a>
             (free, Microsoft Store).</li>
-        <li><b>Add Wallpaper</b> → <b>Browse</b> → select <code>live/index.html</code>.</li>
+        <li><b>Add Wallpaper</b> → <b>Browse</b> → select <code>live-wallpaper.html</code>.</li>
       </ol>
 
+      <p class="note">
+        <b>Leave it where it is.</b> <code>live-wallpaper.html</code> and
+        <code>wallpapers.js</code> have to stay in the same folder as the images. Both apps
+        give the page access to its own folder and nothing else, so a copy moved out on its
+        own has no photographs to show.
+      </p>
       <p class="note">
         <b>Battery:</b> an always-animating desktop keeps the GPU awake. The default drift is
         deliberately slow, and both apps pause it when a window covers the desktop.
@@ -283,7 +292,7 @@
   <div class="wrap narrow">
     <h2>About the photographs</h2>
     <p>
-      Every image comes from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> under a
+      Every image comes from <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/">Wikimedia Commons</a> under a
       free Creative Commons license, and every photographer is credited — in the corner of the
       image itself, and in full in <b>CREDITS.md</b>, which ships inside each download.
     </p>
@@ -308,12 +317,12 @@
     <div>
       <b class="mark-sm">background<span>.golf</span></b>
       <p>Photographs by their respective photographers, via Wikimedia Commons.
-         Built by <a href="https://x.com/bobbyg603">@bobbyg603</a>.</p>
+         Built by <a target="_blank" rel="noopener" href="https://x.com/bobbyg603">@bobbyg603</a>.</p>
     </div>
     <nav class="footer-links">
-      <a href="https://github.com/bobbyg603/background-golf">GitHub</a>
-      <a href="https://x.com/bobbyg603">X</a>
-      <a href="https://github.com/bobbyg603/background-golf/releases/latest">Download</a>
+      <a target="_blank" rel="noopener" href="https://github.com/bobbyg603/background-golf">GitHub</a>
+      <a target="_blank" rel="noopener" href="https://x.com/bobbyg603">X</a>
+      <a target="_blank" rel="noopener" href="https://github.com/bobbyg603/background-golf/releases/latest">Download</a>
     </nav>
   </div>
 </footer>

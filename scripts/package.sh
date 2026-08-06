@@ -34,10 +34,11 @@ for dir in wallpapers/*/; do
       extra="phone pack"
       ;;
     *)
-      mkdir -p "$staging/live"
-      cp live/index.html "$staging/live"/
-      # Manifest points at the images one level up from live/
-      python3 scripts/make_live_manifest.py "$staging" "$staging/live/wallpapers.js" --prefix "../" >/dev/null
+      # The live page sits beside the images, not in a subfolder. Plash and
+      # Lively only grant a wallpaper page read access to its own folder, so a
+      # page one level down can't reach the photos and renders black.
+      cp live/index.html "$staging/live-wallpaper.html"
+      python3 scripts/make_live_manifest.py "$staging" "$staging/wallpapers.js" >/dev/null
       extra="+ live page"
       ;;
   esac

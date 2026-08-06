@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """
-Write live/wallpapers.js listing the images the live wallpaper page should cycle.
+Write wallpapers.js listing the images the live wallpaper page should cycle.
 
-    python3 scripts/make_live_manifest.py <image-dir> <output-js> [--prefix ../]
+    python3 scripts/make_live_manifest.py <image-dir> <output-js>
+
+Only bare filenames are written. The page ships in the same folder as the
+images and resolves them relative to itself, because Plash and Lively give a
+wallpaper page read access to its own folder and nothing above it.
 
 A plain .js file is used rather than JSON on purpose: the page has to run from
 file:// inside Plash and Lively, where fetch() of a local JSON file is blocked.
@@ -17,9 +21,6 @@ def main():
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     img_dir, out_js = sys.argv[1], sys.argv[2]
-    prefix = "../"
-    if "--prefix" in sys.argv:
-        prefix = sys.argv[sys.argv.index("--prefix") + 1]
 
     items = []
     for path in sorted(glob.glob(os.path.join(img_dir, "*.jpg"))):
@@ -27,7 +28,7 @@ def main():
         m = re.match(r"(\d{2}) ", base)
         row = ROWS.get(int(m.group(1))) if m else None
         items.append({
-            "src": prefix + base,
+            "file": base,
             "course": row["course"] if row else os.path.splitext(base)[0],
             "credit": f'{row["photographer"]} · {row["license"]}' if row else "",
         })

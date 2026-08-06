@@ -62,13 +62,20 @@
 
   .error {
     position: fixed; inset: 0;
-    display: grid; place-content: center; gap: .6rem;
+    display: grid; place-content: center; align-content: center; gap: .7rem;
     font: 15px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif;
     color: #cfd8d2; text-align: center; padding: 2rem;
+    max-width: 34rem; margin: 0 auto;
   }
+  .error strong { font-size: 19px; color: #fff; font-weight: 600; }
   .error code {
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     background: #ffffff14; padding: .15em .45em; border-radius: 4px;
+    word-break: break-all;
+  }
+  .error .fix {
+    border-top: 1px solid #ffffff1f; padding-top: .9rem; margin-top: .3rem;
+    color: #9fb3a8;
   }
 </style>
 </head>
@@ -97,17 +104,30 @@
 
   document.documentElement.style.setProperty("--fade", FADE + "s");
 
-  var list = (window.WALLPAPERS || []).slice();
-  if (!list.length) {
-    document.getElementById("stage").remove();
+  // A dead end must say why. Silently showing black is indistinguishable from
+  // a broken wallpaper app, and that is exactly how this page used to fail.
+  function fail(html) {
+    clearTimeout(timer);
+    var stage = document.getElementById("stage");
+    if (stage) stage.remove();
+    var credit = document.getElementById("credit");
+    if (credit) credit.remove();
+    if (document.querySelector(".error")) return;
     var e = document.createElement("div");
     e.className = "error";
-    e.innerHTML = "<strong>No images found.</strong>" +
-      "<div>This page expects <code>wallpapers.js</code> beside it, and the images " +
-      "in the folder above.</div><div>Re-download the pack, or run " +
-      "<code>scripts/package.sh</code> to regenerate it.</div>";
+    e.innerHTML = html;
     document.body.appendChild(e);
-    return;
+  }
+
+  var list = (window.WALLPAPERS || []).slice();
+  if (!list.length) {
+    return fail(
+      "<strong>Can't find the wallpaper list.</strong>" +
+      "<div>This page needs <code>wallpapers.js</code> sitting right beside it.</div>" +
+      "<div class='fix'>Point Plash or Lively at the <code>live-wallpaper.html</code> " +
+      "inside an unzipped pack from " +
+      "<a href='https://background.golf' style='color:#8fd3af'>background.golf</a> — " +
+      "not at a copy on its own.</div>");
   }
 
   if (SHUFFLE) {
@@ -123,7 +143,27 @@
   var timer   = null;
   var paused  = false;
 
-  function srcOf(item) { return typeof item === "string" ? item : item.src; }
+  /*
+    Where the images are, relative to this page.
+
+    Plash and Lively both hand the page read access to its own folder and
+    nothing else — Plash because macOS scopes the file you pick, Lively
+    because it copies the page's folder into its library. So a wallpaper
+    page that reaches up to "../photo.jpg" loads nothing at all. Packs now
+    keep the page beside the images; "../" is kept as a fallback so a pack
+    downloaded before that change still runs.
+  */
+  var BASES = ["", "../"];
+  var BASE = "";
+
+  function nameOf(item) {
+    var s = typeof item === "string" ? item : (item.file || item.src || "");
+    return s.replace(/^(?:\.\.?\/)+/, "");   // tolerate paths from older packs
+  }
+  // Spaces and accents in course names have to survive the trip through file://
+  function urlFor(item, base) {
+    return encodeURI((base === undefined ? BASE : base) + nameOf(item));
+  }
 
   // Give each slide its own drift so the motion never looks repetitive.
   function setMotion(layer) {
@@ -154,17 +194,31 @@
     im.src = src;
   }
 
+  var misses = 0;
+
   function show(n, immediate) {
     var item = list[n % list.length];
-    var src = srcOf(item);
-    preload(src, function (ok) {
-      if (!ok) {                       // skip a missing file rather than stalling
+    preload(urlFor(item), function (ok) {
+      if (!ok) {
+        // One bad file is skipped. A whole pass with nothing loadable is a
+        // broken install, and gets said out loud rather than looping silently.
+        if (++misses >= list.length) {
+          return fail(
+            "<strong>Found the list, but not the wallpapers.</strong>" +
+            "<div>None of the " + list.length + " images would load. Tried " +
+            "<code>" + urlFor(list[0]) + "</code></div>" +
+            "<div class='fix'>Keep <code>live-wallpaper.html</code> and " +
+            "<code>wallpapers.js</code> in the same folder as the <code>.jpg</code> " +
+            "files. Plash and Lively only let the page read its own folder, so " +
+            "moving it out on its own leaves it with nothing to show.</div>");
+        }
         index = (index + 1) % list.length;
         if (list.length > 1) show(index, immediate);
         return;
       }
+      misses = 0;
       var back = layers[1 - front];
-      back.querySelector("img").src = src;
+      back.querySelector("img").src = urlFor(item);
       setMotion(back);
       if (immediate) back.style.transition = "none";
       back.classList.add("visible");
@@ -210,7 +264,39 @@
     if (paused) clearTimeout(timer); else schedule();
   });
 
-  show(index, true);
+  /*
+    Find the images before starting. Every candidate location is tried against
+    each image in turn, stopping at the first that loads — a normal pack
+    resolves on the first or second request. Testing only one or two files
+    would let a pack with a couple of images missing look entirely broken.
+  */
+  function resolveBase(done) {
+    var i = 0, b = 0;
+    (function attempt() {
+      if (i >= list.length) return done(false);
+      if (b >= BASES.length) { b = 0; i++; return attempt(); }
+      var base = BASES[b++];
+      preload(urlFor(list[i], base), function (ok) {
+        if (!ok) return attempt();
+        BASE = base;
+        done(true);
+      });
+    })();
+  }
+
+  resolveBase(function (ok) {
+    if (!ok) {
+      return fail(
+        "<strong>Found the list, but not the wallpapers.</strong>" +
+        "<div>Looked for <code>" + nameOf(list[0]) + "</code> beside this page " +
+        "and one folder up. Neither is there.</div>" +
+        "<div class='fix'>Keep <code>live-wallpaper.html</code> and " +
+        "<code>wallpapers.js</code> in the same folder as the <code>.jpg</code> " +
+        "files. Plash and Lively only let the page read its own folder, so " +
+        "moving it out on its own leaves it with nothing to show.</div>");
+    }
+    show(index, true);
+  });
 })();
 </script>
 </body>

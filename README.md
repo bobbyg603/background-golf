@@ -39,8 +39,9 @@ ended up marooned in a large blurred field.
 3. Scroll down, click **Add Folder…**, and choose the unzipped folder
 4. Turn on **Rotate every** and pick an interval
 
-> **Note:** the folder must contain only images. Move `CREDITS.md`, `LICENSE` and the
-> `live` folder elsewhere first, or macOS may not accept the folder.
+> **Note:** the folder must contain only images. Move `CREDITS.md`, `LICENSE`,
+> `live-wallpaper.html` and `wallpapers.js` elsewhere first, or macOS may not accept the
+> folder. Skip this if you want the live wallpaper — it needs those last two beside the images.
 
 macOS 14 (Sonoma) and later removed the scriptable wallpaper API, so this step is manual —
 there is no reliable way to automate it, which is why this repo ships no install script.
@@ -75,14 +76,21 @@ launchers offer it, or a wallpaper changer app can point at the folder.
 
 ## Live wallpaper
 
-Every download includes a `live/` folder — a single self-contained page that cross-fades the
+Every desktop download includes `live-wallpaper.html` — a single page that cross-fades the
 whole set with a slow drifting zoom. It runs from your local disk, so it works offline and
 costs no bandwidth.
 
 - **macOS** — [Plash](https://sindresorhus.com/plash) (free, App Store):
-  menu → **Open URL…** → **Choose File…** → pick `live/index.html`
+  menu → **Open URL…** → **Choose File…** → pick `live-wallpaper.html`
 - **Windows** — [Lively Wallpaper](https://github.com/rocksdanister/lively) (free, Microsoft
-  Store): **Add Wallpaper** → **Browse** → select `live/index.html`
+  Store): **Add Wallpaper** → **Browse** → select `live-wallpaper.html`
+
+`live-wallpaper.html` and `wallpapers.js` ship alongside the images and must stay there.
+Plash hands the page a macOS security scope covering its own folder, and Lively copies that
+folder into its library — so a page that reaches outside it loads nothing. An earlier layout
+put the page in a `live/` subfolder pointing at `../*.jpg`, which rendered black in both apps.
+The page still falls back to `../` so packs downloaded before v1.2.0 keep working, and it now
+says what is wrong on screen instead of staying dark.
 
 Tune it by appending options to the path:
 
@@ -94,7 +102,7 @@ Tune it by appending options to the path:
 | `shuffle` | `1` | `0` keeps the set in numbered order |
 | `credit` | `1` | `0` hides the on-screen credit |
 
-For example: `live/index.html?duration=45&fade=3&zoom=1.05`
+For example: `live-wallpaper.html?duration=45&fade=3&zoom=1.05`
 
 The course and photographer are drawn as live text in the bottom-left corner. That is
 deliberate — the drifting zoom crops the image edges, which can clip the credit burned into

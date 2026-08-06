@@ -176,6 +176,11 @@
     var main = document.getElementById("ctaMain");
     if (main) {
       main.href = DL + meta.zip;
+      // Without JS this button opens the releases page, so the markup carries
+      // target="_blank". It is now a direct file download, which never
+      // navigates away — a new tab would flash open and close for nothing.
+      main.removeAttribute("target");
+      main.removeAttribute("rel");
       var label = document.getElementById("ctaLabel");
       var sub = document.getElementById("ctaSub");
       if (label) label.textContent = meta.label;

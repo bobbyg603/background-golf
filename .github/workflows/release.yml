@@ -87,6 +87,25 @@ jobs:
             fi
           done
 
+          # The live page must sit in the same folder as the images. Plash and
+          # Lively only grant it read access to its own folder, so a page one
+          # level down reaches nothing and renders black — which shipped once.
+          for name in 16x9 16x10; do
+            z="dist/background-golf-$name.zip"
+            root="background-golf-$name"
+            for f in live-wallpaper.html wallpapers.js; do
+              if ! unzip -l "$z" | grep -q " $root/$f\$"; then
+                echo "::error::$z is missing $f beside the images"
+                exit 1
+              fi
+            done
+            if unzip -p "$z" "$root/wallpapers.js" | grep -q '\.\./'; then
+              echo "::error::$z manifest points outside the page's own folder"
+              exit 1
+            fi
+            echo "$z live page verified alongside the images"
+          done
+
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -105,8 +124,9 @@ jobs:
           On desktop, not sure? Take **16×9**.
 
           Each pack contains 60 wallpapers plus `CREDITS.md` and `LICENSE`. The desktop packs
-          also include a `live/` folder for animated wallpaper (Plash on macOS, Lively on
-          Windows). The phone packs are a centre crop of the same landscape photographs.
+          also include `live-wallpaper.html` for animated wallpaper (Plash on macOS, Lively on
+          Windows) — keep it and `wallpapers.js` in the folder with the images. The phone packs
+          are a centre crop of the same landscape photographs.
 
           Install instructions: <https://background.golf>
 
