@@ -22,7 +22,9 @@ ROWS = {r["number"]: r for r in json.load(open(os.path.join(ROOT, "credits.json"
 
 HERO = [20, 13, 25, 33, 38, 6, 8, 46]
 CARD = [1, 6, 8, 11, 20, 25, 32, 37, 38, 39, 44, 46]
-PHONE = [20, 13, 33, 38, 25]
+# Portrait variants: every gallery card (the phone-platform gallery swaps to
+# these) plus the two extra courses shown in the desktop phone mockups.
+PHONE = sorted(set(CARD) | {13, 20, 25, 33, 38})
 HERO_W, CARD_W, PHONE_W = 1600, 640, 360
 
 

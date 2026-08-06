@@ -45,26 +45,27 @@
   </nav>
 
   <div class="hero-body">
-    <h1>Sixty golf courses,<br>on your desktop.</h1>
+    <h1>Sixty golf courses,<br><span id="heroWhere">on your screen.</span></h1>
     <p class="lede">
       Links land in Ireland and Scotland. The Canadian Rockies. Volcanic Iceland,
       Hawaii, and the California coast. All in 4K, all free, all openly licensed.
     </p>
 
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/bobbyg603/background-golf/releases/latest">
-        <span>Download for 16:9</span><em>3840×2160 · most displays</em>
-      </a>
-      <a class="btn" href="https://github.com/bobbyg603/background-golf/releases/latest">
-        <span>Download for 16:10</span><em>3456×2234 · MacBook</em>
+      <a id="ctaMain" class="btn btn-primary" href="https://github.com/bobbyg603/background-golf/releases/latest">
+        <span id="ctaLabel">Download wallpapers</span><em id="ctaSub">60 courses · every screen</em>
       </a>
     </div>
 
-    <p class="cta-phone">
-      Also for phone —
-      <a href="https://github.com/bobbyg603/background-golf/releases/latest">iPhone <em>1290×2796</em></a>
-      <span aria-hidden="true">·</span>
-      <a href="https://github.com/bobbyg603/background-golf/releases/latest">Android <em>1440×3120</em></a>
+    <!-- Without JS this lists every pack; with JS the visitor's own platform is
+         promoted into the button above and removed from this line. -->
+    <p class="cta-alt" id="ctaAlt">Also for
+      <a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-16x10.zip" data-platform="macos">Mac</a> ·
+      <a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-16x9.zip" data-platform="windows">Windows</a> ·
+      <a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-16x9.zip" data-platform="linux">Linux</a> ·
+      <a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-ios.zip" data-platform="ios">iPhone</a> ·
+      <a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-android.zip" data-platform="android">Android</a> ·
+      <a href="https://github.com/bobbyg603/background-golf/releases/latest">all downloads</a>
     </p>
 
     <ul class="facts">
@@ -86,14 +87,15 @@
 <section id="install" class="section">
   <div class="wrap">
     <h2>Install</h2>
-    <p class="sub">Download, unzip, point your system at the folder. Both platforms rotate
+    <p class="sub">Download, unzip, point your device at the images. Most platforms rotate
       wallpapers natively — no extra software needed.</p>
 
     <div class="tabs" role="tablist">
       <button class="tab is-on" role="tab" aria-selected="true"  data-tab="macos">macOS</button>
       <button class="tab"       role="tab" aria-selected="false" data-tab="windows">Windows</button>
       <button class="tab"       role="tab" aria-selected="false" data-tab="linux">Linux</button>
-      <button class="tab"       role="tab" aria-selected="false" data-tab="phone">iPhone &amp; Android</button>
+      <button class="tab"       role="tab" aria-selected="false" data-tab="ios">iPhone</button>
+      <button class="tab"       role="tab" aria-selected="false" data-tab="android">Android</button>
     </div>
 
     <div class="panel is-on" id="tab-macos" role="tabpanel">
@@ -139,20 +141,21 @@
       </ol>
     </div>
 
-    <div class="panel" id="tab-phone" role="tabpanel">
-      <h3>iPhone — with automatic shuffle</h3>
+    <div class="panel" id="tab-ios" role="tabpanel">
       <ol class="steps">
-        <li>Unzip and <b>save the images to Photos</b>, then move them into their own album.</li>
+        <li>Tap the downloaded ZIP in the <b>Files</b> app — it unzips in place.</li>
+        <li>Select the images and <b>Save to Photos</b>, then move them into their own album.</li>
         <li><b>Settings → Wallpaper → Add New Wallpaper</b>.</li>
-        <li>Choose <b>Photo Shuffle</b>, tap <b>Album</b>, and pick the album you made.</li>
-        <li>Set <b>Shuffle Frequency</b> — on tap, on lock, hourly or daily.</li>
+        <li>Choose <b>Photo Shuffle</b>, pick the album, and set <b>Shuffle Frequency</b> —
+            on tap, on lock, hourly or daily.</li>
       </ol>
       <p class="note">
         Photo Shuffle needs iOS 16 or later. On older versions, set a single image with
         <b>Settings → Wallpaper → Add New Wallpaper → Photos</b>.
       </p>
+    </div>
 
-      <h3>Android</h3>
+    <div class="panel" id="tab-android" role="tabpanel">
       <ol class="steps">
         <li>Unzip and save the images to your gallery.</li>
         <li><b>Settings → Wallpaper &amp; style → Change wallpaper → My photos</b>
@@ -162,12 +165,6 @@
       <p class="note">
         Android has no built-in folder rotation. Most launchers offer it, or a wallpaper
         changer app can point at the folder.
-      </p>
-
-      <p class="note">
-        <b>These are cropped, not the same photo.</b> Every source photograph is landscape, so
-        the phone packs are a centre crop — dramatic and full-bleed, but the far edges of wide
-        panoramas are not in frame. If you want the whole composition, take a desktop pack.
       </p>
     </div>
   </div>
@@ -226,20 +223,20 @@
 <section id="gallery" class="section">
   <div class="wrap">
     <h2>A few of the sixty</h2>
-    <p class="sub">Each wallpaper carries its course, photographer and license quietly in the corner.</p>
-    <div class="grid">
-      <figure><img loading="lazy" src="img/card-20.jpg" alt="Old Head Golf Links"><figcaption><b>Old Head Golf Links</b><span>County Cork, Ireland</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-25.jpg" alt="Vestmannaeyjar Golf Club"><figcaption><b>Vestmannaeyjar Golf Club</b><span>Heimaey, Iceland</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-06.jpg" alt="Lofoten Links"><figcaption><b>Lofoten Links</b><span>Lofoten Islands, Norway</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-08.jpg" alt="Ballybunion Golf Club"><figcaption><b>Ballybunion Golf Club</b><span>County Kerry, Ireland</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-01.jpg" alt="Banff Springs Golf Course"><figcaption><b>Banff Springs Golf Course</b><span>Alberta, Canada</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-32.jpg" alt="Banff Springs Golf Course"><figcaption><b>Banff Springs Golf Course</b><span>Alberta, Canada</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-11.jpg" alt="Bandon Dunes Golf Resort"><figcaption><b>Bandon Dunes</b><span>Oregon, USA</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-38.jpg" alt="Ko Olina Golf Club"><figcaption><b>Ko Olina Golf Club</b><span>Oahu, Hawaii</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-37.jpg" alt="Makai Golf Club"><figcaption><b>Makai Golf Club</b><span>Kauai, Hawaii</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-39.jpg" alt="Ala Wai Golf Course"><figcaption><b>Ala Wai Golf Course</b><span>Honolulu, Hawaii</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-44.jpg" alt="Pelican Hill Golf Club"><figcaption><b>Pelican Hill Golf Club</b><span>California, USA</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-46.jpg" alt="TPC Harding Park"><figcaption><b>TPC Harding Park</b><span>San Francisco, USA</span></figcaption></figure>
+    <p class="sub" id="gallerySub">Each wallpaper carries its course, photographer and license quietly in the corner.</p>
+    <div class="grid" id="galleryGrid">
+      <figure><img loading="lazy" src="img/card-20.jpg" data-portrait="img/phone-20.jpg" alt="Old Head Golf Links"><figcaption><b>Old Head Golf Links</b><span>County Cork, Ireland</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/card-25.jpg" data-portrait="img/phone-25.jpg" alt="Vestmannaeyjar Golf Club"><figcaption><b>Vestmannaeyjar Golf Club</b><span>Heimaey, Iceland</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/card-06.jpg" data-portrait="img/phone-06.jpg" alt="Lofoten Links"><figcaption><b>Lofoten Links</b><span>Lofoten Islands, Norway</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/card-08.jpg" data-portrait="img/phone-08.jpg" alt="Ballybunion Golf Club"><figcaption><b>Ballybunion Golf Club</b><span>County Kerry, Ireland</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/card-01.jpg" data-portrait="img/phone-01.jpg" alt="Banff Springs Golf Course"><figcaption><b>Banff Springs Golf Course</b><span>Alberta, Canada</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/card-32.jpg" data-portrait="img/phone-32.jpg" alt="Banff Springs Golf Course"><figcaption><b>Banff Springs Golf Course</b><span>Alberta, Canada</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/card-11.jpg" data-portrait="img/phone-11.jpg" alt="Bandon Dunes Golf Resort"><figcaption><b>Bandon Dunes</b><span>Oregon, USA</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/card-38.jpg" data-portrait="img/phone-38.jpg" alt="Ko Olina Golf Club"><figcaption><b>Ko Olina Golf Club</b><span>Oahu, Hawaii</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/card-37.jpg" data-portrait="img/phone-37.jpg" alt="Makai Golf Club"><figcaption><b>Makai Golf Club</b><span>Kauai, Hawaii</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/card-39.jpg" data-portrait="img/phone-39.jpg" alt="Ala Wai Golf Course"><figcaption><b>Ala Wai Golf Course</b><span>Honolulu, Hawaii</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/card-44.jpg" data-portrait="img/phone-44.jpg" alt="Pelican Hill Golf Club"><figcaption><b>Pelican Hill Golf Club</b><span>California, USA</span></figcaption></figure>
+      <figure><img loading="lazy" src="img/card-46.jpg" data-portrait="img/phone-46.jpg" alt="TPC Harding Park"><figcaption><b>TPC Harding Park</b><span>San Francisco, USA</span></figcaption></figure>
     </div>
   </div>
 </section>

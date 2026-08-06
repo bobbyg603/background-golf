@@ -105,9 +105,24 @@
   ],
   "phone": [
     {
-      "src": "img/phone-20.jpg",
-      "course": "Old Head Golf Links",
-      "location": "Kinsale, County Cork, Ireland"
+      "src": "img/phone-01.jpg",
+      "course": "Banff Springs Golf Course",
+      "location": "Banff National Park, Alberta, Canada"
+    },
+    {
+      "src": "img/phone-06.jpg",
+      "course": "Lofoten Links",
+      "location": "Gimsoysand, Lofoten Islands, Norway"
+    },
+    {
+      "src": "img/phone-08.jpg",
+      "course": "Ballybunion Golf Club",
+      "location": "Ballybunion, County Kerry, Ireland"
+    },
+    {
+      "src": "img/phone-11.jpg",
+      "course": "Bandon Dunes Golf Resort",
+      "location": "Bandon, Oregon, USA"
     },
     {
       "src": "img/phone-13.jpg",
@@ -115,9 +130,29 @@
       "location": "Ayrshire, Scotland"
     },
     {
+      "src": "img/phone-20.jpg",
+      "course": "Old Head Golf Links",
+      "location": "Kinsale, County Cork, Ireland"
+    },
+    {
+      "src": "img/phone-25.jpg",
+      "course": "Vestmannaeyjar Golf Club",
+      "location": "Heimaey, Westman Islands, Iceland"
+    },
+    {
+      "src": "img/phone-32.jpg",
+      "course": "Banff Springs Golf Course",
+      "location": "Banff National Park, Alberta, Canada"
+    },
+    {
       "src": "img/phone-33.jpg",
       "course": "Banff Springs Golf Course",
       "location": "Banff National Park, Alberta, Canada"
+    },
+    {
+      "src": "img/phone-37.jpg",
+      "course": "Makai Golf Club",
+      "location": "Princeville, Kauai, Hawaii, USA"
     },
     {
       "src": "img/phone-38.jpg",
@@ -125,9 +160,19 @@
       "location": "Ko Olina, Oahu, Hawaii, USA"
     },
     {
-      "src": "img/phone-25.jpg",
-      "course": "Vestmannaeyjar Golf Club",
-      "location": "Heimaey, Westman Islands, Iceland"
+      "src": "img/phone-39.jpg",
+      "course": "Ala Wai Golf Course",
+      "location": "Honolulu, Oahu, Hawaii, USA"
+    },
+    {
+      "src": "img/phone-44.jpg",
+      "course": "Pelican Hill Golf Club",
+      "location": "Newport Coast, California, USA"
+    },
+    {
+      "src": "img/phone-46.jpg",
+      "course": "TPC Harding Park",
+      "location": "San Francisco, California, USA"
     }
   ]
 }
