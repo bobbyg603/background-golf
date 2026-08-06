@@ -160,9 +160,11 @@
     var s = typeof item === "string" ? item : (item.file || item.src || "");
     return s.replace(/^(?:\.\.?\/)+/, "");   // tolerate paths from older packs
   }
-  // Spaces and accents in course names have to survive the trip through file://
+  // Course names carry spaces, accents and an ampersand ("Copperleaf Golf &
+  // Country Estate"), all of which have to survive the trip through file://.
+  // The filename is encoded on its own so the "../" in a base stays a path.
   function urlFor(item, base) {
-    return encodeURI((base === undefined ? BASE : base) + nameOf(item));
+    return (base === undefined ? BASE : base) + encodeURIComponent(nameOf(item));
   }
 
   // Give each slide its own drift so the motion never looks repetitive.
