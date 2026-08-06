@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>background.golf — Live Wallpaper</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root { --fade: 2.5s; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+  .stage { position: fixed; inset: 0; }
+
+  .layer {
+    position: absolute; inset: 0;
+    opacity: 0;
+    transition: opacity var(--fade) ease-in-out;
+    will-change: opacity, transform;
+  }
+  .layer.visible { opacity: 1; }
+
+  .layer img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transform-origin: var(--ox, 50%) var(--oy, 50%);
+    will-change: transform;
+  }
+  .layer.animate img { animation: drift var(--dur, 30s) linear forwards; }
+
+  @keyframes drift {
+    from { transform: scale(var(--s0)) translate3d(var(--x0), var(--y0), 0); }
+    to   { transform: scale(var(--s1)) translate3d(var(--x1), var(--y1), 0); }
+  }
+
+  /* Static first frame if the viewer prefers reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .layer.animate img { animation: none; transform: scale(1.02); }
+  }
+
+  /*
+    The drifting zoom crops the edges of the image, which can clip the credit
+    that is burned into the photo's bottom-right corner. Attribution is a
+    license requirement, so it is repeated here as live text in the opposite
+    corner, outside the transformed layer where nothing can crop it.
+  */
+  .credit {
+    position: fixed; left: 2.2vw; bottom: 2vw; z-index: 2;
+    font: 400 clamp(11px, 0.85vw, 15px)/1.45 -apple-system, "Segoe UI",
+          system-ui, sans-serif;
+    color: #ffffff9e;
+    text-shadow: 0 1px 4px #000000b8, 0 2px 14px #00000080;
+    opacity: 0; transition: opacity 1.2s ease-in-out;
+    pointer-events: none; user-select: none;
+  }
+  .credit.visible { opacity: 1; }
+  .credit b {
+    display: block; font-weight: 550;
+    font-size: clamp(13px, 1.15vw, 21px);
+    color: #fffffff0; letter-spacing: -.01em;
+  }
+  body.nocredit .credit { display: none; }
+
+  .error {
+    position: fixed; inset: 0;
+    display: grid; place-content: center; gap: .6rem;
+    font: 15px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif;
+    color: #cfd8d2; text-align: center; padding: 2rem;
+  }
+  .error code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    background: #ffffff14; padding: .15em .45em; border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage" aria-hidden="true">
+  <div class="layer" id="a"><img alt=""></div>
+  <div class="layer" id="b"><img alt=""></div>
+</div>
+<figure class="credit" id="credit"><figcaption><b></b><span></span></figcaption></figure>
+
+<script src="wallpapers.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  // ---- options, overridable via URL: index.html?duration=40&fade=3&shuffle=0
+  var params   = new URLSearchParams(location.search);
+  var num      = function (k, d) { var v = parseFloat(params.get(k)); return isFinite(v) && v > 0 ? v : d; };
+  var DURATION = num("duration", 30);   // seconds each image is shown
+  var FADE     = num("fade", 2.5);      // seconds of cross-fade
+  var ZOOM     = num("zoom", 1.08);     // end scale of the slow push
+  var SHUFFLE  = params.get("shuffle") !== "0";
+  // credit=0 hides the on-screen credit. The photo still carries its own
+  // burned-in credit, though a strong zoom may clip it.
+  if (params.get("credit") === "0") document.body.classList.add("nocredit");
+
+  document.documentElement.style.setProperty("--fade", FADE + "s");
+
+  var list = (window.WALLPAPERS || []).slice();
+  if (!list.length) {
+    document.getElementById("stage").remove();
+    var e = document.createElement("div");
+    e.className = "error";
+    e.innerHTML = "<strong>No images found.</strong>" +
+      "<div>This page expects <code>wallpapers.js</code> beside it, and the images " +
+      "in the folder above.</div><div>Re-download the pack, or run " +
+      "<code>scripts/package.sh</code> to regenerate it.</div>";
+    document.body.appendChild(e);
+    return;
+  }
+
+  if (SHUFFLE) {
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = list[i]; list[i] = list[j]; list[j] = t;
+    }
+  }
+
+  var layers  = [document.getElementById("a"), document.getElementById("b")];
+  var front   = 0;
+  var index   = 0;
+  var timer   = null;
+  var paused  = false;
+
+  function srcOf(item) { return typeof item === "string" ? item : item.src; }
+
+  // Give each slide its own drift so the motion never looks repetitive.
+  function setMotion(layer) {
+    var img = layer.querySelector("img");
+    var dx = (Math.random() * 4 - 2).toFixed(2) + "%";
+    var dy = (Math.random() * 4 - 2).toFixed(2) + "%";
+    var zoomIn = Math.random() < 0.6;
+    var s = layer.style;
+    s.setProperty("--dur", (DURATION + FADE) + "s");
+    s.setProperty("--s0", zoomIn ? 1.0 : ZOOM);
+    s.setProperty("--s1", zoomIn ? ZOOM : 1.0);
+    s.setProperty("--x0", zoomIn ? "0%" : dx);
+    s.setProperty("--y0", zoomIn ? "0%" : dy);
+    s.setProperty("--x1", zoomIn ? dx : "0%");
+    s.setProperty("--y1", zoomIn ? dy : "0%");
+    s.setProperty("--ox", (35 + Math.random() * 30).toFixed(1) + "%");
+    s.setProperty("--oy", (35 + Math.random() * 30).toFixed(1) + "%");
+    // restart the CSS animation
+    layer.classList.remove("animate");
+    void img.offsetWidth;
+    layer.classList.add("animate");
+  }
+
+  function preload(src, cb) {
+    var im = new Image();
+    im.onload = function () { cb(true); };
+    im.onerror = function () { cb(false); };
+    im.src = src;
+  }
+
+  function show(n, immediate) {
+    var item = list[n % list.length];
+    var src = srcOf(item);
+    preload(src, function (ok) {
+      if (!ok) {                       // skip a missing file rather than stalling
+        index = (index + 1) % list.length;
+        if (list.length > 1) show(index, immediate);
+        return;
+      }
+      var back = layers[1 - front];
+      back.querySelector("img").src = src;
+      setMotion(back);
+      if (immediate) back.style.transition = "none";
+      back.classList.add("visible");
+      if (immediate) { void back.offsetWidth; back.style.transition = ""; }
+      layers[front].classList.remove("visible");
+      front = 1 - front;
+      showCredit(item);
+      schedule();
+    });
+  }
+
+  var creditEl = document.getElementById("credit");
+  var creditB  = creditEl && creditEl.querySelector("b");
+  var creditS  = creditEl && creditEl.querySelector("span");
+
+  function showCredit(item) {
+    if (!creditEl || typeof item === "string") return;
+    creditEl.classList.remove("visible");
+    setTimeout(function () {
+      if (creditB) creditB.textContent = item.course || "";
+      if (creditS) creditS.textContent = item.credit || "";
+      creditEl.classList.add("visible");
+    }, 140);
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    if (paused || list.length < 2) return;
+    timer = setTimeout(function () {
+      index = (index + 1) % list.length;
+      show(index, false);
+    }, DURATION * 1000);
+  }
+
+  // Stop animating while hidden — saves GPU and battery.
+  document.addEventListener("visibilitychange", function () {
+    paused = document.hidden;
+    if (paused) clearTimeout(timer); else schedule();
+  });
+
+  show(index, true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+{
+  "hero": [
+    {
+      "src": "img/hero-20.jpg",
+      "course": "Old Head Golf Links",
+      "location": "Kinsale, County Cork, Ireland",
+      "credit": "Jonjobaker \u00b7 CC BY-SA 4.0"
+    },
+    {
+      "src": "img/hero-13.jpg",
+      "course": "Turnberry, Ailsa Course",
+      "location": "Ayrshire, Scotland",
+      "credit": "Ian Dick from Glasgow, UK \u00b7 CC BY 2.0"
+    },
+    {
+      "src": "img/hero-25.jpg",
+      "course": "Vestmannaeyjar Golf Club",
+      "location": "Heimaey, Westman Islands, Iceland",
+      "credit": "Wikipelore \u00b7 CC BY-SA 4.0"
+    },
+    {
+      "src": "img/hero-33.jpg",
+      "course": "Banff Springs Golf Course",
+      "location": "Banff National Park, Alberta, Canada",
+      "credit": "Thank you for visiting my page from Canada \u00b7 CC BY 2.0"
+    },
+    {
+      "src": "img/hero-38.jpg",
+      "course": "Ko Olina Golf Club",
+      "location": "Ko Olina, Oahu, Hawaii, USA",
+      "credit": "Alakea1100 \u00b7 CC BY-SA 3.0"
+    },
+    {
+      "src": "img/hero-06.jpg",
+      "course": "Lofoten Links",
+      "location": "Gimsoysand, Lofoten Islands, Norway",
+      "credit": "Zerblatt \u00b7 CC BY-SA 4.0"
+    },
+    {
+      "src": "img/hero-08.jpg",
+      "course": "Ballybunion Golf Club",
+      "location": "Ballybunion, County Kerry, Ireland",
+      "credit": "Bernard Gagnon \u00b7 CC BY-SA 4.0"
+    },
+    {
+      "src": "img/hero-46.jpg",
+      "course": "TPC Harding Park",
+      "location": "San Francisco, California, USA",
+      "credit": "Tinou Bao from San Francisco, USA \u00b7 CC BY 2.0"
+    }
+  ],
+  "cards": [
+    {
+      "src": "img/card-01.jpg",
+      "course": "Banff Springs Golf Course",
+      "location": "Banff National Park, Alberta, Canada"
+    },
+    {
+      "src": "img/card-06.jpg",
+      "course": "Lofoten Links",
+      "location": "Gimsoysand, Lofoten Islands, Norway"
+    },
+    {
+      "src": "img/card-08.jpg",
+      "course": "Ballybunion Golf Club",
+      "location": "Ballybunion, County Kerry, Ireland"
+    },
+    {
+      "src": "img/card-11.jpg",
+      "course": "Bandon Dunes Golf Resort",
+      "location": "Bandon, Oregon, USA"
+    },
+    {
+      "src": "img/card-20.jpg",
+      "course": "Old Head Golf Links",
+      "location": "Kinsale, County Cork, Ireland"
+    },
+    {
+      "src": "img/card-25.jpg",
+      "course": "Vestmannaeyjar Golf Club",
+      "location": "Heimaey, Westman Islands, Iceland"
+    },
+    {
+      "src": "img/card-32.jpg",
+      "course": "Banff Springs Golf Course",
+      "location": "Banff National Park, Alberta, Canada"
+    },
+    {
+      "src": "img/card-37.jpg",
+      "course": "Makai Golf Club",
+      "location": "Princeville, Kauai, Hawaii, USA"
+    },
+    {
+      "src": "img/card-38.jpg",
+      "course": "Ko Olina Golf Club",
+      "location": "Ko Olina, Oahu, Hawaii, USA"
+    },
+    {
+      "src": "img/card-39.jpg",
+      "course": "Ala Wai Golf Course",
+      "location": "Honolulu, Oahu, Hawaii, USA"
+    },
+    {
+      "src": "img/card-44.jpg",
+      "course": "Pelican Hill Golf Club",
+      "location": "Newport Coast, California, USA"
+    },
+    {
+      "src": "img/card-46.jpg",
+      "course": "TPC Harding Park",
+      "location": "San Francisco, California, USA"
+    }
+  ]
+}

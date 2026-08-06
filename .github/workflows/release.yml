@@ -1,0 +1,123 @@
+name: Release
+
+# Push a version tag and this builds both wallpaper packs and publishes them
+# as release assets:
+#
+#     git tag v1.0 && git push origin v1.0
+#
+# It can also be run by hand from the Actions tab against an existing tag.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to build and release (e.g. v1.0)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # macOS on purpose: render.py composites the credit line using the system
+    # SF Pro font. A Linux runner would silently fall back to DejaVu Sans and
+    # ship wallpapers whose credits don't match every previous release.
+    # macOS runners are free for public repositories.
+    runs-on: macos-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip Pillow
+
+      # ~705 MB of source photographs. Cached against credits.json so we only
+      # re-download from Wikimedia when the image set actually changes.
+      - name: Restore cached originals
+        id: cache-originals
+        uses: actions/cache@v4
+        with:
+          path: originals
+          key: originals-${{ hashFiles('credits.json') }}
+
+      - name: Fetch originals from Wikimedia Commons
+        if: steps.cache-originals.outputs.cache-hit != 'true'
+        run: python3 scripts/fetch_originals.py
+
+      - name: Verify all 60 originals are present
+        run: |
+          count=$(ls -1 originals | wc -l | tr -d ' ')
+          echo "originals present: $count"
+          if [ "$count" -ne 60 ]; then
+            echo "::error::expected 60 originals, found $count — refusing to publish a partial pack"
+            exit 1
+          fi
+
+      - name: Render wallpapers
+        run: python3 scripts/render.py
+
+      - name: Package release ZIPs
+        run: ./scripts/package.sh
+
+      - name: Verify packs
+        run: |
+          ls -lh dist/
+          for z in dist/*.zip; do
+            n=$(unzip -l "$z" | grep -c '\.jpg$' || true)
+            echo "$z contains $n images"
+            if [ "$n" -ne 60 ]; then
+              echo "::error::$z has $n images, expected 60"
+              exit 1
+            fi
+          done
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          notes=$(cat <<'EOF'
+          ## Downloads
+
+          | Pack | Resolution | Best for |
+          |------|-----------|----------|
+          | `background-golf-16x9.zip` | 3840×2160 | Most external monitors, Windows PCs, TVs |
+          | `background-golf-16x10.zip` | 3456×2234 | MacBook Pro / Air and other 16:10 displays |
+
+          Not sure? Take **16×9**.
+
+          Each pack contains 60 wallpapers, a `live/` folder for animated wallpaper
+          (Plash on macOS, Lively on Windows), plus `CREDITS.md` and `LICENSE`.
+
+          Install instructions: <https://background.golf>
+
+          ## Licensing
+
+          All 60 photographs are from Wikimedia Commons under CC BY or CC BY-SA and
+          **require attribution** — none are public domain. Each photographer and
+          license is credited in the image corner and listed in `CREDITS.md`.
+          EOF
+          )
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+          else
+            gh release create "$TAG" dist/*.zip \
+              --title "background.golf $TAG" \
+              --notes "$notes"
+          fi

@@ -1,0 +1,21 @@
+# Source photographs from Wikimedia Commons (~700 MB).
+# Not committed — reproducible via scripts/fetch_originals.py using credits.json.
+originals/
+
+# Rendered output (~230 MB). Published as GitHub Release assets, not committed.
+wallpapers/
+
+# Packaged release ZIPs.
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Playwright MCP scratch output
+.playwright-mcp/
