@@ -64,9 +64,15 @@ set **Wallpaper type** to **Slideshow** → add the folder.
 
 ### iPhone
 
-Save the images to Photos and put them in their own album, then
-**Settings → Wallpaper → Add New Wallpaper → Photo Shuffle**, pick the album, and set
-**Shuffle Frequency**. Photo Shuffle needs iOS 16 or later.
+Tap the ZIP in **Files** to unzip it, then open the folder and **Select → Select All**.
+Tap `CREDITS.md` and `LICENSE` to deselect them — Files hides **Save Images** whenever the
+selection contains anything that isn't an image — then **Share → Save 60 Images**.
+
+In **Photos → Recents**, tap **Select** and drag across the images you just saved (dragging
+selects a run; tapping one at a time does not), then **Add To → New Album**.
+
+Set it with **Settings → Wallpaper → Add New Wallpaper → Photo Shuffle**, pick the album,
+and set **Shuffle Frequency**. Photo Shuffle needs iOS 16 or later.
 
 ### Android
 
