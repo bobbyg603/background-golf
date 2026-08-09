@@ -35,12 +35,12 @@ jobs:
 
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.tag || github.ref }}
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -51,7 +51,7 @@ jobs:
       # re-download from Wikimedia when the image set actually changes.
       - name: Restore cached originals
         id: cache-originals
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: originals
           key: originals-${{ hashFiles('credits.json') }}
@@ -152,12 +152,8 @@ jobs:
           Each pack contains 60 wallpapers plus `CREDITS.md` and `LICENSE`. The desktop packs
           also include `live-wallpaper.html` for animated wallpaper (Plash on macOS, Lively on
           Windows) — keep it and `wallpapers.js` in the folder with the images. The phone packs
-          are a centre crop of the same landscape photographs.
-
-          **New in v1.3.0:** the phone packs keep their images in a `Wallpapers/` subfolder,
-          with `CREDITS.md` and `LICENSE` at the pack root. iOS Files hides the Share sheet's
-          **Save Images** action whenever a selection contains anything that isn't an image, so
-          the old flat layout made **Select All** a dead end.
+          are a centre crop of the same landscape photographs, and keep their images in a
+          `Wallpapers/` subfolder so that selecting all of them on a phone selects nothing else.
 
           Install instructions: <https://background.golf>
 

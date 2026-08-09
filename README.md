@@ -76,8 +76,7 @@ and set **Shuffle Frequency**. Photo Shuffle needs iOS 16 or later.
 > **Why the subfolder:** Files removes **Save Images** from the Share sheet as soon as the
 > selection contains a single non-image, so `CREDITS.md` and `LICENSE` beside the photos made
 > **Select All** a dead end. They live at the pack root instead, and the images have
-> `Wallpapers/` to themselves. In packs from before v1.3.0 the images are at the top level —
-> deselect those two files by hand.
+> `Wallpapers/` to themselves.
 
 Two things iOS does once the wallpaper is set, neither of which is a fault in the pack:
 
