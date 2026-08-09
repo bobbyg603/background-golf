@@ -64,9 +64,8 @@ set **Wallpaper type** to **Slideshow** → add the folder.
 
 ### iPhone
 
-Tap the ZIP in **Files** to unzip it, then open the folder and **Select → Select All**.
-Tap `CREDITS.md` and `LICENSE` to deselect them — Files hides **Save Images** whenever the
-selection contains anything that isn't an image — then **Share → Save 60 Images**.
+Tap the ZIP in **Files** to unzip it, open the folder it creates, then open **Wallpapers**.
+**Select → Select All → Share**, scroll past the row of apps, and choose **Save 60 Images**.
 
 In **Photos → Recents**, tap **Select** and drag across the images you just saved (dragging
 selects a run; tapping one at a time does not), then **Add To → New Album**.
@@ -74,11 +73,27 @@ selects a run; tapping one at a time does not), then **Add To → New Album**.
 Set it with **Settings → Wallpaper → Add New Wallpaper → Photo Shuffle**, pick the album,
 and set **Shuffle Frequency**. Photo Shuffle needs iOS 16 or later.
 
+> **Why the subfolder:** Files removes **Save Images** from the Share sheet as soon as the
+> selection contains a single non-image, so `CREDITS.md` and `LICENSE` beside the photos made
+> **Select All** a dead end. They live at the pack root instead, and the images have
+> `Wallpapers/` to themselves. In packs from before v1.3.0 the images are at the top level —
+> deselect those two files by hand.
+
+Two things iOS does once the wallpaper is set, neither of which is a fault in the pack:
+
+- **Your home screen turns into a blurred copy of the lock screen.** Wallpapers are set as a
+  *pair*, and an unspecified home screen defaults to a blurred mirror. Tap **Customize** under
+  the home screen preview in **Settings → Wallpaper** and switch the blur off to match it, or
+  choose a colour or single photo so only the lock screen shuffles.
+- **Your home screen icon appearance is reset.** Long press an empty spot →
+  **Edit → Customize → Clear** restores the glass icons and widgets together.
+
 ### Android
 
-Save the images to your gallery, then **Settings → Wallpaper & style → Change wallpaper →
-My photos** (wording varies by manufacturer). Android has no built-in folder rotation; most
-launchers offer it, or a wallpaper changer app can point at the folder.
+Save the images — they're in the `Wallpapers` folder — to your gallery, then
+**Settings → Wallpaper & style → Change wallpaper → My photos** (wording varies by
+manufacturer). Android has no built-in folder rotation; most launchers offer it, or a
+wallpaper changer app can point at the folder.
 
 ## Live wallpaper
 
@@ -244,8 +259,9 @@ Two details worth knowing if you edit the workflow:
   re-crawled when the image set actually changes. The first run takes roughly 15 minutes;
   later ones are far quicker.
 
-The build refuses to publish if it doesn't find exactly 60 originals, or if either ZIP
-ends up with fewer than 60 images.
+The build refuses to publish if it doesn't find exactly 60 originals, if any ZIP ends up with
+fewer than 60 images, if a desktop pack loses the live page from beside its images, or if a
+phone pack's images aren't all in `Wallpapers/`.
 
 ## Credits
 

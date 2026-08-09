@@ -106,6 +106,32 @@ jobs:
             echo "$z live page verified alongside the images"
           done
 
+          # Phone packs are the mirror image: the photos live in Wallpapers/ so
+          # that Select All in the iOS Files app selects only images. A single
+          # non-image in the selection and Files hides the Share sheet's "Save
+          # Images" action altogether, which is exactly what CREDITS.md and
+          # LICENSE beside the photos used to do.
+          for name in ios android; do
+            z="dist/background-golf-$name.zip"
+            root="background-golf-$name"
+            n=$(unzip -l "$z" | grep -c " $root/Wallpapers/.*\.jpg\$" || true)
+            if [ "$n" -ne 60 ]; then
+              echo "::error::$z has $n images under Wallpapers/, expected 60"
+              exit 1
+            fi
+            if unzip -l "$z" | grep -qE " $root/[^/]+\.jpg\$"; then
+              echo "::error::$z has images at the pack root; they belong in Wallpapers/"
+              exit 1
+            fi
+            for f in CREDITS.md LICENSE; do
+              if ! unzip -l "$z" | grep -q " $root/$f\$"; then
+                echo "::error::$z is missing $f at the pack root"
+                exit 1
+              fi
+            done
+            echo "$z phone layout verified"
+          done
+
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -127,6 +153,11 @@ jobs:
           also include `live-wallpaper.html` for animated wallpaper (Plash on macOS, Lively on
           Windows) — keep it and `wallpapers.js` in the folder with the images. The phone packs
           are a centre crop of the same landscape photographs.
+
+          **New in v1.3.0:** the phone packs keep their images in a `Wallpapers/` subfolder,
+          with `CREDITS.md` and `LICENSE` at the pack root. iOS Files hides the Share sheet's
+          **Save Images** action whenever a selection contains anything that isn't an image, so
+          the old flat layout made **Select All** a dead end.
 
           Install instructions: <https://background.golf>
 
