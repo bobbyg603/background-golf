@@ -301,16 +301,16 @@ or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:Borre_Golf_Course_in_the_fall_-_panoramio.jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/6/60/Borre_Golf_Course_in_the_fall_-_panoramio.jpg
 
-## 27. Bro Hof Slott Golf Club
-**Location:** Bro, Uppland, Sweden  
-**About this shot:** Aerial over the lakeside course in autumn.  
+## 27. Long Reef Golf Club
+**Location:** Collaroy, Sydney, Australia  
+**About this shot:** Aerial of the headland course between two beaches.  
 
-- **Photographer:** Connel
-- **License:** CC BY-SA 3.0
-- **Original resolution:** 7360×4912
-- **Original filename:** `Bro Hof Slott, Bro.jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:Bro_Hof_Slott,_Bro.jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/0/01/Bro_Hof_Slott%2C_Bro.jpg
+- **Photographer:** Dietmar Rabich
+- **License:** CC BY-SA 4.0
+- **Original resolution:** 6019×4013
+- **Original filename:** `Sydney (AU), Long Reef Beach -- 2019 -- 2616.jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Long_Reef_Beach_--_2019_--_2616.jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/c/c1/Sydney_%28AU%29%2C_Long_Reef_Beach_--_2019_--_2616.jpg
 
 ## 28. Maurholen Golfpark
 **Location:** Hellvik, Rogaland, Norway  
@@ -499,16 +499,16 @@ or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:Pelican_Hill_and_South_CDM_by_Don_Ramey_Logan.jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/1/1d/Pelican_Hill_and_South_CDM_by_Don_Ramey_Logan.jpg
 
-## 45. Mountain View Golf Course
-**Location:** Ewing Township, New Jersey, USA  
-**About this shot:** 14th fairway, frosted over and lost in fog.  
+## 45. El Gouna Golf Club
+**Location:** El Gouna, Red Sea, Egypt  
+**About this shot:** Low sun over the lagoon and palms.  
 
-- **Photographer:** Famartin
-- **License:** CC BY-SA 4.0
-- **Original resolution:** 5712×4284
-- **Original filename:** `2025-12-29 07 25 46 Foggy view east-northeast up the 14th hole fairway at Mountain View Golf Course in Ewing Township, Mercer County, New Jersey.jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:2025-12-29_07_25_46_Foggy_view_east-northeast_up_the_14th_hole_fairway_at_Mountain_View_Golf_Course_in_Ewing_Township,_Mercer_County,_New_Jersey.jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/3/36/2025-12-29_07_25_46_Foggy_view_east-northeast_up_the_14th_hole_fairway_at_Mountain_View_Golf_Course_in_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg
+- **Photographer:** Krille von Stralau
+- **License:** CC BY 4.0
+- **Original resolution:** 4032×3024
+- **Original filename:** `Viewpoint – El Gouna 2023-04-13 df71b7c4b3e9.jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:Viewpoint_%E2%80%93_El_Gouna_2023-04-13_df71b7c4b3e9.jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/8/8e/Viewpoint_%E2%80%93_El_Gouna_2023-04-13_df71b7c4b3e9.jpg
 
 ## 46. TPC Harding Park
 **Location:** San Francisco, California, USA  
@@ -521,16 +521,16 @@ or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:TPC_Harding_Park_-_First_Tee_(15519189052).jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/9/92/TPC_Harding_Park_-_First_Tee_%2815519189052%29.jpg
 
-## 47. El Gouna Golf Club
-**Location:** El Gouna, Red Sea, Egypt  
-**About this shot:** Low sun over the lagoon and palms.  
+## 47. St. Regis Monarch Beach Golf Links
+**Location:** Dana Point, California, USA  
+**About this shot:** Fairways running down to the ocean.  
 
-- **Photographer:** Krille von Stralau
-- **License:** CC BY 4.0
-- **Original resolution:** 4032×3024
-- **Original filename:** `Viewpoint – El Gouna 2023-04-13 df71b7c4b3e9.jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:Viewpoint_%E2%80%93_El_Gouna_2023-04-13_df71b7c4b3e9.jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/8/8e/Viewpoint_%E2%80%93_El_Gouna_2023-04-13_df71b7c4b3e9.jpg
+- **Photographer:** Prayitno / Thank you for (12 millions +) view from Los Angeles, USA
+- **License:** CC BY 2.0
+- **Original resolution:** 4752×3168
+- **Original filename:** `St. Regis Monarch Beach Golf Links (14596531495).jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:St._Regis_Monarch_Beach_Golf_Links_(14596531495).jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/8/8e/St._Regis_Monarch_Beach_Golf_Links_%2814596531495%29.jpg
 
 ## 48. St. Regis Monarch Beach Golf Links
 **Location:** Dana Point, California, USA  
@@ -587,16 +587,16 @@ or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:Hole_9_Rancho_Manana.jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/b/b1/Hole_9_Rancho_Manana.jpg
 
-## 53. Long Reef Golf Club
-**Location:** Collaroy, Sydney, Australia  
-**About this shot:** Aerial of the headland course between two beaches.  
+## 53. Sunset Golf Course
+**Location:** Middletown, Dauphin County, Pennsylvania, USA  
+**About this shot:** Aerial at golden hour.  
 
-- **Photographer:** Dietmar Rabich
-- **License:** CC BY-SA 4.0
-- **Original resolution:** 6019×4013
-- **Original filename:** `Sydney (AU), Long Reef Beach -- 2019 -- 2616.jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Long_Reef_Beach_--_2019_--_2616.jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/c/c1/Sydney_%28AU%29%2C_Long_Reef_Beach_--_2019_--_2616.jpg
+- **Photographer:** formulanone
+- **License:** CC BY-SA 2.0
+- **Original resolution:** 3600×2400
+- **Original filename:** `Sunset Golf Course Aerial - Middletown (51146830409).jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:Sunset_Golf_Course_Aerial_-_Middletown_(51146830409).jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/c/cd/Sunset_Golf_Course_Aerial_-_Middletown_%2851146830409%29.jpg
 
 ## 54. Copperleaf Golf & Country Estate
 **Location:** Centurion, Gauteng, South Africa  
@@ -707,7 +707,7 @@ or content changes.
 | 24 | Golf course in Clackmannanshire | Clackmannanshire, Scotland | John Knight from Clackmannanshire, Scotland | CC BY 2.0 |
 | 25 | Vestmannaeyjar Golf Club | Heimaey, Westman Islands, Iceland | Wikipelore | CC BY-SA 4.0 |
 | 26 | Borre Golfbane | Borre, Vestfold, Norway | Michal Hope | CC BY-SA 3.0 |
-| 27 | Bro Hof Slott Golf Club | Bro, Uppland, Sweden | Connel | CC BY-SA 3.0 |
+| 27 | Long Reef Golf Club | Collaroy, Sydney, Australia | Dietmar Rabich | CC BY-SA 4.0 |
 | 28 | Maurholen Golfpark | Hellvik, Rogaland, Norway | Rsped | CC BY-SA 3.0 |
 | 29 | Skaftö Golfklubb | Skaftö, Bohuslän, Sweden | Fanny S Forsdik | CC BY-SA 3.0 |
 | 30 | Engadine Golf Club | Samedan, Graubünden, Switzerland | Engadine Golf Club | CC BY-SA 4.0 |
@@ -725,15 +725,15 @@ or content changes.
 | 42 | Half Moon Bay Golf Links | Half Moon Bay, California, USA | Eduardo Manchon | CC BY-SA 3.0 |
 | 43 | The Ranch at Laguna Beach | Laguna Beach, California, USA | Ranchlb | CC BY 4.0 |
 | 44 | Pelican Hill Golf Club | Newport Coast, California, USA | Don Ramey Logan | CC BY-SA 4.0 |
-| 45 | Mountain View Golf Course | Ewing Township, New Jersey, USA | Famartin | CC BY-SA 4.0 |
+| 45 | El Gouna Golf Club | El Gouna, Red Sea, Egypt | Krille von Stralau | CC BY 4.0 |
 | 46 | TPC Harding Park | San Francisco, California, USA | Tinou Bao from San Francisco, USA | CC BY 2.0 |
-| 47 | El Gouna Golf Club | El Gouna, Red Sea, Egypt | Krille von Stralau | CC BY 4.0 |
+| 47 | St. Regis Monarch Beach Golf Links | Dana Point, California, USA | Prayitno / Thank you for (12 millions +) view from Los Angeles, USA | CC BY 2.0 |
 | 48 | St. Regis Monarch Beach Golf Links | Dana Point, California, USA | Prayitno / Thank you for (12 millions +) view from Los Angeles, USA | CC BY 2.0 |
 | 49 | Solvang Golf Course | Santa Ynez Valley, California, USA | Gema98 | CC BY-SA 4.0 |
 | 50 | Sunriver Meadows Golf Course | Sunriver, Oregon, USA | Kirt Edblom from Corvallis, Oregon, United States | CC BY-SA 2.0 |
 | 51 | Mount Washington Resort | Bretton Woods, New Hampshire, USA | Buddymydog1972 | CC BY-SA 3.0 |
 | 52 | Rancho Mañana Golf Club | Cave Creek, Arizona, USA | Jeff | CC BY 2.0 |
-| 53 | Long Reef Golf Club | Collaroy, Sydney, Australia | Dietmar Rabich | CC BY-SA 4.0 |
+| 53 | Sunset Golf Course | Middletown, Dauphin County, Pennsylvania, USA | formulanone | CC BY-SA 2.0 |
 | 54 | Copperleaf Golf & Country Estate | Centurion, Gauteng, South Africa | The05boy | CC BY 4.0 |
 | 55 | Lake Karrinyup Country Club | Perth, Western Australia, Australia | Lukas.j.michel | CC BY-SA 3.0 |
 | 56 | Golf course in Rayong | Ban Chang, Rayong Province, Thailand | PattayaPatrol | CC BY-SA 4.0 |
