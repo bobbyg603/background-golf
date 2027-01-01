@@ -75,7 +75,12 @@ jobs:
       - name: Package release ZIPs
         run: ./scripts/package.sh
 
+      # LC_ALL=C: unzip garbles some accented names when it lists them (the É in
+      # "Golf d'Étretat"), and in a UTF-8 locale grep then skips that line, so a
+      # complete pack counts as 59.
       - name: Verify packs
+        env:
+          LC_ALL: C
         run: |
           ls -lh dist/
           for z in dist/*.zip; do
