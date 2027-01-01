@@ -136,16 +136,16 @@ or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:Bandon_Dunes_Resort-7.jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/8/82/Bandon_Dunes_Resort-7.jpg
 
-## 12. Bandon Dunes Golf Resort
-**Location:** Bandon, Oregon, USA  
-**About this shot:** Fairway through gorse and native grasses.  
+## 12. Narin & Portnoo Golf Club
+**Location:** Portnoo, County Donegal, Ireland  
+**About this shot:** Duneside tee above a long curve of beach.  
 
-- **Photographer:** Visitor7
-- **License:** CC BY-SA 3.0
-- **Original resolution:** 4608×3072
-- **Original filename:** `Bandon Dunes Resort-6.jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:Bandon_Dunes_Resort-6.jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/3/3d/Bandon_Dunes_Resort-6.jpg
+- **Photographer:** Bernard Gagnon
+- **License:** CC BY-SA 4.0
+- **Original resolution:** 5456×3632
+- **Original filename:** `Narin & Portnoo Golf Club 02.jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:Narin_%26_Portnoo_Golf_Club_02.jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/2/22/Narin_%26_Portnoo_Golf_Club_02.jpg
 
 ## 13. Turnberry, Ailsa Course
 **Location:** Ayrshire, Scotland  
@@ -169,16 +169,16 @@ or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:The_Old_Course,_St_Andrews-Geograph-3632139-by-Neil-Theasby.jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/8/84/The_Old_Course%2C_St_Andrews-Geograph-3632139-by-Neil-Theasby.jpg
 
-## 15. Royal County Down Golf Club
-**Location:** Newcastle, County Down, Northern Ireland  
-**About this shot:** Old Tom Morris design, seen from Donard Wood over Dundrum Bay.  
+## 15. Golf d'Étretat
+**Location:** Étretat, Normandy, France  
+**About this shot:** Fairways along the chalk cliffs, above the Porte d'Aval arch.  
 
-- **Photographer:** Eric Jones
+- **Photographer:** Benh LIEU SONG from Torcy, France
 - **License:** CC BY-SA 2.0
-- **Original resolution:** 3208×2236
-- **Original filename:** `The Royal County Down Golf Club viewed from Donard Wood - geograph.org.uk - 6145368.jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:The_Royal_County_Down_Golf_Club_viewed_from_Donard_Wood_-_geograph.org.uk_-_6145368.jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/c/ca/The_Royal_County_Down_Golf_Club_viewed_from_Donard_Wood_-_geograph.org.uk_-_6145368.jpg
+- **Original resolution:** 5184×3456
+- **Original filename:** `Falaises d'Étretat (17699518611).jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:Falaises_d%27%C3%89tretat_(17699518611).jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/4/49/Falaises_d%27%C3%89tretat_%2817699518611%29.jpg
 
 ## 16. Waterville Golf Links
 **Location:** Waterville, County Kerry, Ireland  
@@ -191,16 +191,16 @@ or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:Waterville_Golf_Links_-_18th_hole.jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/1/10/Waterville_Golf_Links_-_18th_hole.jpg
 
-## 17. County Sligo Golf Club
-**Location:** Rosses Point, County Sligo, Ireland  
-**About this shot:** 1st hole, links running toward the Atlantic.  
+## 17. Kanucha Golf Course
+**Location:** Nago, Okinawa, Japan  
+**About this shot:** Green hills running down to the bay.  
 
-- **Photographer:** Bernard Gagnon
+- **Photographer:** Kugel~commonswiki
 - **License:** CC BY-SA 4.0
-- **Original resolution:** 5372×3576
-- **Original filename:** `County Sligo Golf Club - 1st hole.jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:County_Sligo_Golf_Club_-_1st_hole.jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/1/1f/County_Sligo_Golf_Club_-_1st_hole.jpg
+- **Original resolution:** 6000×4000
+- **Original filename:** `Golf course at Kanucha Resort 202111 01.jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:Golf_course_at_Kanucha_Resort_202111_01.jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/d/d9/Golf_course_at_Kanucha_Resort_202111_01.jpg
 
 ## 18. County Sligo Golf Club
 **Location:** Rosses Point, County Sligo, Ireland  
@@ -257,16 +257,16 @@ or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:18th_Hole,_Alva.jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/0/0b/18th_Hole%2C_Alva.jpg
 
-## 23. Alva Golf Club
-**Location:** Alva, Clackmannanshire, Scotland  
-**About this shot:** Autumn colour along the fairway.  
+## 23. The Hills Golf Club
+**Location:** Arrowtown, Otago, New Zealand  
+**About this shot:** Red grasses and golden hills, with Lake Hayes behind.  
 
-- **Photographer:** John Knight
-- **License:** CC BY 2.0
-- **Original resolution:** 7952×5304
-- **Original filename:** `Trees in October - Alva golf course.jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:Trees_in_October_-_Alva_golf_course.jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/9/97/Trees_in_October_-_Alva_golf_course.jpg
+- **Photographer:** Michelle Maria
+- **License:** CC BY 3.0
+- **Original resolution:** 4967×3287
+- **Original filename:** `The Hills Golf Course, Queenstown, New Zealand - panoramio.jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:The_Hills_Golf_Course,_Queenstown,_New_Zealand_-_panoramio.jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/8/84/The_Hills_Golf_Course%2C_Queenstown%2C_New_Zealand_-_panoramio.jpg
 
 ## 24. Golf course in Clackmannanshire
 **Location:** Clackmannanshire, Scotland  
@@ -312,16 +312,16 @@ or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:Bro_Hof_Slott,_Bro.jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/0/01/Bro_Hof_Slott%2C_Bro.jpg
 
-## 28. Bro Hof Slott Golf Club
-**Location:** Bro, Uppland, Sweden  
-**About this shot:** Aerial across greens and water hazards.  
+## 28. Maurholen Golfpark
+**Location:** Hellvik, Rogaland, Norway  
+**About this shot:** 4th green, set between the water and bare rock.  
 
-- **Photographer:** Connel
+- **Photographer:** Rsped
 - **License:** CC BY-SA 3.0
-- **Original resolution:** 7360×4912
-- **Original filename:** `Bro Hof Slott Bro.jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:Bro_Hof_Slott_Bro.jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/0/01/Bro_Hof_Slott_Bro.jpg
+- **Original resolution:** 3888×2592
+- **Original filename:** `Hull4EGK.jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:Hull4EGK.jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/7/7f/Hull4EGK.jpg
 
 ## 29. Skaftö Golfklubb
 **Location:** Skaftö, Bohuslän, Sweden  
@@ -334,16 +334,16 @@ or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:Chipping_hole_15_-_Skaft%C3%B6_golf_-_panoramio.jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/d/d3/Chipping_hole_15_-_Skaft%C3%B6_golf_-_panoramio.jpg
 
-## 30. Golf de Saint-Martin-Bellevue
-**Location:** Haute-Savoie, France  
-**About this shot:** Snow-capped Alps behind the fairway.  
+## 30. Engadine Golf Club
+**Location:** Samedan, Graubünden, Switzerland  
+**About this shot:** Sun over the ridge at the par-3 15th.  
 
-- **Photographer:** Guilhem Vellut from Annecy, France
-- **License:** CC BY 2.0
-- **Original resolution:** 6240×4160
-- **Original filename:** `Golf @ Saint-Martin-Bellevue (51019082813).jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:Golf_@_Saint-Martin-Bellevue_(51019082813).jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/8/8a/Golf_%40_Saint-Martin-Bellevue_%2851019082813%29.jpg
+- **Photographer:** Engadine Golf Club
+- **License:** CC BY-SA 4.0
+- **Original resolution:** 4793×2844
+- **Original filename:** `Engadine Golf Club Golfanlage Samedan.jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:Engadine_Golf_Club_Golfanlage_Samedan.jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/7/78/Engadine_Golf_Club_Golfanlage_Samedan.jpg
 
 ## 31. Campo de Golf El Saler
 **Location:** Valencia, Spain  
@@ -378,16 +378,16 @@ or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:My_visit_to_Tunnel_Mountain_Banff_Alberta_Canada_(14512216970).jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/b/b8/My_visit_to_Tunnel_Mountain_Banff_Alberta_Canada_%2814512216970%29.jpg
 
-## 34. Banff Springs Golf Course
-**Location:** Banff National Park, Alberta, Canada  
-**About this shot:** The course framed by pines from Tunnel Mountain.  
+## 34. Golfclub Urslautal
+**Location:** Saalfelden, Salzburg, Austria  
+**About this shot:** Late autumn trees below the snow-dusted Alps.  
 
-- **Photographer:** Thank you for visiting my page from Canada
-- **License:** CC BY 2.0
-- **Original resolution:** 5184×3456
-- **Original filename:** `My visit to Tunnel Mountain Banff Alberta Canada (14512470387).jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:My_visit_to_Tunnel_Mountain_Banff_Alberta_Canada_(14512470387).jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/9/93/My_visit_to_Tunnel_Mountain_Banff_Alberta_Canada_%2814512470387%29.jpg
+- **Photographer:** Wald1siedel
+- **License:** CC BY-SA 4.0
+- **Original resolution:** 6012×3919
+- **Original filename:** `Golfplatz Urslautal, Saalfelden 06.JPG`
+- **Source page:** https://commons.wikimedia.org/wiki/File:Golfplatz_Urslautal,_Saalfelden_06.JPG
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/3/3f/Golfplatz_Urslautal%2C_Saalfelden_06.JPG
 
 ## 35. Ka'anapali Golf Courses
 **Location:** Ka'anapali, Maui, Hawaii, USA  
@@ -477,16 +477,16 @@ or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:Half_Moon_Bay_-_panoramio.jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/6/66/Half_Moon_Bay_-_panoramio.jpg
 
-## 43. Newport Coast
-**Location:** Newport Beach, California, USA  
-**About this shot:** Rolling coastal fairways above the Pacific.  
+## 43. The Ranch at Laguna Beach
+**Location:** Laguna Beach, California, USA  
+**About this shot:** Aerial of the nine-hole canyon course, with the Pacific beyond.  
 
-- **Photographer:** Jack CameraMan
-- **License:** CC BY 3.0
-- **Original resolution:** 4928×3264
-- **Original filename:** `Newport Coast, Newport Beach, CA, USA - panoramio.jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:Newport_Coast,_Newport_Beach,_CA,_USA_-_panoramio.jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/3/3c/Newport_Coast%2C_Newport_Beach%2C_CA%2C_USA_-_panoramio.jpg
+- **Photographer:** Ranchlb
+- **License:** CC BY 4.0
+- **Original resolution:** 5464×3070
+- **Original filename:** `ResortAerialView.jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:ResortAerialView.jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/5/5b/ResortAerialView.jpg
 
 ## 44. Pelican Hill Golf Club
 **Location:** Newport Coast, California, USA  
@@ -499,16 +499,16 @@ or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:Pelican_Hill_and_South_CDM_by_Don_Ramey_Logan.jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/1/1d/Pelican_Hill_and_South_CDM_by_Don_Ramey_Logan.jpg
 
-## 45. Lake Merced Golf Club
-**Location:** Daly City, California, USA  
-**About this shot:** Monochrome study of cypress and fairway.  
+## 45. Mountain View Golf Course
+**Location:** Ewing Township, New Jersey, USA  
+**About this shot:** 14th fairway, frosted over and lost in fog.  
 
-- **Photographer:** Clyde Charles Brown
+- **Photographer:** Famartin
 - **License:** CC BY-SA 4.0
-- **Original resolution:** 6240×4160
-- **Original filename:** `Lake Merced Golf Club, San Francisco, California, US.jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:Lake_Merced_Golf_Club,_San_Francisco,_California,_US.jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/5/5e/Lake_Merced_Golf_Club%2C_San_Francisco%2C_California%2C_US.jpg
+- **Original resolution:** 5712×4284
+- **Original filename:** `2025-12-29 07 25 46 Foggy view east-northeast up the 14th hole fairway at Mountain View Golf Course in Ewing Township, Mercer County, New Jersey.jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:2025-12-29_07_25_46_Foggy_view_east-northeast_up_the_14th_hole_fairway_at_Mountain_View_Golf_Course_in_Ewing_Township,_Mercer_County,_New_Jersey.jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/3/36/2025-12-29_07_25_46_Foggy_view_east-northeast_up_the_14th_hole_fairway_at_Mountain_View_Golf_Course_in_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg
 
 ## 46. TPC Harding Park
 **Location:** San Francisco, California, USA  
@@ -521,16 +521,16 @@ or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:TPC_Harding_Park_-_First_Tee_(15519189052).jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/9/92/TPC_Harding_Park_-_First_Tee_%2815519189052%29.jpg
 
-## 47. St. Regis Monarch Beach Golf Links
-**Location:** Dana Point, California, USA  
-**About this shot:** Fairways running down to the ocean.  
+## 47. El Gouna Golf Club
+**Location:** El Gouna, Red Sea, Egypt  
+**About this shot:** Low sun over the lagoon and palms.  
 
-- **Photographer:** Prayitno / Thank you for (12 millions +) view from Los Angeles, USA
-- **License:** CC BY 2.0
-- **Original resolution:** 4752×3168
-- **Original filename:** `St. Regis Monarch Beach Golf Links (14596531495).jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:St._Regis_Monarch_Beach_Golf_Links_(14596531495).jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/8/8e/St._Regis_Monarch_Beach_Golf_Links_%2814596531495%29.jpg
+- **Photographer:** Krille von Stralau
+- **License:** CC BY 4.0
+- **Original resolution:** 4032×3024
+- **Original filename:** `Viewpoint – El Gouna 2023-04-13 df71b7c4b3e9.jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:Viewpoint_%E2%80%93_El_Gouna_2023-04-13_df71b7c4b3e9.jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/8/8e/Viewpoint_%E2%80%93_El_Gouna_2023-04-13_df71b7c4b3e9.jpg
 
 ## 48. St. Regis Monarch Beach Golf Links
 **Location:** Dana Point, California, USA  
@@ -565,16 +565,16 @@ or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:Pond_at_Sunriver_Meadows_course.jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/7/7c/Pond_at_Sunriver_Meadows_course.jpg
 
-## 51. Sunriver Woodlands Golf Course
-**Location:** Sunriver, Oregon, USA  
-**About this shot:** Big sky over the pines.  
+## 51. Mount Washington Resort
+**Location:** Bretton Woods, New Hampshire, USA  
+**About this shot:** Canada geese on the grass, under early snow on the mountains.  
 
-- **Photographer:** ryan harvey from Portland, OR
-- **License:** CC BY-SA 2.0
-- **Original resolution:** 5616×3744
-- **Original filename:** `Sunriver Woodlands Golf Course.jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:Sunriver_Woodlands_Golf_Course.jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/f/f9/Sunriver_Woodlands_Golf_Course.jpg
+- **Photographer:** Buddymydog1972
+- **License:** CC BY-SA 3.0
+- **Original resolution:** 4928×3264
+- **Original filename:** `Mount Washington Hotel Resort golf course.JPG`
+- **Source page:** https://commons.wikimedia.org/wiki/File:Mount_Washington_Hotel_Resort_golf_course.JPG
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/2/2d/Mount_Washington_Hotel_Resort_golf_course.JPG
 
 ## 52. Rancho Mañana Golf Club
 **Location:** Cave Creek, Arizona, USA  
@@ -587,16 +587,16 @@ or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:Hole_9_Rancho_Manana.jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/b/b1/Hole_9_Rancho_Manana.jpg
 
-## 53. Sunset Golf Course
-**Location:** Middletown, Dauphin County, Pennsylvania, USA  
-**About this shot:** Aerial at golden hour.  
+## 53. Long Reef Golf Club
+**Location:** Collaroy, Sydney, Australia  
+**About this shot:** Aerial of the headland course between two beaches.  
 
-- **Photographer:** formulanone
-- **License:** CC BY-SA 2.0
-- **Original resolution:** 3600×2400
-- **Original filename:** `Sunset Golf Course Aerial - Middletown (51146830409).jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:Sunset_Golf_Course_Aerial_-_Middletown_(51146830409).jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/c/cd/Sunset_Golf_Course_Aerial_-_Middletown_%2851146830409%29.jpg
+- **Photographer:** Dietmar Rabich
+- **License:** CC BY-SA 4.0
+- **Original resolution:** 6019×4013
+- **Original filename:** `Sydney (AU), Long Reef Beach -- 2019 -- 2616.jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Long_Reef_Beach_--_2019_--_2616.jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/c/c1/Sydney_%28AU%29%2C_Long_Reef_Beach_--_2019_--_2616.jpg
 
 ## 54. Copperleaf Golf & Country Estate
 **Location:** Centurion, Gauteng, South Africa  
@@ -692,29 +692,29 @@ or content changes.
 | 09 | Ballybunion Golf Club | Ballybunion, County Kerry, Ireland | Bernard Gagnon | CC BY-SA 4.0 |
 | 10 | Ballybunion Golf Club | Ballybunion, County Kerry, Ireland | Bernard Gagnon | CC BY-SA 4.0 |
 | 11 | Bandon Dunes Golf Resort | Bandon, Oregon, USA | Visitor7 | CC BY-SA 3.0 |
-| 12 | Bandon Dunes Golf Resort | Bandon, Oregon, USA | Visitor7 | CC BY-SA 3.0 |
+| 12 | Narin & Portnoo Golf Club | Portnoo, County Donegal, Ireland | Bernard Gagnon | CC BY-SA 4.0 |
 | 13 | Turnberry, Ailsa Course | Ayrshire, Scotland | Ian Dick from Glasgow, UK | CC BY 2.0 |
 | 14 | The Old Course at St Andrews | St Andrews, Fife, Scotland | Neil Theasby | CC BY-SA 2.0 |
-| 15 | Royal County Down Golf Club | Newcastle, County Down, Northern Ireland | Eric Jones | CC BY-SA 2.0 |
+| 15 | Golf d'Étretat | Étretat, Normandy, France | Benh LIEU SONG from Torcy, France | CC BY-SA 2.0 |
 | 16 | Waterville Golf Links | Waterville, County Kerry, Ireland | Bernard Gagnon | CC BY-SA 4.0 |
-| 17 | County Sligo Golf Club | Rosses Point, County Sligo, Ireland | Bernard Gagnon | CC BY-SA 4.0 |
+| 17 | Kanucha Golf Course | Nago, Okinawa, Japan | Kugel~commonswiki | CC BY-SA 4.0 |
 | 18 | County Sligo Golf Club | Rosses Point, County Sligo, Ireland | Bernard Gagnon | CC BY-SA 4.0 |
 | 19 | County Sligo Golf Club | Rosses Point, County Sligo, Ireland | Bernard Gagnon | CC BY-SA 4.0 |
 | 20 | Old Head Golf Links | Kinsale, County Cork, Ireland | Jonjobaker | CC BY-SA 4.0 |
 | 21 | Alva Golf Club | Alva, Clackmannanshire, Scotland | John Knight | CC BY 2.0 |
 | 22 | Alva Golf Club | Alva, Clackmannanshire, Scotland | John Knight | CC BY 2.0 |
-| 23 | Alva Golf Club | Alva, Clackmannanshire, Scotland | John Knight | CC BY 2.0 |
+| 23 | The Hills Golf Club | Arrowtown, Otago, New Zealand | Michelle Maria | CC BY 3.0 |
 | 24 | Golf course in Clackmannanshire | Clackmannanshire, Scotland | John Knight from Clackmannanshire, Scotland | CC BY 2.0 |
 | 25 | Vestmannaeyjar Golf Club | Heimaey, Westman Islands, Iceland | Wikipelore | CC BY-SA 4.0 |
 | 26 | Borre Golfbane | Borre, Vestfold, Norway | Michal Hope | CC BY-SA 3.0 |
 | 27 | Bro Hof Slott Golf Club | Bro, Uppland, Sweden | Connel | CC BY-SA 3.0 |
-| 28 | Bro Hof Slott Golf Club | Bro, Uppland, Sweden | Connel | CC BY-SA 3.0 |
+| 28 | Maurholen Golfpark | Hellvik, Rogaland, Norway | Rsped | CC BY-SA 3.0 |
 | 29 | Skaftö Golfklubb | Skaftö, Bohuslän, Sweden | Fanny S Forsdik | CC BY-SA 3.0 |
-| 30 | Golf de Saint-Martin-Bellevue | Haute-Savoie, France | Guilhem Vellut from Annecy, France | CC BY 2.0 |
+| 30 | Engadine Golf Club | Samedan, Graubünden, Switzerland | Engadine Golf Club | CC BY-SA 4.0 |
 | 31 | Campo de Golf El Saler | Valencia, Spain | Paradores | CC BY-SA 4.0 |
 | 32 | Banff Springs Golf Course | Banff National Park, Alberta, Canada | Thank you for visiting my page from Canada | CC BY 2.0 |
 | 33 | Banff Springs Golf Course | Banff National Park, Alberta, Canada | Thank you for visiting my page from Canada | CC BY 2.0 |
-| 34 | Banff Springs Golf Course | Banff National Park, Alberta, Canada | Thank you for visiting my page from Canada | CC BY 2.0 |
+| 34 | Golfclub Urslautal | Saalfelden, Salzburg, Austria | Wald1siedel | CC BY-SA 4.0 |
 | 35 | Ka'anapali Golf Courses | Ka'anapali, Maui, Hawaii, USA | dronepicr | CC BY 2.0 |
 | 36 | Makena Golf Course | Maluaka Beach, Maui, Hawaii, USA | dronepicr | CC BY 2.0 |
 | 37 | Makai Golf Club | Princeville, Kauai, Hawaii, USA | dronepicr | CC BY 2.0 |
@@ -723,17 +723,17 @@ or content changes.
 | 40 | Waikoloa Golf Course | Waikoloa, Hawaii Island, Hawaii, USA | Raita Futo from Tokyo, Japan | CC BY 2.0 |
 | 41 | Half Moon Bay Golf Links | Half Moon Bay, California, USA | MARELBU | CC BY 3.0 |
 | 42 | Half Moon Bay Golf Links | Half Moon Bay, California, USA | Eduardo Manchon | CC BY-SA 3.0 |
-| 43 | Newport Coast | Newport Beach, California, USA | Jack CameraMan | CC BY 3.0 |
+| 43 | The Ranch at Laguna Beach | Laguna Beach, California, USA | Ranchlb | CC BY 4.0 |
 | 44 | Pelican Hill Golf Club | Newport Coast, California, USA | Don Ramey Logan | CC BY-SA 4.0 |
-| 45 | Lake Merced Golf Club | Daly City, California, USA | Clyde Charles Brown | CC BY-SA 4.0 |
+| 45 | Mountain View Golf Course | Ewing Township, New Jersey, USA | Famartin | CC BY-SA 4.0 |
 | 46 | TPC Harding Park | San Francisco, California, USA | Tinou Bao from San Francisco, USA | CC BY 2.0 |
-| 47 | St. Regis Monarch Beach Golf Links | Dana Point, California, USA | Prayitno / Thank you for (12 millions +) view from Los Angeles, USA | CC BY 2.0 |
+| 47 | El Gouna Golf Club | El Gouna, Red Sea, Egypt | Krille von Stralau | CC BY 4.0 |
 | 48 | St. Regis Monarch Beach Golf Links | Dana Point, California, USA | Prayitno / Thank you for (12 millions +) view from Los Angeles, USA | CC BY 2.0 |
 | 49 | Solvang Golf Course | Santa Ynez Valley, California, USA | Gema98 | CC BY-SA 4.0 |
 | 50 | Sunriver Meadows Golf Course | Sunriver, Oregon, USA | Kirt Edblom from Corvallis, Oregon, United States | CC BY-SA 2.0 |
-| 51 | Sunriver Woodlands Golf Course | Sunriver, Oregon, USA | ryan harvey from Portland, OR | CC BY-SA 2.0 |
+| 51 | Mount Washington Resort | Bretton Woods, New Hampshire, USA | Buddymydog1972 | CC BY-SA 3.0 |
 | 52 | Rancho Mañana Golf Club | Cave Creek, Arizona, USA | Jeff | CC BY 2.0 |
-| 53 | Sunset Golf Course | Middletown, Dauphin County, Pennsylvania, USA | formulanone | CC BY-SA 2.0 |
+| 53 | Long Reef Golf Club | Collaroy, Sydney, Australia | Dietmar Rabich | CC BY-SA 4.0 |
 | 54 | Copperleaf Golf & Country Estate | Centurion, Gauteng, South Africa | The05boy | CC BY 4.0 |
 | 55 | Lake Karrinyup Country Club | Perth, Western Australia, Australia | Lukas.j.michel | CC BY-SA 3.0 |
 | 56 | Golf course in Rayong | Ban Chang, Rayong Province, Thailand | PattayaPatrol | CC BY-SA 4.0 |
