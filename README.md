@@ -176,13 +176,13 @@ every pack. Override for testing with `?platform=macos|windows|linux|ios|android
 
 | Region | Courses |
 |--------|---------|
-| Ireland | Ballybunion ×3, County Sligo ×3, Waterville, Old Head of Kinsale, Royal County Down |
-| Scotland | The Old Course at St Andrews, Turnberry (Ailsa), Alva ×3, Clackmannanshire |
-| Nordic | Lofoten Links ×2, Vestmannaeyjar, Borre, Bro Hof Slott ×2, Skaftö |
-| Europe | Saint-Martin-Bellevue, El Saler |
-| Canada | Banff Springs ×8 |
-| USA | Bandon Dunes ×2, Hawaii ×6, California ×9, Oregon ×2, Arizona, Pennsylvania |
-| Rest of world | Copperleaf (South Africa), Lake Karrinyup (Australia), Rayong ×5 (Thailand) |
+| Ireland | Ballybunion ×3, County Sligo ×2, Waterville, Old Head of Kinsale, Narin & Portnoo |
+| Scotland | The Old Course at St Andrews, Turnberry (Ailsa), Alva ×2, Clackmannanshire |
+| Nordic | Lofoten Links ×2, Vestmannaeyjar, Borre, Maurholen, Skaftö |
+| Europe | Étretat (France), Samedan (Switzerland), Urslautal (Austria), El Saler (Spain) |
+| Canada | Banff Springs ×7 |
+| USA | Hawaii ×6, California ×8, Oregon ×2, Arizona, New Hampshire, Pennsylvania |
+| Rest of world | Copperleaf (South Africa), Lake Karrinyup and Long Reef (Australia), The Hills (New Zealand), Kanucha (Japan), El Gouna (Egypt), Rayong ×5 (Thailand) |
 
 Full details for every image — course, location, photographer, license, original resolution
 and source URL — are in **[CREDITS.md](CREDITS.md)** and machine-readable in `credits.json`.
@@ -191,8 +191,8 @@ and source URL — are in **[CREDITS.md](CREDITS.md)** and machine-readable in `
 
 **None of these photographs are public domain.** Every one requires attribution.
 
-- 37 are **CC BY-SA** — adaptations must be shared under the same license
-- 23 are **CC BY** — attribution required
+- 38 are **CC BY-SA** — adaptations must be shared under the same license
+- 22 are **CC BY** — attribution required
 
 Each wallpaper here is an adaptation (cropped, with a credit composited in) and remains under
 the license of its source photograph. The per-image license is listed in
