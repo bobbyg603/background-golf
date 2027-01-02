@@ -510,16 +510,16 @@ or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:Viewpoint_%E2%80%93_El_Gouna_2023-04-13_df71b7c4b3e9.jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/8/8e/Viewpoint_%E2%80%93_El_Gouna_2023-04-13_df71b7c4b3e9.jpg
 
-## 46. TPC Harding Park
-**Location:** San Francisco, California, USA  
-**About this shot:** Sunrise through the cypress at the first tee.  
+## 46. Club de golf Stoneham
+**Location:** Stoneham-et-Tewkesbury, Quebec, Canada  
+**About this shot:** Aerial over the fairways in autumn, below the Laurentian hills.  
 
-- **Photographer:** Tinou Bao from San Francisco, USA
-- **License:** CC BY 2.0
-- **Original resolution:** 5829×3467
-- **Original filename:** `TPC Harding Park - First Tee (15519189052).jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:TPC_Harding_Park_-_First_Tee_(15519189052).jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/9/92/TPC_Harding_Park_-_First_Tee_%2815519189052%29.jpg
+- **Photographer:** Gabriel Picard
+- **License:** CC BY-SA 4.0
+- **Original resolution:** 5464×3640
+- **Original filename:** `Vue aérienne - Cub de golf Stoneham (4).jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:Vue_a%C3%A9rienne_-_Cub_de_golf_Stoneham_(4).jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/3/37/Vue_a%C3%A9rienne_-_Cub_de_golf_Stoneham_%284%29.jpg
 
 ## 47. St. Regis Monarch Beach Golf Links
 **Location:** Dana Point, California, USA  
@@ -726,7 +726,7 @@ or content changes.
 | 43 | The Ranch at Laguna Beach | Laguna Beach, California, USA | Ranchlb | CC BY 4.0 |
 | 44 | Pelican Hill Golf Club | Newport Coast, California, USA | Don Ramey Logan | CC BY-SA 4.0 |
 | 45 | El Gouna Golf Club | El Gouna, Red Sea, Egypt | Krille von Stralau | CC BY 4.0 |
-| 46 | TPC Harding Park | San Francisco, California, USA | Tinou Bao from San Francisco, USA | CC BY 2.0 |
+| 46 | Club de golf Stoneham | Stoneham-et-Tewkesbury, Quebec, Canada | Gabriel Picard | CC BY-SA 4.0 |
 | 47 | St. Regis Monarch Beach Golf Links | Dana Point, California, USA | Prayitno / Thank you for (12 millions +) view from Los Angeles, USA | CC BY 2.0 |
 | 48 | St. Regis Monarch Beach Golf Links | Dana Point, California, USA | Prayitno / Thank you for (12 millions +) view from Los Angeles, USA | CC BY 2.0 |
 | 49 | Solvang Golf Course | Santa Ynez Valley, California, USA | Gema98 | CC BY-SA 4.0 |
