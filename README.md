@@ -43,9 +43,6 @@ ended up marooned in a large blurred field.
 > `live-wallpaper.html` and `wallpapers.js` elsewhere first, or macOS may not accept the
 > folder. Skip this if you want the live wallpaper — it needs those last two beside the images.
 
-macOS 14 (Sonoma) and later removed the scriptable wallpaper API, so this step is manual —
-there is no reliable way to automate it, which is why this repo ships no install script.
-
 ### Windows 11 / 10
 
 1. Unzip somewhere permanent, e.g. `Pictures\background.golf`

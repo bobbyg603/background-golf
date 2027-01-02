@@ -46,19 +46,14 @@ class Site(unittest.TestCase):
         used = {os.path.basename(f) for f in files} | {"social.jpg"}
         self.assertEqual(set(os.listdir(os.path.join(DOCS, "img"))) - used, set())
 
-    def test_download_sizes_agree(self):
-        # Each ZIP's size is in the download links and again in its setup steps.
-        sizes = {}
-        for line in PAGE.splitlines():
-            zip_name = re.search(r"background-golf-\w+\.zip", line)
-            size = re.search(r"\d+ MB", line)
-            if zip_name and size:
-                sizes.setdefault(zip_name.group(), []).append(size.group())
-        self.assertEqual({z: len(s) for z, s in sizes.items()}, {
-            "background-golf-16x10.zip": 2, "background-golf-16x9.zip": 4,
-            "background-golf-ios.zip": 2, "background-golf-android.zip": 2})
-        for zip_name, found in sizes.items():
-            self.assertEqual(len(set(found)), 1, zip_name)
+    def test_setup_matches_the_download_links(self):
+        # Each device's size and ZIP are in the download links and again in its steps.
+        links = re.findall(r'<a data-platform="(\w+)" data-size="([^"]+)" href="([^"]+)"', PAGE)
+        self.assertEqual(len(links), 5)
+        for platform, size, url in links:
+            guide = PAGE.split(f'<details data-platform="{platform}"')[1].split("</details>")[0]
+            self.assertIn(f"<small>{size}</small>", guide)
+            self.assertEqual(re.findall(r'href="([^"]+\.zip)"', guide), [url])
 
     def test_counts_in_the_text(self):
         share_alike = sum(r["license"].startswith("CC BY-SA") for r in ROWS.values())
