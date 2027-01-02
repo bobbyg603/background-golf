@@ -1,15 +1,16 @@
 /* background.golf
-   Offers the visitor's own download, switches the large photo, and runs the
-   live wallpaper preview. The page works without any of it. */
+   Offers the visitor's own download, enlarges photos, and runs the live
+   wallpaper preview. The page works without any of it. */
 (function () {
   "use strict";
 
   var each = Array.prototype.forEach;
 
   /* ── the visitor's device ───────────────────────────
-     The button becomes their direct download, their setup guide opens, and
-     phones see the gallery as the portrait crops they would get. Override for
-     testing or sharing with ?platform=macos|windows|linux|ios|android. */
+     The button becomes their direct download and their setup guide opens.
+     Narrow screens already get the phone crops from the markup; an iPad, or
+     ?platform=ios on a wide screen, gets them here. Override for testing or
+     sharing with ?platform=macos|windows|linux|ios|android. */
   var NAMES = { macos: "Mac", windows: "Windows", linux: "Linux", ios: "iPhone", android: "Android" };
 
   function detectPlatform() {
@@ -28,14 +29,14 @@
   }
 
   function offerDownload(platform) {
-    var row = document.querySelector('#sizes tr[data-platform="' + platform + '"]');
+    var others = document.getElementById("others");
+    var link = others.querySelector('[data-platform="' + platform + '"]');
     var get = document.getElementById("get");
-    get.href = row.querySelector("a").href;
+    get.href = link.href;
     get.querySelector("b").textContent = "Download for " + NAMES[platform];
-    get.querySelector("span").textContent =
-      row.cells[1].textContent + ", " + row.cells[2].textContent + " ZIP";
-    row.hidden = true;
-    document.querySelector("#sizes caption").textContent = "Other devices";
+    get.querySelector("span").textContent = link.dataset.size + " ZIP";
+    others.querySelector("span").textContent = "Also for";
+    link.remove();
   }
 
   function openGuide(platform) {
@@ -45,18 +46,10 @@
   }
 
   function showPhoneCrops() {
-    each.call(document.querySelectorAll("#gallery .shots"), function (shots) {
-      shots.classList.add("is-portrait");
+    document.getElementById("wall").classList.add("phones");
+    each.call(document.querySelectorAll("#wall .group source"), function (source) {
+      source.media = "all";
     });
-    each.call(document.querySelectorAll("#gallery img"), function (img) {
-      img.removeAttribute("srcset");
-      img.width = 360;
-      img.height = 780;
-      img.src = img.dataset.portrait;
-    });
-    document.getElementById("photosNote").textContent =
-      "Shown as they are cropped in the phone packs, with the course, photographer and license " +
-      "printed small near the bottom.";
   }
 
   var platform = detectPlatform();
@@ -66,70 +59,72 @@
   }
   if (platform === "ios" || platform === "android") showPhoneCrops();
 
-  /* ── the large photo ──────────────────────────────── */
-  var view = document.getElementById("view");
-  var picks = document.querySelectorAll("#picks a");
-  var latestPick = null;
+  /* ── the enlarged photo ───────────────────────────── */
+  var figures = document.querySelectorAll("#wall figure");
+  var viewer = document.getElementById("viewer");
+  var viewed = 0;
 
-  function describe(link) {
-    return {
-      src: link.getAttribute("href"),
-      course: link.querySelector("img").alt,
-      where: link.dataset.where,
-      credit: link.dataset.credit
-    };
+  // A figure's course, place and credit, copied so they always belong together.
+  function captionOf(figure) {
+    return Array.prototype.slice.call(figure.querySelector("figcaption").cloneNode(true).childNodes);
   }
 
-  function pick(link) {
-    var photo = describe(link);
-    var source = view.querySelector("source");
-    var narrow = photo.src.replace("hero-", "square-");
-    latestPick = link;
-    each.call(picks, function (a) { a.removeAttribute("aria-current"); });
-    link.setAttribute("aria-current", "true");
-
-    // Load first, then swap photo and caption together, so the caption never
-    // credits the wrong photographer.
-    var next = new Image();
-    next.onload = function () {
-      if (latestPick !== link) return;
-      var img = view.querySelector("img");
-      source.srcset = narrow;
-      img.src = photo.src;
-      img.alt = photo.course;
-      view.querySelector("b").textContent = photo.course;
-      view.querySelector("span").textContent = photo.where;
-      view.querySelector("small").textContent = "Photo: " + photo.credit;
-    };
-    next.onerror = function () { console.error("Could not load " + next.src); };
-    next.src = window.matchMedia(source.media).matches ? narrow : photo.src;
+  function enlarge(i) {
+    viewed = (i + figures.length) % figures.length;
+    var figure = figures[viewed];
+    var img = viewer.querySelector("img");
+    // Clear the old photo first, so the new credit never sits under it.
+    img.removeAttribute("src");
+    img.alt = figure.querySelector("img").alt;
+    img.src = figure.querySelector("a").href;
+    viewer.querySelector("p").replaceChildren.apply(viewer.querySelector("p"), captionOf(figure));
   }
 
-  each.call(picks, function (link) {
-    link.addEventListener("click", function (e) {
+  each.call(figures, function (figure, i) {
+    figure.querySelector("a").addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
-      pick(link);
+      enlarge(i);
+      viewer.showModal();
     });
   });
 
+  viewer.addEventListener("click", function (e) {
+    if (e.target.dataset.step) enlarge(viewed + Number(e.target.dataset.step));
+    if ("close" in e.target.dataset) viewer.close();
+  });
+  viewer.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") enlarge(viewed - 1);
+    if (e.key === "ArrowRight") enlarge(viewed + 1);
+  });
+  // Return to the photo last seen, which may not be the one that was opened.
+  viewer.addEventListener("close", function () {
+    figures[viewed].querySelector("a").focus();
+  });
+
   /* ── live wallpaper preview ─────────────────────────
-     Runs only while it is on screen. With reduced motion it stays on the first
-     photo. The caption changes halfway through the fade, when the new photo
-     becomes the one you see. */
+     Shows the wall's large photos. Runs only while it is open and on screen.
+     With reduced motion it stays on the first photo. The caption changes halfway
+     through the fade, when the new photo becomes the one you see. */
   var SHOW_MS = 6000, FADE_MS = 2000;
-  var stage = document.getElementById("stage");
-  var pause = document.getElementById("pause");
+  var preview = document.getElementById("preview");
+  var stage = preview.querySelector(".stage");
+  var pause = preview.querySelector("button");
   var layers = stage.querySelectorAll(".layer");
-  // Starts on photo 51, which is already in the markup.
-  var photos = Array.prototype.map.call(picks, describe);
-  var index = 3, front = 0, timer = null, paused = false, onScreen = false;
+  var photos = document.querySelectorAll("#wall .half, #wall .lead2, #wall .lead4");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var next = 0, front = 0, timer = null, paused = false, onScreen = false, started = false;
+
+  function caption(figure) {
+    var el = stage.querySelector("figcaption");
+    el.replaceChildren.apply(el, captionOf(figure));
+  }
 
   function step() {
-    index = (index + 1) % photos.length;
-    var photo = photos[index];
+    var figure = photos[next];
     var back = layers[1 - front];
     var img = back.querySelector("img");
+    next = (next + 1) % photos.length;
     img.onload = function () {
       back.style.setProperty("--dx", (Math.random() * 3 - 1.5).toFixed(2) + "%");
       back.style.setProperty("--dy", (Math.random() * 3 - 1.5).toFixed(2) + "%");
@@ -138,40 +133,37 @@
       back.classList.add("animate", "visible");
       layers[front].classList.remove("visible");
       front = 1 - front;
-      setTimeout(function () {
-        stage.querySelector("b").textContent = photo.course;
-        stage.querySelector("span").textContent = photo.credit;
-      }, FADE_MS / 2);
+      if (started) setTimeout(caption, FADE_MS / 2, figure);
+      else caption(figure);
+      started = true;
       schedule();
     };
     img.onerror = function () {
       console.error("Could not load " + img.src);
       schedule();
     };
-    img.src = photo.src.replace("hero-", "lead-");
+    img.src = figure.querySelector("a").href;
   }
 
   function schedule() {
     clearTimeout(timer);
-    if (paused || !onScreen || document.hidden) return;
+    if (still || paused || !onScreen || document.hidden) return;
     timer = setTimeout(step, SHOW_MS);
   }
 
-  function startPreview() {
-    pause.hidden = false;
-    pause.addEventListener("click", function () {
-      paused = !paused;
-      pause.textContent = paused ? "Play the preview" : "Pause the preview";
-      stage.classList.toggle("is-paused", paused);
-      schedule();
-    });
-    document.addEventListener("visibilitychange", schedule);
-    new IntersectionObserver(function (entries) {
-      onScreen = entries[entries.length - 1].isIntersecting;
-      if (onScreen) layers[front].classList.add("animate");
-      schedule();
-    }, { threshold: 0.3 }).observe(stage);
-  }
-
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) startPreview();
+  preview.hidden = false;
+  pause.hidden = false;
+  pause.parentNode.hidden = still;
+  pause.addEventListener("click", function () {
+    paused = !paused;
+    pause.textContent = paused ? "Play" : "Pause";
+    stage.classList.toggle("is-paused", paused);
+    schedule();
+  });
+  document.addEventListener("visibilitychange", schedule);
+  new IntersectionObserver(function (entries) {
+    onScreen = entries[entries.length - 1].isIntersecting;
+    if (onScreen && !started) step();
+    else schedule();
+  }, { threshold: 0.2 }).observe(stage);
 })();

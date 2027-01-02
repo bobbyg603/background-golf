@@ -20,32 +20,21 @@ ROWS = {r["number"]: r for r in json.loads(read("credits.json"))}
 
 
 class Site(unittest.TestCase):
-    def test_gallery_shows_every_photo_once_with_its_credit(self):
-        gallery = PAGE.split("<!-- gallery:start -->")[1].split("<!-- gallery:end -->")[0]
-        figures = re.findall(r"<figure.*?</figure>", gallery)
-        numbers = [int(re.search(r'src="img/card-(\d+)', f).group(1)) for f in figures]
+    def test_wall_shows_every_photo_once_with_its_credit(self):
+        wall = PAGE.split("<!-- wall:start -->")[1].split("<!-- wall:end -->")[0]
+        figures = re.findall(r"<figure.*?</figure>", wall)
+        numbers = [int(re.search(r'href="img/large-(\d+)', f).group(1)) for f in figures]
         self.assertEqual(sorted(numbers), sorted(ROWS))
         for n, figure in zip(numbers, figures):
+            self.assertEqual(set(re.findall(r"img/\w+-(\d+)", figure)), {f"{n:02d}"})
             r = ROWS[n]
             for field in ("course", "location", "photographer", "license", "source_page"):
                 self.assertIn(html.escape(r[field]), figure, f"photo {n} {field}")
 
-    def test_first_screen_photos_are_credited(self):
-        links = re.findall(r'<a href="img/hero-(\d+).jpg"[^>]*data-where="([^"]*)"'
-                           r' data-credit="([^"]*)"><img[^>]*alt="([^"]*)"', PAGE)
-        self.assertEqual(len(links), 7)
-        for n, where, credit, course in links:
-            r = ROWS[int(n)]
-            self.assertEqual(html.unescape(where), r["location"])
-            self.assertEqual(html.unescape(credit), f"{r['photographer']}, {r['license']}")
-            self.assertEqual(html.unescape(course), r["course"])
-            for prefix in ("square", "lead"):  # built from the hero name in site.js
-                self.assertTrue(os.path.exists(os.path.join(DOCS, "img", f"{prefix}-{n}.jpg")))
-
     def test_local_files_exist(self):
-        files = re.findall(r'(?:src|href|data-portrait)="((?:img|fonts)/[^"]+|[\w-]+\.\w+)"', PAGE)
-        files += re.findall(r"(img/[\w-]+\.jpg) \d+w", PAGE)
-        self.assertGreater(len(files), 120)
+        files = re.findall(r'(?:src|href|srcset)="((?:img|fonts)/[^" ]+|[\w-]+\.\w+)"', PAGE)
+        files += re.findall(r"(img/[\w-]+\.webp) \d+w", PAGE)
+        self.assertGreater(len(files), 180)
         for f in files:
             self.assertTrue(os.path.exists(os.path.join(DOCS, f)), f)
 
