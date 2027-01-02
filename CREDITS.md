@@ -38,27 +38,27 @@ grading, retouching, or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:View_of_Spray_River_and_Banff_Springs_Golf_Course_20240820_1.jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/7/73/View_of_Spray_River_and_Banff_Springs_Golf_Course_20240820_1.jpg
 
-## 03. Banff Springs Golf Course
-**Location:** Banff National Park, Alberta, Canada  
-**About this shot:** Fairway running alongside the river.  
+## 03. Golf des Volcans
+**Location:** Orcines, Puy-de-Dôme, France  
+**About this shot:** Double rainbow beside the Puy de Dôme volcano in November.  
 
-- **Photographer:** Thank you for visiting my page from Canada
-- **License:** CC BY 2.0
-- **Original resolution:** 5184×3456
-- **Original filename:** `View down Banff springs golf course Alberta (9531664377).jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:View_down_Banff_springs_golf_course_Alberta_(9531664377).jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/4/4f/View_down_Banff_springs_golf_course_Alberta_%289531664377%29.jpg
+- **Photographer:** Clermont63
+- **License:** CC BY-SA 3.0
+- **Original resolution:** 4000×3000
+- **Original filename:** `Couvertureyearbook-1.JPG`
+- **Source page:** https://commons.wikimedia.org/wiki/File:Couvertureyearbook-1.JPG
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/8/87/Couvertureyearbook-1.JPG
 
-## 04. Banff Springs Golf Course
-**Location:** Banff National Park, Alberta, Canada  
-**About this shot:** Mount Rundle rising behind the course.  
+## 04. Skeggjabrekkuvöllur
+**Location:** Ólafsfjörður, Iceland  
+**About this shot:** The first fairway in June, with snow still on the mountains.  
 
-- **Photographer:** Thank you for visiting my page from Canada
-- **License:** CC BY 2.0
-- **Original resolution:** 5184×3456
-- **Original filename:** `Rundle mountain from Banff Golf course Alberta Canada (10565742474).jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:Rundle_mountain_from_Banff_Golf_course_Alberta_Canada_(10565742474).jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/0/0c/Rundle_mountain_from_Banff_Golf_course_Alberta_Canada_%2810565742474%29.jpg
+- **Photographer:** Gudrunfema
+- **License:** CC BY-SA 4.0
+- **Original resolution:** 5312×2988
+- **Original filename:** `1. braut.jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:1._braut.jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/4/48/1._braut.jpg
 
 ## 05. Banff Springs Golf Course
 **Location:** Banff National Park, Alberta, Canada  
@@ -684,8 +684,8 @@ grading, retouching, or content changes.
 |---|--------|----------|--------------|---------|
 | 01 | Banff Springs Golf Course | Banff National Park, Alberta, Canada | Jack Borno | CC BY-SA 3.0 |
 | 02 | Banff Springs Golf Course | Banff National Park, Alberta, Canada | DXR | CC BY-SA 4.0 |
-| 03 | Banff Springs Golf Course | Banff National Park, Alberta, Canada | Thank you for visiting my page from Canada | CC BY 2.0 |
-| 04 | Banff Springs Golf Course | Banff National Park, Alberta, Canada | Thank you for visiting my page from Canada | CC BY 2.0 |
+| 03 | Golf des Volcans | Orcines, Puy-de-Dôme, France | Clermont63 | CC BY-SA 3.0 |
+| 04 | Skeggjabrekkuvöllur | Ólafsfjörður, Iceland | Gudrunfema | CC BY-SA 4.0 |
 | 05 | Banff Springs Golf Course | Banff National Park, Alberta, Canada | Thank you for visiting my page from Canada | CC BY 2.0 |
 | 06 | Lofoten Links | Gimsoysand, Lofoten Islands, Norway | Zerblatt | CC BY-SA 4.0 |
 | 07 | Lofoten Links | Gimsoysand, Lofoten Islands, Norway | Zerblatt | CC BY-SA 4.0 |

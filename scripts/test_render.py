@@ -70,12 +70,13 @@ class Render(unittest.TestCase):
 
 
 class FileNames(unittest.TestCase):
-    ACCENTED = {15: "Golf d'Étretat", 29: "Skaftö Golfklubb", 52: "Rancho Mañana Golf Club"}
+    ACCENTED = {4: "Skeggjabrekkuvöllur", 15: "Golf d'Étretat", 29: "Skaftö Golfklubb", 52: "Rancho Mañana Golf Club"}
 
     def test_accents_are_dropped_and_the_rest_is_kept(self):
         for number, course, expected in (
             (15, "Golf d'Étretat", "15 Golf d'Etretat.jpg"),
             (15, "Golf d'E\u0301tretat", "15 Golf d'Etretat.jpg"),
+            (4, "Skeggjabrekkuvöllur", "04 Skeggjabrekkuvollur.jpg"),
             (29, "Skaftö Golfklubb", "29 Skafto Golfklubb.jpg"),
             (52, "Rancho Mañana Golf Club", "52 Rancho Manana Golf Club.jpg"),
             (1, "Sønderjylland Golfklub", "01 Sonderjylland Golfklub.jpg"),
