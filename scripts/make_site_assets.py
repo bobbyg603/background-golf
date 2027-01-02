@@ -6,9 +6,9 @@ slideshow in docs/index.html.
     python3 scripts/make_site_assets.py        # everything
     python3 scripts/make_site_assets.py 23     # only photo 23's images
 
-Either way the markup between the "slides:start" and "slides:end" comments in
+Either way the markup between the "slides" and "crop" comments in
 docs/index.html is rewritten from credits.json, so a replaced photo gets the
-right course, place, photographer and license.
+right course, place, photographer, license and phone crop.
 
 Produces:
     large-NN.webp       every photo (1600px wide)
@@ -23,6 +23,7 @@ drag into Settings -> General -> Social preview (GitHub exposes no API for it).
 """
 import glob, html, json, os, shutil, sys
 from PIL import Image, ImageDraw, ImageFont
+from render import TARGETS, crop_left
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "wallpapers", "16x9")
@@ -44,9 +45,9 @@ SLIDES = [
 KEEP = {2: 80, 4: 100, 5: 100, 6: 70, 7: 90, 23: 60, 34: 70, 35: 90, 37: 100, 45: 0,
         46: 35, 49: 80, 50: 65, 51: 85, 57: 100, 59: 0}
 
-# The example in the "Phone crops" section. The marked strip in style.css is
-# measured for this photo.
-CROP_EXAMPLE = 12
+# The example in the "Phone crops" section, and how to describe what a phone shows.
+CROP_EXAMPLE = 15
+CROP_SHOWS = "the clifftop course, the cliff and the beach below"
 LARGE_W, PHONE_W, THUMB_W = 1600, 600, 320
 
 
@@ -108,14 +109,22 @@ def escaped(n):
     return {k: html.escape(str(v)) for k, v in ROWS[n].items()}
 
 
+def thumb_position(focus):
+    """object-position that centers a phone strip thumbnail (46x72, from a 16:9 image) on `focus`."""
+    shown = (46 / 72) / (16 / 9)
+    return round(100 * min(max((focus - shown / 2) / (1 - shown), 0), 1))
+
+
 def thumb(n):
     r = escaped(n)
     keep = f' data-keep="{KEEP[n]}"' if n in KEEP else ""
+    focus = ROWS[n].get("phone_focus")
+    style = f' style="--focus: {thumb_position(focus)}%"' if focus else ""
     return (
         f'        <li><a href="img/large-{n:02d}.webp" data-phone="img/phone-{n:02d}.webp"'
         f' data-place="{r["location"]}" data-credit="{r["photographer"]}, {r["license"]}"'
         f' data-source="{r["source_page"]}" data-note="{r["note"]}"{keep}>'
-        f'<img loading="lazy" src="img/thumb-{n:02d}.webp" width="320" height="180"'
+        f'<img loading="lazy" src="img/thumb-{n:02d}.webp" width="320" height="180"{style}'
         f' alt="{r["course"]}"></a></li>'
     )
 
@@ -136,14 +145,42 @@ def slides_html():
     ])
 
 
-def write_slides():
-    start, end = "<!-- slides:start -->", "<!-- slides:end -->"
+def crop_edges(n):
+    """How far the phone crop is from each side of the 16:9 version, in percent."""
+    w, h = map(int, ROWS[n]["original_resolution"].split("x"))
+    phone_w, phone_h = TARGETS["ios"]["size"]
+    width = h * phone_w / phone_h
+    left = crop_left(w, width, ROWS[n].get("phone_focus", 0.5))
+    shown = min(w, h * 16 / 9)
+    margin = (w - shown) / 2
+    return 100 * (left - margin) / shown, 100 * (w - margin - left - width) / shown
+
+
+def crop_html():
+    left, right = crop_edges(CROP_EXAMPLE)
+    course = escaped(CROP_EXAMPLE)["course"]
+    return f'''      <div class="crop">
+        <figure>
+          <div class="marked" style="--left: {left:.2f}%; --right: {right:.2f}%"><img loading="lazy" src="img/crop-desktop.webp" width="900" height="506" alt="{course}, with a tall rectangle marking {CROP_SHOWS}"></div>
+          <figcaption>Desktop</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="img/crop-phone.webp" width="300" height="650" alt="The phone version, showing {CROP_SHOWS}">
+          <figcaption>Phone</figcaption>
+        </figure>
+      </div>'''
+
+
+def write_page():
     with open(PAGE, encoding="utf-8") as f:
         page = f.read()
-    head, rest = page.split(start)
-    tail = rest.split(end)[1]
+    for name, markup in (("slides", slides_html()), ("crop", crop_html())):
+        start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+        head, rest = page.split(start)
+        tail = rest.split(end)[1]
+        page = f"{head}{start}\n{markup}\n      {end}{tail}"
     with open(PAGE, "w", encoding="utf-8") as f:
-        f.write(f"{head}{start}\n{slides_html()}\n      {end}{tail}")
+        f.write(page)
 
 
 def main():
@@ -152,7 +189,7 @@ def main():
     make_images(wanted)
     if SLIDES[0] in wanted:
         social_card()
-    write_slides()
+    write_page()
     total = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT))
     print(f"{len(wanted)} photos, docs/img/ is now {total / 1e6:.1f} MB")
 

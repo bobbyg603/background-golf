@@ -11,13 +11,18 @@ Requires: Pillow  (pip install Pillow)
 Originals not present? Run scripts/fetch_originals.py first.
 
 Note on the phone sizes: every source photograph is landscape, so the portrait
-targets are a hard centre crop. Compared against blur-fill and partial-crop
-alternatives, the full-bleed crop was clearly the best looking — the others
-left the photo marooned in a large blurred field. The trade-off is that a
-centre crop keeps only the middle of a wide frame, so sweeping panoramas lose
-their edges. Credits are composited after cropping, so they are never lost.
+targets are a hard crop at full height. Compared against blur-fill and
+partial-crop alternatives, the full-bleed crop was clearly the best looking —
+the others left the photo marooned in a large blurred field. The trade-off is
+that a phone shows only about a third of a wide frame, so sweeping panoramas
+lose their edges. Credits are composited after cropping, so they are never lost.
+
+"phone_focus" in credits.json chooses which part a phone shows, so the golf
+stays in the picture. It is where the middle of the crop sits across the photo:
+0 is the left edge, 1 the right edge, and 0.5 (the default) the middle. The
+desktop sizes ignore it and always crop from the middle.
 """
-import glob, json, os, re, sys
+import glob, json, math, os, re, sys
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -97,6 +102,12 @@ def draw_credit(im, course, photographer, lic, style="landscape"):
     return Image.alpha_composite(im.convert("RGBA"), layer).convert("RGB")
 
 
+def crop_left(image_width, width, focus=0.5):
+    """Left edge of a crop centered on `focus`, moved if needed to stay on the photo."""
+    left = math.floor(image_width * focus - width / 2)
+    return min(max(left, 0), image_width - width)
+
+
 def main():
     wanted = sys.argv[1:] or list(TARGETS)
     rows = {r["number"]: r for r in CREDITS}
@@ -124,7 +135,8 @@ def main():
             if scale > 1.0:
                 upscaled.append((name, n, r["course"], round(scale, 3)))
             im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
-            l, t = (im.width - W) // 2, (im.height - H) // 2
+            focus = r.get("phone_focus", 0.5) if style == "portrait" else 0.5
+            l, t = crop_left(im.width, W, focus), (im.height - H) // 2
             im = im.crop((l, t, l + W, t + H))
             im = draw_credit(im, r["course"], r["photographer"], r["license"], style)
             safe = re.sub(r"[/:]", "-", r["course"])

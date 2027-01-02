@@ -123,9 +123,8 @@ details > :last-child { margin-bottom: 32px; }
 .crop figcaption { padding-top: 8px; font-size: 15px; color: var(--soft); }
 .crop { display: grid; grid-template-columns: minmax(0, 3.85fr) minmax(0, 1fr); gap: var(--gap); margin-top: 28px; align-items: start; }
 .marked { position: relative; overflow: hidden; }
-/* The phone crop is 30.7% of this photo's width: 1290/2796 of the height of its
-   5456x3632 original. */
-.marked::after { content: ""; position: absolute; inset: 0 34.65%; border: 2px solid #fff; box-shadow: 0 0 0 100vw #ffffff80; }
+/* scripts/make_site_assets.py works out --left and --right from the phone crop. */
+.marked::after { content: ""; position: absolute; inset: 0 var(--right) 0 var(--left); border: 2px solid #fff; box-shadow: 0 0 0 100vw #ffffff80; }
 
 /* live wallpaper preview */
 .preview { max-width: 760px; margin: 18px 0; }

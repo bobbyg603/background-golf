@@ -14,4 +14,5 @@
 .controls button:first-of-type { margin-left: -11px; }
 .strip { margin-top: 12px; }
 .strip a { width: 46px; }
-.strip img { height: 72px; object-fit: cover; }
+/* Each thumbnail shows the same part of the photo as its phone crop. */
+.strip img { height: 72px; object-fit: cover; object-position: var(--focus, 50%); }

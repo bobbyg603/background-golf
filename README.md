@@ -26,9 +26,9 @@ Grab a ZIP from the [latest release](https://github.com/bobbyg603/background-gol
 On desktop, not sure? Take **16×9** — it fits the large majority of displays.
 
 **A note on the phone packs:** every source photograph is landscape, so the portrait versions
-are a centre crop. They look dramatic and full-bleed, but the far edges of a wide panorama are
-not in frame. Blur-fill and partial-crop alternatives were tried and looked worse — the photo
-ended up marooned in a large blurred field.
+are a full-height crop, positioned photo by photo to show the course. They look dramatic and
+full-bleed, but the rest of a wide panorama is not in frame. Blur-fill and partial-crop
+alternatives were tried and looked worse — the photo ended up marooned in a large blurred field.
 
 ## Install
 

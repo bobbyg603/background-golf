@@ -9,9 +9,10 @@ same credit is burned into the bottom-right corner of every rendered wallpaper.
 cropped, credited wallpapers in this repository are adaptations, and each remains under the 
 license of its source photograph — listed per image below.
 
-Modifications made to every image: scaled and centre-cropped to the target aspect ratio, 
-and a credit line composited into the bottom-right corner. No colour grading, retouching, 
-or content changes.
+Modifications made to every image: scaled and cropped to the target aspect ratio, and a 
+credit line composited into the bottom-right corner. Desktop sizes are cropped from the 
+middle, and phone sizes from the part of the photo that best shows the course. No colour 
+grading, retouching, or content changes.
 
 ---
 
