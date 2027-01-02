@@ -176,9 +176,9 @@ with `?platform=macos|windows|linux|ios|android`.
 |--------|---------|
 | Ireland | Ballybunion ×3, County Sligo ×2, Waterville, Old Head of Kinsale, Narin & Portnoo |
 | Scotland | The Old Course at St Andrews, Turnberry (Ailsa), Alva, Clackmannanshire |
-| Nordic | Lofoten Links ×2, Vestmannaeyjar, Borre, Maurholen, Skaftö, Vasatorp |
-| Europe | Étretat and Lac d'Annecy (France), Samedan (Switzerland), Urslautal (Austria), El Saler (Spain) |
-| Canada | Banff Springs ×7, Stoneham |
+| Nordic | Lofoten Links ×2, Vestmannaeyjar, Skeggjabrekkuvöllur, Borre, Maurholen, Skaftö, Vasatorp |
+| Europe | Étretat, Lac d'Annecy and Golf des Volcans (France), Samedan (Switzerland), Urslautal (Austria), El Saler (Spain) |
+| Canada | Banff Springs ×5, Stoneham |
 | USA | Hawaii ×6, California ×7, Oregon, Arizona, New Hampshire, Pennsylvania |
 | Rest of world | Copperleaf (South Africa), Lake Karrinyup and Long Reef (Australia), The Hills (New Zealand), Kanucha (Japan), El Gouna (Egypt), Rayong ×5 (Thailand) |
 
@@ -189,8 +189,8 @@ and source URL — are in **[CREDITS.md](CREDITS.md)** and machine-readable in `
 
 **None of these photographs are public domain.** Every one requires attribution.
 
-- 39 are **CC BY-SA** — adaptations must be shared under the same license
-- 21 are **CC BY** — attribution required
+- 41 are **CC BY-SA** — adaptations must be shared under the same license
+- 19 are **CC BY** — attribution required
 
 Each wallpaper here is an adaptation (cropped, with a credit composited in) and remains under
 the license of its source photograph. The per-image license is listed in
@@ -230,6 +230,10 @@ TARGETS = {
     "21x9":    {"size": (5120, 2160), "style": "landscape"},   # ultrawide
 }
 ```
+
+Wallpaper file names are plain ASCII (`29 Skafto Golfklubb.jpg`), because Windows may garble
+accents when it unzips a pack. Everywhere else a course keeps its accents. `wallpaper_name` in
+`scripts/render.py` does this.
 
 Because rendering always starts from the untouched originals, restyling is lossless —
 nothing is ever re-encoded from an already-compressed wallpaper.

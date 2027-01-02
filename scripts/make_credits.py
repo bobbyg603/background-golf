@@ -51,6 +51,13 @@ def write_credits():
     print("wrote CREDITS.md")
 
 
+def preview_label(path):
+    """Number and course from credits.json, since file names have no accents."""
+    number = int(os.path.basename(path)[:2])
+    course = next(r["course"] for r in ROWS if r["number"] == number)
+    return f"{number:02d} {course}"[:46]
+
+
 def write_previews():
     src = os.path.join(ROOT, "wallpapers", "16x9")
     files = sorted(glob.glob(os.path.join(src, "*.jpg")))
@@ -75,8 +82,7 @@ def write_previews():
             im = Image.open(f).convert("RGB")
             im.thumbnail((CW - 6, CH - 6))
             sh.paste(im, (x + 3, y + 3))
-            d.text((x + 5, y + CH + 4), os.path.basename(f)[:-4][:46],
-                   fill=(228, 228, 228), font=font)
+            d.text((x + 5, y + CH + 4), preview_label(f), fill=(228, 228, 228), font=font)
         n = i // PER + 1
         sh.save(os.path.join(out, f"contact-sheet-{n}.jpg"), quality=82, optimize=True)
         print(f"wrote preview/contact-sheet-{n}.jpg")
