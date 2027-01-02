@@ -1,5 +1,5 @@
 /* background.golf
-   A gallery wall: white, square and quiet, so the photos bring the color. Deep
+   White, square and quiet, so the photos bring the color. Deep
    green marks the download and nothing else large. */
 
 @font-face {
@@ -37,13 +37,13 @@ code { font: .86em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; over
 h1, h2 { font-weight: 500; letter-spacing: -.028em; line-height: 1.04; text-wrap: balance; }
 
 /* top of the page */
-.top { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.top { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .mark { font-size: 20px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
 .top nav { display: flex; gap: 28px; }
 .top nav a { text-decoration: none; }
 .top nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 
-.intro { display: flex; align-items: end; justify-content: space-between; gap: 24px 48px; padding: 10px 0 28px; }
+.intro { display: flex; align-items: end; justify-content: space-between; gap: 24px 48px; padding: 6px 0 22px; }
 h1 { font-size: clamp(38px, 4.5vw, 76px); margin-left: -.04em; }
 .intro p { margin-top: 10px; }
 .download { flex: none; min-width: 290px; }
@@ -55,35 +55,48 @@ h1 { font-size: clamp(38px, 4.5vw, 76px); margin-left: -.04em; }
 #others { display: flex; flex-wrap: wrap; gap: 0 13px; font-size: 15px; }
 #others span { color: var(--soft); }
 
-/* the wall */
-.first img { aspect-ratio: 1600 / 819; min-height: 300px; max-height: calc(100svh - 366px); object-fit: cover; object-position: 50% 25%; }
-figure > a { display: block; cursor: zoom-in; }
-figcaption { padding-top: 10px; font-size: 14px; line-height: 1.45; color: var(--soft); }
-figcaption b { font-size: 15px; color: var(--ink); }
-figcaption a { text-decoration-color: var(--rule); overflow-wrap: anywhere; }
-figcaption a:hover { color: var(--ink); text-decoration-color: currentColor; }
-.first figcaption > * { margin-right: 12px; }
-.group figcaption > * { display: block; }
-.phone-note { display: none; }
+/* the slideshow */
+.show { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 32px; }
+.frame { position: relative; overflow: hidden; background: #eef1ef; }
+.show .frame {
+  grid-column: 1 / -1;
+  /* As tall as the window allows with the caption and strip below it. */
+  aspect-ratio: 1600 / 819; width: 100%; min-height: 250px; max-height: calc(100svh - 334px);
+  container-type: inline-size;
+  touch-action: pan-y pinch-zoom;
+}
+/* The bottom 9% of a photo, where its credit is printed, stays out of the frame:
+   a wide frame would cut those words in half. The caption has the full credit.
+   5.1cqw is 9% of the height of a 16:9 photo as wide as the frame. */
+.show .frame img { position: absolute; inset: 0; height: max(109.9%, 100% + 5.1cqw); object-fit: cover; object-position: 50% var(--keep, 50%); }
+.frame img { transition: opacity var(--fade, 0s) ease-in-out; }
+.frame img.entering { opacity: 0; }
 
-#wall h2 { margin: clamp(64px, 7vw, 112px) 0 18px; font-size: 21px; letter-spacing: -.01em; }
-.group { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: dense; gap: var(--gap); }
-.first + .phone-note + .group { margin-top: var(--gap); }
-.quarter { grid-column: span 3; }
-.third { grid-column: span 4; }
-.half { grid-column: span 6; }
-.lead2 { grid-column: span 8; grid-row: span 2; }
-.lead4 { grid-column: span 6; grid-row: span 2; }
-.lead2.right { grid-column: 5 / -1; }
-.lead4.right { grid-column: 7 / -1; }
-/* A lead is as tall as the photos beside it. It keeps its right edge, so the
-   credit printed in the photo stays whole. */
-.lead2, .lead4 { display: flex; flex-direction: column; }
-.group > [class^="lead"] > a { flex: 1; position: relative; min-height: 0; }
-.group > [class^="lead"] img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: right; }
+.caption { font-size: 15px; line-height: 1.45; color: var(--soft); }
+.caption > * { margin-right: 12px; }
+.caption b { font-size: 16px; color: var(--ink); }
+.caption a { text-decoration-color: var(--rule); overflow-wrap: anywhere; }
+.caption a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.show .caption, .controls { min-height: 54px; padding: 6px 0; align-content: center; }
+.controls { display: flex; align-items: center; grid-area: 2 / 2; font-size: 15px; font-variant-numeric: tabular-nums; }
+.controls[hidden] { display: none; }
+.controls span { margin-right: 10px; color: var(--soft); }
+.controls button { width: 42px; height: 42px; padding: 11px; }
+.controls button:last-child { margin-right: -11px; }
+.controls button:hover { background: #eef1ef; }
+svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.show.is-playing .play, .show:not(.is-playing) .pause { display: none; }
 
-/* below the wall */
-main > section { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px var(--gap); padding-top: clamp(72px, 9vw, 144px); }
+.strip { grid-column: 1 / -1; display: flex; gap: 8px; list-style: none; overflow-x: auto; scrollbar-width: none; padding: 4px; margin: 0 -4px; }
+.strip::-webkit-scrollbar { display: none; }
+.strip a { display: block; width: 107px; }
+.strip img { opacity: .62; }
+.strip a:hover img, .strip a[aria-current] img { opacity: 1; }
+.strip a[aria-current] { outline: 2px solid var(--green); outline-offset: 2px; }
+.strip a:focus-visible { outline: 4px solid var(--green); outline-offset: 0; }
+
+/* below the slideshow */
+main > section { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 20px var(--gap); padding-top: clamp(64px, 7vw, 112px); }
 section > h2 { font-size: clamp(30px, 2.9vw, 44px); }
 section > div > p { max-width: 42em; }
 section > div > p + p { margin-top: 14px; }
@@ -104,6 +117,7 @@ details dt { font-weight: 600; }
 details dd { margin-bottom: 10px; }
 details > :last-child { margin-bottom: 30px; }
 
+.crop figcaption { padding-top: 8px; font-size: 15px; color: var(--soft); }
 .crop { display: grid; grid-template-columns: minmax(0, 3.85fr) minmax(0, 1fr); gap: var(--gap); margin-top: 28px; align-items: start; }
 .marked { position: relative; overflow: hidden; }
 /* The phone crop is 30.7% of this photo's width: 1290/2796 of the height of its
@@ -112,70 +126,36 @@ details > :last-child { margin-bottom: 30px; }
 
 /* live wallpaper preview */
 .preview { max-width: 760px; margin: 18px 0; }
-.stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); }
-.layer { position: absolute; inset: 0; opacity: 0; transition: opacity 2s ease-in-out; }
-.layer.visible { opacity: 1; }
-.layer img { height: 100%; object-fit: cover; }
-.layer.animate img { animation: drift 9s linear forwards; }
-.stage.is-paused img { animation-play-state: paused; }
-@keyframes drift { to { transform: scale(1.08) translate(var(--dx, 1%), var(--dy, 1%)); } }
-.stage figcaption { position: absolute; left: 16px; bottom: 12px; padding: 0; color: #fff; text-shadow: 0 1px 3px #000, 0 0 14px #000a; }
-.stage figcaption > * { display: block; color: inherit; text-decoration: none; }
+.preview .frame { aspect-ratio: 16 / 9; }
+.preview .frame img { position: absolute; inset: 0; height: 100%; object-fit: cover; animation: drift 10s linear forwards; }
+.preview .caption { padding-top: 8px; }
+.preview.is-paused .frame img { animation-play-state: paused; }
+@keyframes drift { to { transform: scale(1.08) translate(1%, -1%); } }
 
-/* the enlarged photo */
-:root:has(dialog[open]) { overflow: hidden; }
-dialog { border: 0; background: #fff; color: var(--ink); }
-dialog[open] { display: flex; flex-direction: column; width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: var(--edge) var(--edge) 0; }
-dialog img { flex: 1; min-height: 0; object-fit: contain; }
-.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; padding: 16px 0 18px; }
-.bar p { flex: 1 1 320px; font-size: 15px; line-height: 1.45; color: var(--soft); }
-.bar p > * { margin-right: 10px; }
-.bar p b { color: var(--ink); }
-.bar button { padding: 8px 0; }
-
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: clamp(72px, 9vw, 144px); padding-bottom: 40px; font-size: 15px; color: var(--soft); }
-
-/* Phone visitors on a wide screen, such as an iPad, see the phone crops. */
-.phones .phone-note { display: block; margin-top: clamp(40px, 5vw, 72px); }
-.phones .group { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-.phones .group figure { display: block; grid-column: auto; grid-row: auto; }
-.phones .group > figure > a { position: static; }
-.phones .group > figure img { position: static; height: auto; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: clamp(64px, 7vw, 112px); padding-bottom: 40px; font-size: 15px; color: var(--soft); }
 
 @media (max-width: 999px) {
   .intro { flex-direction: column; align-items: stretch; padding-top: 4px; }
-  .lead2, .lead4, .lead2.right, .lead4.right { grid-column: 1 / -1; grid-row: auto; display: block; }
-  .group > [class^="lead"] img { position: static; height: auto; }
-  .beside, .quarter { grid-column: span 6; }
+  .show .frame { max-height: calc(100svh - 430px); }
   main > section { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Phones: the phone crops, in one sideways row per place. */
 @media (max-width: 699px) {
-  .top { height: 60px; }
+  .top { height: 54px; }
   .top nav { gap: 22px; }
-  .intro { gap: 16px; padding-bottom: 20px; }
-  .intro p { margin-top: 6px; }
-  .first img { aspect-ratio: 1; min-height: 0; max-height: none; }
-  .first figcaption > * { display: block; }
-  .phone-note { display: block; margin-top: 36px; }
-  .first + .phone-note + .group { margin-top: 18px; }
-  #wall h2 { margin: 44px 0 14px; font-size: 19px; }
-  .group, .phones .group {
-    display: flex; gap: 14px; margin: 0 calc(-1 * var(--edge)); padding: 3px var(--edge);
-    overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: var(--edge); scrollbar-width: none;
-  }
-  .group figure { flex: none; width: 41vw; scroll-snap-align: start; }
-  /* The opening pair fills the row. */
-  .phone-note + .group figure { width: calc(50% - 7px); }
+  .intro { gap: 14px; padding-bottom: 18px; }
+  .intro p { margin-top: 5px; }
+  .get { padding: 10px 18px 11px; }
+  .caption > * { display: block; }
+  .show .caption { grid-column: 1 / -1; padding-bottom: 0; }
+  .controls { grid-area: 3 / 1 / 4 / 3; margin-left: -11px; }
+  .controls span { order: 1; margin: 0 0 0 auto; }
+  .controls button:last-child { margin-right: 0; }
   .crop { gap: 14px; }
-  .bar { padding-top: 12px; }
-  .bar p { flex-basis: 100%; }
-  .bar p > * { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .layer { transition: none; }
-  .layer.animate img { animation: none; }
+  .frame img { transition: none; }
+  .preview .frame img { animation: none; }
 }

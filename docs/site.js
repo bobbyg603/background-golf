@@ -1,5 +1,5 @@
 /* background.golf
-   Offers the visitor's own download, enlarges photos, and runs the live
+   Offers the visitor's own download, and runs the slideshow and the live
    wallpaper preview. The page works without any of it. */
 (function () {
   "use strict";
@@ -8,9 +8,8 @@
 
   /* ── the visitor's device ───────────────────────────
      The button becomes their direct download and their setup guide opens.
-     Narrow screens already get the phone crops from the markup; an iPad, or
-     ?platform=ios on a wide screen, gets them here. Override for testing or
-     sharing with ?platform=macos|windows|linux|ios|android. */
+     iPhone, iPad and Android visitors see the phone crops. Override for testing
+     or sharing with ?platform=macos|windows|linux|ios|android. */
   var NAMES = { macos: "Mac", windows: "Windows", linux: "Linux", ios: "iPhone", android: "Android" };
 
   function detectPlatform() {
@@ -45,125 +44,219 @@
     });
   }
 
-  function showPhoneCrops() {
-    document.getElementById("wall").classList.add("phones");
-    each.call(document.querySelectorAll("#wall .group source"), function (source) {
-      source.media = "all";
-    });
-  }
-
   var platform = detectPlatform();
   if (platform) {
     offerDownload(platform);
     openGuide(platform);
   }
-  if (platform === "ios" || platform === "android") showPhoneCrops();
 
-  /* ── the enlarged photo ───────────────────────────── */
-  var figures = document.querySelectorAll("#wall figure");
-  var viewer = document.getElementById("viewer");
-  var viewed = 0;
+  /* ── photos that fade into each other ───────────────
+     Returns show(photo, fadeMs, done). The new photo loads first and then fades
+     in on top of the old one. The caption changes halfway through, when the new
+     photo becomes the one you mostly see. */
+  function fader(frame, captionEl, onCaption) {
+    var wanted = null, showing = null, captionTimer = null;
 
-  // A figure's course, place and credit, copied so they always belong together.
-  function captionOf(figure) {
-    return Array.prototype.slice.call(figure.querySelector("figcaption").cloneNode(true).childNodes);
+    function caption(photo) {
+      var course = document.createElement("b");
+      var place = document.createElement("span");
+      var credit = document.createElement("a");
+      course.textContent = photo.course;
+      place.textContent = photo.place;
+      credit.textContent = photo.credit;
+      credit.href = photo.source;
+      captionEl.replaceChildren(course, " ", place, " ", credit);
+      if (onCaption) onCaption(photo);
+    }
+
+    return function show(photo, fadeMs, done) {
+      if (wanted === photo) return;
+      wanted = photo;
+      var img = new Image();
+      img.alt = photo.alt;
+      img.style.setProperty("--keep", photo.keep + "%");
+      img.onload = function () {
+        if (wanted !== photo) return;
+        // End a fade that is still running, so only two photos ever mix.
+        while (frame.children.length > 1) frame.firstElementChild.remove();
+        if (showing) caption(showing);
+        showing = photo;
+        frame.style.setProperty("--fade", fadeMs + "ms");
+        img.className = "entering";
+        frame.appendChild(img);
+        void img.offsetWidth;
+        img.className = "";
+        clearTimeout(captionTimer);
+        captionTimer = setTimeout(caption, fadeMs / 2, photo);
+        setTimeout(function () {
+          while (img.parentNode && img.previousElementSibling) img.previousElementSibling.remove();
+        }, fadeMs + 50);
+        if (done) done();
+      };
+      img.onerror = function () {
+        console.error("Could not load " + img.src);
+        if (wanted === photo && done) done();
+      };
+      img.src = photo.src;
+    };
   }
 
-  function enlarge(i) {
-    viewed = (i + figures.length) % figures.length;
-    var figure = figures[viewed];
-    var img = viewer.querySelector("img");
-    // Clear the old photo first, so the new credit never sits under it.
-    img.removeAttribute("src");
-    img.alt = figure.querySelector("img").alt;
-    img.src = figure.querySelector("a").href;
-    viewer.querySelector("p").replaceChildren.apply(viewer.querySelector("p"), captionOf(figure));
+  /* Calls next() after a pause, but only while isOn() and while the element is on
+     screen in a visible tab. Returns a function that restarts the pause. */
+  function ticker(element, ms, isOn, next) {
+    var timer = null, onScreen = false;
+    function wait() {
+      clearTimeout(timer);
+      if (isOn() && onScreen && !document.hidden) timer = setTimeout(next, ms);
+    }
+    document.addEventListener("visibilitychange", wait);
+    new IntersectionObserver(function (entries) {
+      onScreen = entries[entries.length - 1].isIntersecting;
+      wait();
+    }, { threshold: 0.3 }).observe(element);
+    return wait;
   }
 
-  each.call(figures, function (figure, i) {
-    figure.querySelector("a").addEventListener("click", function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
-      enlarge(i);
-      viewer.showModal();
+  /* ── the slideshow ────────────────────────────────── */
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var show = document.getElementById("show");
+  var frame = document.getElementById("frame");
+  var strip = document.getElementById("strip");
+  var captionEl = document.getElementById("caption");
+  var controls = document.getElementById("controls");
+  var playButton = document.getElementById("play");
+  var links = strip.querySelectorAll("a");
+  var phoneCrops = platform === "ios" || platform === "android";
+  var current = 0, playing = !still;
+
+  document.getElementById("phoneStyles").media = phoneCrops ? "all" : "not all";
+  frame.querySelector("source").media = phoneCrops ? "all" : "not all";
+
+  var photos = Array.prototype.map.call(links, function (link, i) {
+    var course = link.querySelector("img").alt;
+    var large = link.getAttribute("href");
+    return {
+      number: i + 1,
+      large: large,
+      src: phoneCrops ? link.dataset.phone : large,
+      keep: link.dataset.keep || 50,
+      course: course,
+      alt: course + ". " + link.dataset.note,
+      place: link.dataset.place,
+      credit: link.dataset.credit,
+      source: link.dataset.source
+    };
+  });
+
+  function showPosition(photo) {
+    document.getElementById("position").textContent = photo.number + " of " + photos.length;
+  }
+
+  function markCurrent() {
+    each.call(links, function (link, i) {
+      // The strip is one Tab stop; the arrow keys move through it.
+      link.tabIndex = i === current ? 0 : -1;
+      if (i === current) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
     });
+    var item = links[current].getBoundingClientRect();
+    var box = strip.getBoundingClientRect();
+    var distance = item.left + item.width / 2 - box.left - box.width / 2;
+    // Jump straight there when it is far, such as from the last photo to the first.
+    var glide = !still && Math.abs(distance) < 2 * box.width;
+    strip.scrollBy({ left: distance, behavior: glide ? "smooth" : "auto" });
+  }
+
+  function loadNext() {
+    new Image().src = photos[(current + 1) % photos.length].src;
+  }
+
+  var showPhoto = fader(frame, captionEl, showPosition);
+  var wait = ticker(frame, 6000, function () { return playing; }, function () { go(current + 1, 1400); });
+
+  function go(i, fadeMs) {
+    current = (i + photos.length) % photos.length;
+    markCurrent();
+    showPhoto(photos[current], still ? 0 : fadeMs, function () {
+      loadNext();
+      wait();
+    });
+  }
+
+  function setPlaying(on) {
+    playing = on;
+    show.classList.toggle("is-playing", on);
+    playButton.setAttribute("aria-label", on ? "Pause" : "Play");
+    // Screen readers hear the caption only when the visitor changes the photo.
+    captionEl.setAttribute("aria-live", on ? "off" : "polite");
+    wait();
+  }
+
+  function pick(i) {
+    setPlaying(false);
+    go(i, 350);
+  }
+
+  strip.addEventListener("click", function (e) {
+    var link = e.target.closest("a");
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    pick(Array.prototype.indexOf.call(links, link));
+  });
+  controls.addEventListener("click", function (e) {
+    var button = e.target.closest("button");
+    if (!button) return;
+    if (button === playButton) setPlaying(!playing);
+    else pick(current + Number(button.dataset.step));
+  });
+  document.addEventListener("keydown", function (e) {
+    var step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!step || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    var inStrip = strip.contains(document.activeElement);
+    e.preventDefault();
+    pick(current + step);
+    if (inStrip) links[current].focus({ preventScroll: true });
   });
 
-  viewer.addEventListener("click", function (e) {
-    if (e.target.dataset.step) enlarge(viewed + Number(e.target.dataset.step));
-    if ("close" in e.target.dataset) viewer.close();
+  var touch = null;
+  frame.addEventListener("pointerdown", function (e) {
+    touch = e.pointerType === "touch" && e.isPrimary ? { x: e.clientX, y: e.clientY } : null;
   });
-  viewer.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowLeft") enlarge(viewed - 1);
-    if (e.key === "ArrowRight") enlarge(viewed + 1);
+  frame.addEventListener("pointerup", function (e) {
+    if (!touch) return;
+    var dx = e.clientX - touch.x, dy = e.clientY - touch.y;
+    touch = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) pick(current + (dx < 0 ? 1 : -1));
   });
-  // Return to the photo last seen, which may not be the one that was opened.
-  viewer.addEventListener("close", function () {
-    figures[viewed].querySelector("a").focus();
-  });
+
+  controls.hidden = false;
+  showPosition(photos[0]);
+  markCurrent();
+  setPlaying(playing);
+  window.addEventListener("load", loadNext);
 
   /* ── live wallpaper preview ─────────────────────────
-     Shows the wall's large photos. Runs only while it is open and on screen.
-     With reduced motion it stays on the first photo. The caption changes halfway
-     through the fade, when the new photo becomes the one you see. */
-  var SHOW_MS = 6000, FADE_MS = 2000;
+     Starts when its section is opened. With reduced motion it stays on the first
+     photo. */
   var preview = document.getElementById("preview");
-  var stage = preview.querySelector(".stage");
-  var pause = preview.querySelector("button");
-  var layers = stage.querySelectorAll(".layer");
-  var photos = document.querySelectorAll("#wall .half, #wall .lead2, #wall .lead4");
-  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var next = 0, front = 0, timer = null, paused = false, onScreen = false, started = false;
-
-  function caption(figure) {
-    var el = stage.querySelector("figcaption");
-    el.replaceChildren.apply(el, captionOf(figure));
-  }
-
-  function step() {
-    var figure = photos[next];
-    var back = layers[1 - front];
-    var img = back.querySelector("img");
-    next = (next + 1) % photos.length;
-    img.onload = function () {
-      back.style.setProperty("--dx", (Math.random() * 3 - 1.5).toFixed(2) + "%");
-      back.style.setProperty("--dy", (Math.random() * 3 - 1.5).toFixed(2) + "%");
-      back.classList.remove("animate");
-      void img.offsetWidth;
-      back.classList.add("animate", "visible");
-      layers[front].classList.remove("visible");
-      front = 1 - front;
-      if (started) setTimeout(caption, FADE_MS / 2, figure);
-      else caption(figure);
-      started = true;
-      schedule();
-    };
-    img.onerror = function () {
-      console.error("Could not load " + img.src);
-      schedule();
-    };
-    img.src = figure.querySelector("a").href;
-  }
-
-  function schedule() {
-    clearTimeout(timer);
-    if (still || paused || !onScreen || document.hidden) return;
-    timer = setTimeout(step, SHOW_MS);
-  }
-
-  preview.hidden = false;
-  pause.hidden = false;
-  pause.parentNode.hidden = still;
-  pause.addEventListener("click", function () {
-    paused = !paused;
-    pause.textContent = paused ? "Play" : "Pause";
-    stage.classList.toggle("is-paused", paused);
-    schedule();
+  var previewButton = preview.querySelector("button");
+  var previewOn = !still, previewIndex = 0;
+  var wallpapers = photos.map(function (p) { return Object.assign({}, p, { src: p.large }); });
+  var showWallpaper = fader(preview.querySelector(".frame"), preview.querySelector(".caption"));
+  var previewWait = ticker(preview, 6000, function () { return previewOn; }, function () {
+    previewIndex = (previewIndex + 1) % wallpapers.length;
+    showWallpaper(wallpapers[previewIndex], 2000, previewWait);
   });
-  document.addEventListener("visibilitychange", schedule);
-  new IntersectionObserver(function (entries) {
-    onScreen = entries[entries.length - 1].isIntersecting;
-    if (onScreen && !started) step();
-    else schedule();
-  }, { threshold: 0.2 }).observe(stage);
+
+  previewButton.addEventListener("click", function () {
+    previewOn = !previewOn;
+    previewButton.textContent = previewOn ? "Pause" : "Play";
+    preview.classList.toggle("is-paused", !previewOn);
+    previewWait();
+  });
+  document.getElementById("live").addEventListener("toggle", function () {
+    if (this.open) showWallpaper(wallpapers[previewIndex], 0);
+  });
+  preview.hidden = false;
+  previewButton.parentNode.hidden = still;
 })();
