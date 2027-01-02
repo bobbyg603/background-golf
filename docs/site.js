@@ -11,7 +11,7 @@
     { src: "img/hero-38.jpg", course: "Ko Olina Golf Club",        where: "Oahu, Hawaii" },
     { src: "img/hero-06.jpg", course: "Lofoten Links",             where: "Lofoten Islands, Norway" },
     { src: "img/hero-08.jpg", course: "Ballybunion Golf Club",     where: "County Kerry, Ireland" },
-    { src: "img/hero-46.jpg", course: "TPC Harding Park",          where: "San Francisco, USA" }
+    { src: "img/hero-46.jpg", course: "Club de golf Stoneham",     where: "Quebec, Canada" }
   ];
 
   /* Cross-fading slideshow with a slow drifting zoom — the same effect the
