@@ -175,11 +175,11 @@ with `?platform=macos|windows|linux|ios|android`.
 | Region | Courses |
 |--------|---------|
 | Ireland | Ballybunion ×3, County Sligo ×2, Waterville, Old Head of Kinsale, Narin & Portnoo |
-| Scotland | The Old Course at St Andrews, Turnberry (Ailsa), Alva ×2, Clackmannanshire |
-| Nordic | Lofoten Links ×2, Vestmannaeyjar, Borre, Maurholen, Skaftö |
-| Europe | Étretat (France), Samedan (Switzerland), Urslautal (Austria), El Saler (Spain) |
+| Scotland | The Old Course at St Andrews, Turnberry (Ailsa), Alva, Clackmannanshire |
+| Nordic | Lofoten Links ×2, Vestmannaeyjar, Borre, Maurholen, Skaftö, Vasatorp |
+| Europe | Étretat and Lac d'Annecy (France), Samedan (Switzerland), Urslautal (Austria), El Saler (Spain) |
 | Canada | Banff Springs ×7, Stoneham |
-| USA | Hawaii ×6, California ×7, Oregon ×2, Arizona, New Hampshire, Pennsylvania |
+| USA | Hawaii ×6, California ×7, Oregon, Arizona, New Hampshire, Pennsylvania |
 | Rest of world | Copperleaf (South Africa), Lake Karrinyup and Long Reef (Australia), The Hills (New Zealand), Kanucha (Japan), El Gouna (Egypt), Rayong ×5 (Thailand) |
 
 Full details for every image — course, location, photographer, license, original resolution

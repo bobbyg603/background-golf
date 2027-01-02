@@ -42,8 +42,8 @@ SLIDES = [
 ]
 # Which part of a photo to keep when the window is too short for all of it:
 # 0 = the top, 100 = the bottom. The rest use 50.
-KEEP = {2: 80, 4: 100, 5: 100, 6: 70, 7: 90, 23: 60, 34: 70, 35: 90, 37: 100, 45: 0,
-        46: 35, 49: 80, 50: 65, 51: 85, 57: 100, 59: 0}
+KEEP = {2: 80, 4: 100, 5: 100, 6: 70, 7: 90, 21: 90, 23: 60, 34: 70, 35: 90, 37: 100, 45: 0,
+        46: 35, 49: 80, 50: 80, 51: 85, 57: 100, 59: 0}
 
 # The example in the "Phone crops" section, and how to describe what a phone shows.
 CROP_EXAMPLE = 15

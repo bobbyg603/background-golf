@@ -236,16 +236,16 @@ grading, retouching, or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:County_Cork_-_Old_Head_of_Kinsale_-_20210728174959.jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/1/11/County_Cork_-_Old_Head_of_Kinsale_-_20210728174959.jpg
 
-## 21. Alva Golf Club
-**Location:** Alva, Clackmannanshire, Scotland  
-**About this shot:** Sunset over the Ochil Hills.  
+## 21. Vasatorps Golfklubb
+**Location:** Helsingborg, Skåne, Sweden  
+**About this shot:** 5th hole of the Tournament Course, with a stream beside the green.  
 
-- **Photographer:** John Knight
-- **License:** CC BY 2.0
-- **Original resolution:** 9504×6336
-- **Original filename:** `Sunset from Alva Golf Course.jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:Sunset_from_Alva_Golf_Course.jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/d/d6/Sunset_from_Alva_Golf_Course.jpg
+- **Photographer:** Vasatorps Golfklubb
+- **License:** CC BY-SA 4.0
+- **Original resolution:** 5760×3840
+- **Original filename:** `TC 5.jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:TC_5.jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/0/0a/TC_5.jpg
 
 ## 22. Alva Golf Club
 **Location:** Alva, Clackmannanshire, Scotland  
@@ -555,16 +555,16 @@ grading, retouching, or content changes.
 - **Source page:** https://commons.wikimedia.org/wiki/File:Golfbane_i_Santa_Ynez_Valley.jpg
 - **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/c/c1/Golfbane_i_Santa_Ynez_Valley.jpg
 
-## 50. Sunriver Meadows Golf Course
-**Location:** Sunriver, Oregon, USA  
-**About this shot:** Autumn reflections in the pond.  
+## 50. Golf du Lac d'Annecy
+**Location:** Talloires-Montmin, Haute-Savoie, France  
+**About this shot:** Below the Dents de Lanfon in the French Alps.  
 
-- **Photographer:** Kirt Edblom from Corvallis, Oregon, United States
-- **License:** CC BY-SA 2.0
-- **Original resolution:** 5842×3915
-- **Original filename:** `Pond at Sunriver Meadows course.jpg`
-- **Source page:** https://commons.wikimedia.org/wiki/File:Pond_at_Sunriver_Meadows_course.jpg
-- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/7/7c/Pond_at_Sunriver_Meadows_course.jpg
+- **Photographer:** Guilhem Vellut from Annecy, France
+- **License:** CC BY 2.0
+- **Original resolution:** 5472×3648
+- **Original filename:** `Golf du lac d'Annecy @ Roc de Chère @ Talloires (35259029630).jpg`
+- **Source page:** https://commons.wikimedia.org/wiki/File:Golf_du_lac_d%27Annecy_@_Roc_de_Ch%C3%A8re_@_Talloires_(35259029630).jpg
+- **Direct file URL:** https://upload.wikimedia.org/wikipedia/commons/2/2e/Golf_du_lac_d%27Annecy_%40_Roc_de_Ch%C3%A8re_%40_Talloires_%2835259029630%29.jpg
 
 ## 51. Mount Washington Resort
 **Location:** Bretton Woods, New Hampshire, USA  
@@ -702,7 +702,7 @@ grading, retouching, or content changes.
 | 18 | County Sligo Golf Club | Rosses Point, County Sligo, Ireland | Bernard Gagnon | CC BY-SA 4.0 |
 | 19 | County Sligo Golf Club | Rosses Point, County Sligo, Ireland | Bernard Gagnon | CC BY-SA 4.0 |
 | 20 | Old Head Golf Links | Kinsale, County Cork, Ireland | Jonjobaker | CC BY-SA 4.0 |
-| 21 | Alva Golf Club | Alva, Clackmannanshire, Scotland | John Knight | CC BY 2.0 |
+| 21 | Vasatorps Golfklubb | Helsingborg, Skåne, Sweden | Vasatorps Golfklubb | CC BY-SA 4.0 |
 | 22 | Alva Golf Club | Alva, Clackmannanshire, Scotland | John Knight | CC BY 2.0 |
 | 23 | The Hills Golf Club | Arrowtown, Otago, New Zealand | Michelle Maria | CC BY 3.0 |
 | 24 | Golf course in Clackmannanshire | Clackmannanshire, Scotland | John Knight from Clackmannanshire, Scotland | CC BY 2.0 |
@@ -731,7 +731,7 @@ grading, retouching, or content changes.
 | 47 | St. Regis Monarch Beach Golf Links | Dana Point, California, USA | Prayitno / Thank you for (12 millions +) view from Los Angeles, USA | CC BY 2.0 |
 | 48 | St. Regis Monarch Beach Golf Links | Dana Point, California, USA | Prayitno / Thank you for (12 millions +) view from Los Angeles, USA | CC BY 2.0 |
 | 49 | Solvang Golf Course | Santa Ynez Valley, California, USA | Gema98 | CC BY-SA 4.0 |
-| 50 | Sunriver Meadows Golf Course | Sunriver, Oregon, USA | Kirt Edblom from Corvallis, Oregon, United States | CC BY-SA 2.0 |
+| 50 | Golf du Lac d'Annecy | Talloires-Montmin, Haute-Savoie, France | Guilhem Vellut from Annecy, France | CC BY 2.0 |
 | 51 | Mount Washington Resort | Bretton Woods, New Hampshire, USA | Buddymydog1972 | CC BY-SA 3.0 |
 | 52 | Rancho Mañana Golf Club | Cave Creek, Arizona, USA | Jeff | CC BY 2.0 |
 | 53 | Sunset Golf Course | Middletown, Dauphin County, Pennsylvania, USA | formulanone | CC BY-SA 2.0 |
