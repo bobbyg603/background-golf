@@ -1,0 +1,18 @@
+/* The slideshow for iPhone and Android visitors: the whole phone crop, with its
+   printed credit, and the caption and controls beside it. */
+.show { grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: 16px; }
+.show .frame {
+  grid-area: 1 / 1;
+  aspect-ratio: 1290 / 2796; width: auto; min-height: 0; max-height: none; container-type: normal;
+  height: clamp(320px, calc(100svh - 396px), 640px);
+}
+.show .frame img { height: 100%; }
+.show .caption { grid-area: 1 / 2; min-height: 0; padding: 0; }
+.show .caption > * { display: block; margin: 0 0 6px; }
+.controls { grid-area: 1 / 2; align-self: end; flex-wrap: wrap; min-height: 0; margin: 0; padding: 0; }
+.controls span { order: 0; flex: 1 0 100%; margin: 0 0 2px; }
+.controls button:first-of-type { margin-left: -11px; }
+.strip { margin-top: 12px; }
+.strip a { width: 46px; }
+/* Each thumbnail shows the same part of the photo as its phone crop. */
+.strip img { height: 72px; object-fit: cover; object-position: var(--focus, 50%); }

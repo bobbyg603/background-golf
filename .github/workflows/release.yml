@@ -47,18 +47,32 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --upgrade pip Pillow
 
-      # ~705 MB of source photographs. Cached against credits.json so we only
-      # re-download from Wikimedia when the image set actually changes.
+      # ~705 MB of source photographs. Cached against credits.json. When that file
+      # has changed, restore-keys brings back the latest older set, and the fetch
+      # step downloads only what is missing and sets aside photos no longer listed.
+      #
+      # GitHub lets a run read caches from its own tag and from main, never from
+      # another tag, so the first run for a new tag starts empty unless main has one.
       - name: Restore cached originals
         id: cache-originals
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: originals
           key: originals-${{ hashFiles('credits.json') }}
+          restore-keys: originals-
 
       - name: Fetch originals from Wikimedia Commons
         if: steps.cache-originals.outputs.cache-hit != 'true'
         run: python3 scripts/fetch_originals.py
+
+      # Saved here and not at the end of the job, so a failure in a later step
+      # doesn't throw the downloads away.
+      - name: Cache the originals
+        if: steps.cache-originals.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: originals
+          key: ${{ steps.cache-originals.outputs.cache-primary-key }}
 
       - name: Verify all 60 originals are present
         run: |
@@ -157,7 +171,8 @@ jobs:
           Each pack contains 60 wallpapers plus `CREDITS.md` and `LICENSE`. The desktop packs
           also include `live-wallpaper.html` for animated wallpaper (Plash on macOS, Lively on
           Windows) — keep it and `wallpapers.js` in the folder with the images. The phone packs
-          are a centre crop of the same landscape photographs, and keep their images in a
+          are a full-height crop of the same landscape photographs, positioned photo by photo
+          to show the course, and keep their images in a
           `Wallpapers/` subfolder so that selecting all of them on a phone selects nothing else.
 
           Install instructions: <https://background.golf>

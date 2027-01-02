@@ -1,6 +1,7 @@
 # Source photographs from Wikimedia Commons (~700 MB).
 # Not committed — reproducible via scripts/fetch_originals.py using credits.json.
 originals/
+originals-unused/
 
 # Rendered output (~230 MB). Published as GitHub Release assets, not committed.
 wallpapers/

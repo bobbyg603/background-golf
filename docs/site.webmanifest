@@ -1,11 +1,11 @@
 {
   "name": "background.golf",
   "short_name": "background.golf",
-  "description": "60 free 4K golf course wallpapers for macOS, Windows, iPhone and Android",
+  "description": "60 free golf course wallpapers for Mac, Windows, Linux, iPhone and Android",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0c110e",
-  "theme_color": "#0c110e",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
