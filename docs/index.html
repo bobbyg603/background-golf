@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>background.golf — 60 free 4K golf course wallpapers</title>
-<meta name="description" content="Sixty high-resolution wallpapers of golf courses around the world. Free, openly licensed, for macOS and Windows.">
+<title>60 free golf course wallpapers | background.golf</title>
+<meta name="description" content="60 free golf course wallpapers from 17 countries, sized for Mac, Windows, Linux, iPhone and Android. Openly licensed photos, with every photographer credited.">
 <link rel="canonical" href="https://background.golf/">
 <meta property="og:site_name" content="background.golf">
-<meta property="og:title" content="background.golf">
-<meta property="og:description" content="Sixty high-resolution wallpapers of golf courses around the world. Free and openly licensed.">
+<meta property="og:title" content="60 free golf course wallpapers">
+<meta property="og:description" content="Golf courses in 17 countries, sized for Mac, Windows, Linux, iPhone and Android. Free and openly licensed.">
 <meta property="og:image" content="https://background.golf/img/social.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="A bunker and green at Engadine Golf Club in Switzerland, with the sun over the mountains, beside the words 60 free golf course wallpapers">
 <meta property="og:url" content="https://background.golf/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@bobbyg603">
 <meta name="twitter:image" content="https://background.golf/img/social.jpg">
-<meta name="theme-color" content="#0c110e">
+<meta name="theme-color" content="#ffd01e">
+<link rel="preload" href="fonts/national-park.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -26,322 +28,343 @@
 </head>
 <body>
 
-<!-- ══ hero ══ -->
-<header class="hero">
-  <div class="hero-stage" id="heroStage" aria-hidden="true">
-    <div class="hero-layer"><img alt=""></div>
-    <div class="hero-layer"><img alt=""></div>
+<header class="board">
+  <div class="top">
+    <a class="mark" href="/">background.golf</a>
+    <nav aria-label="Page">
+      <a href="#photos">Photos</a>
+      <a href="#setup">Setup</a>
+      <a href="#live">Live wallpaper</a>
+      <a href="https://github.com/bobbyg603/background-golf">GitHub</a>
+    </nav>
   </div>
-  <div class="hero-scrim"></div>
 
-  <nav class="nav">
-    <a class="mark" href="/">background<span>.golf</span></a>
-    <div class="nav-links">
-      <a href="#install">Install</a>
-      <a href="#live">Live</a>
-      <a href="#gallery">Gallery</a>
-      <a target="_blank" rel="noopener" href="https://github.com/bobbyg603/background-golf" class="nav-gh">GitHub</a>
-    </div>
-  </nav>
+  <div class="tee">
+    <div class="card">
+      <h1>60 free golf course wallpapers</h1>
+      <p class="lede">Chalk cliffs in Normandy, dunes in Donegal, geese below Mount Washington.
+        Photos from 17 countries, sized for your computer and your phone.</p>
 
-  <div class="hero-body">
-    <h1>Sixty golf courses,<br><span id="heroWhere">on your screen.</span></h1>
-    <p class="lede">
-      Links land in Ireland and Scotland. The Canadian Rockies. Volcanic Iceland,
-      Hawaii, and the California coast. All in 4K, all free, all openly licensed.
-    </p>
-
-    <div class="cta">
-      <a target="_blank" rel="noopener" id="ctaMain" class="btn btn-primary" href="https://github.com/bobbyg603/background-golf/releases/latest">
-        <span id="ctaLabel">Download wallpapers</span><em id="ctaSub">60 courses · every screen</em>
+      <!-- Without JavaScript the button opens the releases page and the table lists
+           every device. With it, the button downloads the visitor's own pack and
+           that device's row is hidden. -->
+      <a class="get" id="get" href="https://github.com/bobbyg603/background-golf/releases/latest">
+        <b>Download the wallpapers</b>
+        <span>All versions, on GitHub</span>
       </a>
+
+      <table class="sizes" id="sizes">
+        <caption>Every device</caption>
+        <thead class="sr"><tr><th scope="col">Device</th><th scope="col">Pixels</th><th scope="col">ZIP size</th></tr></thead>
+        <tbody>
+          <tr data-platform="macos"><th scope="row"><a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-16x10.zip">Mac</a></th><td>3456 × 2234</td><td>120 MB</td></tr>
+          <tr data-platform="windows"><th scope="row"><a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-16x9.zip">Windows</a></th><td>3840 × 2160</td><td>120 MB</td></tr>
+          <tr data-platform="linux"><th scope="row"><a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-16x9.zip">Linux</a></th><td>3840 × 2160</td><td>120 MB</td></tr>
+          <tr data-platform="ios"><th scope="row"><a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-ios.zip">iPhone</a></th><td>1290 × 2796</td><td>50 MB</td></tr>
+          <tr data-platform="android"><th scope="row"><a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-android.zip">Android</a></th><td>1440 × 3120</td><td>60 MB</td></tr>
+        </tbody>
+      </table>
     </div>
 
-    <!-- Without JS this lists every pack; with JS the visitor's own platform is
-         promoted into the button above and removed from this line. -->
-    <p class="cta-alt" id="ctaAlt">Also for
-      <a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-16x10.zip" data-platform="macos">Mac</a> ·
-      <a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-16x9.zip" data-platform="windows">Windows</a> ·
-      <a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-16x9.zip" data-platform="linux">Linux</a> ·
-      <a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-ios.zip" data-platform="ios">iPhone</a> ·
-      <a href="https://github.com/bobbyg603/background-golf/releases/latest/download/background-golf-android.zip" data-platform="android">Android</a> ·
-      <a target="_blank" rel="noopener" href="https://github.com/bobbyg603/background-golf/releases/latest">all downloads</a>
-    </p>
-
-    <ul class="facts">
-      <li><b>60</b> courses</li>
-      <li><b>4K</b> and above</li>
-      <li><b>4</b> screen sizes</li>
-      <li><b>Free</b> to use</li>
-    </ul>
+    <div class="view">
+      <figure id="view">
+        <picture>
+          <source media="(max-width: 699px)" srcset="img/square-15.jpg" width="900" height="900">
+          <img src="img/hero-15.jpg" width="1600" height="900" fetchpriority="high" alt="Golf d'Étretat">
+        </picture>
+        <figcaption aria-live="polite"><b>Golf d'Étretat</b> <span>Étretat, Normandy, France</span> <small>Photo: Benh LIEU SONG from Torcy, France, CC BY-SA 2.0</small></figcaption>
+      </figure>
+      <!-- Each link opens the photo itself; site.js shows it in the frame above. -->
+      <ul class="picks" id="picks">
+        <li><a href="img/hero-15.jpg" aria-current="true" data-where="Étretat, Normandy, France" data-credit="Benh LIEU SONG from Torcy, France, CC BY-SA 2.0"><img src="img/thumb-15.jpg" width="280" height="158" alt="Golf d'Étretat"></a></li>
+        <li><a href="img/hero-23.jpg" data-where="Arrowtown, Otago, New Zealand" data-credit="Michelle Maria, CC BY 3.0"><img src="img/thumb-23.jpg" width="280" height="158" alt="The Hills Golf Club"></a></li>
+        <li><a href="img/hero-30.jpg" data-where="Samedan, Graubünden, Switzerland" data-credit="Engadine Golf Club, CC BY-SA 4.0"><img src="img/thumb-30.jpg" width="280" height="158" alt="Engadine Golf Club"></a></li>
+        <li><a href="img/hero-51.jpg" data-where="Bretton Woods, New Hampshire, USA" data-credit="Buddymydog1972, CC BY-SA 3.0"><img src="img/thumb-51.jpg" width="280" height="158" alt="Mount Washington Resort"></a></li>
+        <li><a href="img/hero-17.jpg" data-where="Nago, Okinawa, Japan" data-credit="Kugel~commonswiki, CC BY-SA 4.0"><img src="img/thumb-17.jpg" width="280" height="158" alt="Kanucha Golf Course"></a></li>
+        <li><a href="img/hero-45.jpg" data-where="El Gouna, Red Sea, Egypt" data-credit="Krille von Stralau, CC BY 4.0"><img src="img/thumb-45.jpg" width="280" height="158" alt="El Gouna Golf Club"></a></li>
+        <li><a href="img/hero-12.jpg" data-where="Portnoo, County Donegal, Ireland" data-credit="Bernard Gagnon, CC BY-SA 4.0"><img src="img/thumb-12.jpg" width="280" height="158" alt="Narin &amp; Portnoo Golf Club"></a></li>
+      </ul>
+    </div>
   </div>
-
-  <figure class="hero-credit" id="heroCredit">
-    <figcaption><b></b><span></span></figcaption>
-  </figure>
 </header>
 
 <main>
 
-<!-- ══ install ══ -->
-<section id="install" class="section">
-  <div class="wrap">
-    <h2>Install</h2>
-    <p class="sub">Download, unzip, point your device at the images. Most platforms rotate
-      wallpapers natively — no extra software needed.</p>
-
-    <div class="tabs" role="tablist">
-      <button class="tab is-on" role="tab" aria-selected="true"  data-tab="macos">macOS</button>
-      <button class="tab"       role="tab" aria-selected="false" data-tab="windows">Windows</button>
-      <button class="tab"       role="tab" aria-selected="false" data-tab="linux">Linux</button>
-      <button class="tab"       role="tab" aria-selected="false" data-tab="ios">iPhone</button>
-      <button class="tab"       role="tab" aria-selected="false" data-tab="android">Android</button>
+<section id="photos" class="wrap">
+  <h2>All 60 photos</h2>
+  <p class="sub" id="photosNote">In the wallpapers, the course, photographer and license are printed
+    small in the bottom right corner.</p>
+  <div id="gallery">
+    <!-- gallery:start -->
+    <h3>Ireland</h3>
+    <div class="shots">
+      <figure class="half tall"><img loading="lazy" width="640" height="360" src="img/card-12.jpg" srcset="img/card-12.jpg 640w, img/lead-12.jpg 1200w" sizes="(max-width: 899px) 78vw, 50vw" data-portrait="img/phone-12.jpg" alt="Narin &amp; Portnoo Golf Club. Duneside tee above a long curve of beach."><figcaption><b>Narin &amp; Portnoo Golf Club</b><span>Portnoo, County Donegal, Ireland</span><a href="https://commons.wikimedia.org/wiki/File:Narin_%26_Portnoo_Golf_Club_02.jpg">Bernard Gagnon, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-20.jpg" data-portrait="img/phone-20.jpg" alt="Old Head Golf Links. Clifftop promontory above the Atlantic."><figcaption><b>Old Head Golf Links</b><span>Kinsale, County Cork, Ireland</span><a href="https://commons.wikimedia.org/wiki/File:County_Cork_-_Old_Head_of_Kinsale_-_20210728174959.jpg">Jonjobaker, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-08.jpg" data-portrait="img/phone-08.jpg" alt="Ballybunion Golf Club. 10th hole, above the beach on the Atlantic coast."><figcaption><b>Ballybunion Golf Club</b><span>Ballybunion, County Kerry, Ireland</span><a href="https://commons.wikimedia.org/wiki/File:Ballybunion_Golf_Club_-_10th_hole.jpg">Bernard Gagnon, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-18.jpg" data-portrait="img/phone-18.jpg" alt="County Sligo Golf Club. 2nd hole, with the bay beyond."><figcaption><b>County Sligo Golf Club</b><span>Rosses Point, County Sligo, Ireland</span><a href="https://commons.wikimedia.org/wiki/File:County_Sligo_Golf_Club_-_2nd_hole.jpg">Bernard Gagnon, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-16.jpg" data-portrait="img/phone-16.jpg" alt="Waterville Golf Links. 18th hole on the Ring of Kerry coast."><figcaption><b>Waterville Golf Links</b><span>Waterville, County Kerry, Ireland</span><a href="https://commons.wikimedia.org/wiki/File:Waterville_Golf_Links_-_18th_hole.jpg">Bernard Gagnon, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-09.jpg" data-portrait="img/phone-09.jpg" alt="Ballybunion Golf Club. 1st hole, looking out over the dunes."><figcaption><b>Ballybunion Golf Club</b><span>Ballybunion, County Kerry, Ireland</span><a href="https://commons.wikimedia.org/wiki/File:Ballybunion_Golf_Club_-_1st_hole.jpg">Bernard Gagnon, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-10.jpg" data-portrait="img/phone-10.jpg" alt="Ballybunion Golf Club. Dune-framed fairway."><figcaption><b>Ballybunion Golf Club</b><span>Ballybunion, County Kerry, Ireland</span><a href="https://commons.wikimedia.org/wiki/File:Ballybunion_Golf_Club_02.jpg">Bernard Gagnon, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-19.jpg" data-portrait="img/phone-19.jpg" alt="County Sligo Golf Club. 8th hole among the dunes."><figcaption><b>County Sligo Golf Club</b><span>Rosses Point, County Sligo, Ireland</span><a href="https://commons.wikimedia.org/wiki/File:County_Sligo_Golf_Club_-_8th_hole.jpg">Bernard Gagnon, CC BY-SA 4.0</a></figcaption></figure>
     </div>
+    <h3>Scotland</h3>
+    <div class="shots">
+      <figure class="half tall"><img loading="lazy" width="640" height="360" src="img/card-13.jpg" srcset="img/card-13.jpg 640w, img/lead-13.jpg 1200w" sizes="(max-width: 899px) 78vw, 50vw" data-portrait="img/phone-13.jpg" alt="Turnberry, Ailsa Course. Golden-hour aerial over the Ailsa course and Turnberry lighthouse."><figcaption><b>Turnberry, Ailsa Course</b><span>Ayrshire, Scotland</span><a href="https://commons.wikimedia.org/wiki/File:Turnberry_Lighthouse_(29972057257).jpg">Ian Dick from Glasgow, UK, CC BY 2.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-14.jpg" data-portrait="img/phone-14.jpg" alt="The Old Course at St Andrews. The home of golf, with the town skyline behind."><figcaption><b>The Old Course at St Andrews</b><span>St Andrews, Fife, Scotland</span><a href="https://commons.wikimedia.org/wiki/File:The_Old_Course,_St_Andrews-Geograph-3632139-by-Neil-Theasby.jpg">Neil Theasby, CC BY-SA 2.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-21.jpg" data-portrait="img/phone-21.jpg" alt="Alva Golf Club. Sunset over the Ochil Hills."><figcaption><b>Alva Golf Club</b><span>Alva, Clackmannanshire, Scotland</span><a href="https://commons.wikimedia.org/wiki/File:Sunset_from_Alva_Golf_Course.jpg">John Knight, CC BY 2.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-24.jpg" data-portrait="img/phone-24.jpg" alt="Golf course in Clackmannanshire. Open parkland below the hills."><figcaption><b>Golf course in Clackmannanshire</b><span>Clackmannanshire, Scotland</span><a href="https://commons.wikimedia.org/wiki/File:Golf_course_in_Clackmannanshire,_Scotland_-_2022.jpg">John Knight from Clackmannanshire, Scotland, CC BY 2.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-22.jpg" data-portrait="img/phone-22.jpg" alt="Alva Golf Club. 18th hole in low evening light."><figcaption><b>Alva Golf Club</b><span>Alva, Clackmannanshire, Scotland</span><a href="https://commons.wikimedia.org/wiki/File:18th_Hole,_Alva.jpg">John Knight, CC BY 2.0</a></figcaption></figure>
+    </div>
+    <h3>Norway, Sweden and Iceland</h3>
+    <div class="shots">
+      <figure class="big"><img loading="lazy" width="640" height="360" src="img/card-28.jpg" srcset="img/card-28.jpg 640w, img/lead-28.jpg 1200w" sizes="(max-width: 899px) 78vw, 66vw" data-portrait="img/phone-28.jpg" alt="Maurholen Golfpark. 4th green, set between the water and bare rock."><figcaption><b>Maurholen Golfpark</b><span>Hellvik, Rogaland, Norway</span><a href="https://commons.wikimedia.org/wiki/File:Hull4EGK.jpg">Rsped, CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-25.jpg" data-portrait="img/phone-25.jpg" alt="Vestmannaeyjar Golf Club. Course set in a volcanic crater bowl by the sea."><figcaption><b>Vestmannaeyjar Golf Club</b><span>Heimaey, Westman Islands, Iceland</span><a href="https://commons.wikimedia.org/wiki/File:Heimaey_(Vestmann_Islands)_panorama_2022.jpg">Wikipelore, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-06.jpg" data-portrait="img/phone-06.jpg" alt="Lofoten Links. Links course inside the Arctic Circle, on the Norwegian Sea."><figcaption><b>Lofoten Links</b><span>Gimsoysand, Lofoten Islands, Norway</span><a href="https://commons.wikimedia.org/wiki/File:Lofoten_Links_green_II.jpg">Zerblatt, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-07.jpg" data-portrait="img/phone-07.jpg" alt="Lofoten Links. Green set among coastal rock and heather."><figcaption><b>Lofoten Links</b><span>Gimsoysand, Lofoten Islands, Norway</span><a href="https://commons.wikimedia.org/wiki/File:Lofoten_Links_green.jpg">Zerblatt, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-29.jpg" data-portrait="img/phone-29.jpg" alt="Skaftö Golfklubb. Chipping to the 15th at sunset."><figcaption><b>Skaftö Golfklubb</b><span>Skaftö, Bohuslän, Sweden</span><a href="https://commons.wikimedia.org/wiki/File:Chipping_hole_15_-_Skaft%C3%B6_golf_-_panoramio.jpg">Fanny S Forsdik, CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-26.jpg" data-portrait="img/phone-26.jpg" alt="Borre Golfbane. Autumn panorama across the course."><figcaption><b>Borre Golfbane</b><span>Borre, Vestfold, Norway</span><a href="https://commons.wikimedia.org/wiki/File:Borre_Golf_Course_in_the_fall_-_panoramio.jpg">Michal Hope, CC BY-SA 3.0</a></figcaption></figure>
+    </div>
+    <h3>France, Switzerland, Austria and Spain</h3>
+    <div class="shots">
+      <figure class="half"><img loading="lazy" width="640" height="360" src="img/card-15.jpg" srcset="img/card-15.jpg 640w, img/lead-15.jpg 1200w" sizes="(max-width: 899px) 78vw, 50vw" data-portrait="img/phone-15.jpg" alt="Golf d&#x27;Étretat. Fairways along the chalk cliffs, above the Porte d&#x27;Aval arch."><figcaption><b>Golf d&#x27;Étretat</b><span>Étretat, Normandy, France</span><a href="https://commons.wikimedia.org/wiki/File:Falaises_d%27%C3%89tretat_(17699518611).jpg">Benh LIEU SONG from Torcy, France, CC BY-SA 2.0</a></figcaption></figure>
+      <figure class="half"><img loading="lazy" width="640" height="360" src="img/card-30.jpg" srcset="img/card-30.jpg 640w, img/lead-30.jpg 1200w" sizes="(max-width: 899px) 78vw, 50vw" data-portrait="img/phone-30.jpg" alt="Engadine Golf Club. Sun over the ridge at the par-3 15th."><figcaption><b>Engadine Golf Club</b><span>Samedan, Graubünden, Switzerland</span><a href="https://commons.wikimedia.org/wiki/File:Engadine_Golf_Club_Golfanlage_Samedan.jpg">Engadine Golf Club, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="half"><img loading="lazy" width="640" height="360" src="img/card-34.jpg" srcset="img/card-34.jpg 640w, img/lead-34.jpg 1200w" sizes="(max-width: 899px) 78vw, 50vw" data-portrait="img/phone-34.jpg" alt="Golfclub Urslautal. Late autumn trees below the snow-dusted Alps."><figcaption><b>Golfclub Urslautal</b><span>Saalfelden, Salzburg, Austria</span><a href="https://commons.wikimedia.org/wiki/File:Golfplatz_Urslautal,_Saalfelden_06.JPG">Wald1siedel, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="half"><img loading="lazy" width="640" height="360" src="img/card-31.jpg" srcset="img/card-31.jpg 640w, img/lead-31.jpg 1200w" sizes="(max-width: 899px) 78vw, 50vw" data-portrait="img/phone-31.jpg" alt="Campo de Golf El Saler. Evening light over the Parador course."><figcaption><b>Campo de Golf El Saler</b><span>Valencia, Spain</span><a href="https://commons.wikimedia.org/wiki/File:Parador_El_Saler_3.jpg">Paradores, CC BY-SA 4.0</a></figcaption></figure>
+    </div>
+    <h3>Canada</h3>
+    <div class="shots">
+      <figure class="big"><img loading="lazy" width="640" height="360" src="img/card-01.jpg" srcset="img/card-01.jpg 640w, img/lead-01.jpg 1200w" sizes="(max-width: 899px) 78vw, 66vw" data-portrait="img/phone-01.jpg" alt="Banff Springs Golf Course. Stanley Thompson design, opened 1928. View over the Bow River valley."><figcaption><b>Banff Springs Golf Course</b><span>Banff National Park, Alberta, Canada</span><a href="https://commons.wikimedia.org/wiki/File:Banff_golf_course_and_the_Bow_River_-_panoramio.jpg">Jack Borno, CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-32.jpg" data-portrait="img/phone-32.jpg" alt="Banff Springs Golf Course. Seen from Tunnel Mountain, Bow River winding through."><figcaption><b>Banff Springs Golf Course</b><span>Banff National Park, Alberta, Canada</span><a href="https://commons.wikimedia.org/wiki/File:My_visit_to_Tunnel_Mountain_Banff_Alberta_Canada_(14512211710).jpg">Thank you for visiting my page from Canada, CC BY 2.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-33.jpg" data-portrait="img/phone-33.jpg" alt="Banff Springs Golf Course. Mount Rundle above the Bow River valley."><figcaption><b>Banff Springs Golf Course</b><span>Banff National Park, Alberta, Canada</span><a href="https://commons.wikimedia.org/wiki/File:My_visit_to_Tunnel_Mountain_Banff_Alberta_Canada_(14512216970).jpg">Thank you for visiting my page from Canada, CC BY 2.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-04.jpg" data-portrait="img/phone-04.jpg" alt="Banff Springs Golf Course. Mount Rundle rising behind the course."><figcaption><b>Banff Springs Golf Course</b><span>Banff National Park, Alberta, Canada</span><a href="https://commons.wikimedia.org/wiki/File:Rundle_mountain_from_Banff_Golf_course_Alberta_Canada_(10565742474).jpg">Thank you for visiting my page from Canada, CC BY 2.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-02.jpg" data-portrait="img/phone-02.jpg" alt="Banff Springs Golf Course. Looking across the Spray River toward the course."><figcaption><b>Banff Springs Golf Course</b><span>Banff National Park, Alberta, Canada</span><a href="https://commons.wikimedia.org/wiki/File:View_of_Spray_River_and_Banff_Springs_Golf_Course_20240820_1.jpg">DXR, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-05.jpg" data-portrait="img/phone-05.jpg" alt="Banff Springs Golf Course. Bunkering with Mount Rundle behind."><figcaption><b>Banff Springs Golf Course</b><span>Banff National Park, Alberta, Canada</span><a href="https://commons.wikimedia.org/wiki/File:Rundle_mountain_from_Banff_Golf_course_Alberta_Canada_(10565747264).jpg">Thank you for visiting my page from Canada, CC BY 2.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-03.jpg" data-portrait="img/phone-03.jpg" alt="Banff Springs Golf Course. Fairway running alongside the river."><figcaption><b>Banff Springs Golf Course</b><span>Banff National Park, Alberta, Canada</span><a href="https://commons.wikimedia.org/wiki/File:View_down_Banff_springs_golf_course_Alberta_(9531664377).jpg">Thank you for visiting my page from Canada, CC BY 2.0</a></figcaption></figure>
+    </div>
+    <h3>Hawaii</h3>
+    <div class="shots">
+      <figure class="big"><img loading="lazy" width="640" height="360" src="img/card-39.jpg" srcset="img/card-39.jpg 640w, img/lead-39.jpg 1200w" sizes="(max-width: 899px) 78vw, 66vw" data-portrait="img/phone-39.jpg" alt="Ala Wai Golf Course. Sunset over the water with the Ko&#x27;olau range behind."><figcaption><b>Ala Wai Golf Course</b><span>Honolulu, Oahu, Hawaii, USA</span><a href="https://commons.wikimedia.org/wiki/File:Ala_Wai_Golf_Course_-_Honolulu,_Hawaii_(49554210253).jpg">Tony Webster, CC BY-SA 2.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-37.jpg" data-portrait="img/phone-37.jpg" alt="Makai Golf Club. Bunkering above the Pacific."><figcaption><b>Makai Golf Club</b><span>Princeville, Kauai, Hawaii, USA</span><a href="https://commons.wikimedia.org/wiki/File:Makai_Golf_Club_Princeville_Kauai_Hawaii_(45364578485).jpg">dronepicr, CC BY 2.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-38.jpg" data-portrait="img/phone-38.jpg" alt="Ko Olina Golf Club. Aerial over the lagoons and resort coastline."><figcaption><b>Ko Olina Golf Club</b><span>Ko Olina, Oahu, Hawaii, USA</span><a href="https://commons.wikimedia.org/wiki/File:Ko_Olina_Resort.jpg">Alakea1100, CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-36.jpg" data-portrait="img/phone-36.jpg" alt="Makena Golf Course. Coastal fairway with volcanic slopes beyond."><figcaption><b>Makena Golf Course</b><span>Maluaka Beach, Maui, Hawaii, USA</span><a href="https://commons.wikimedia.org/wiki/File:Maluaka_Beach_golf_course_Maui_Hawaii_(31869246648).jpg">dronepicr, CC BY 2.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-40.jpg" data-portrait="img/phone-40.jpg" alt="Waikoloa Golf Course. Dramatic sky over the lava-field course."><figcaption><b>Waikoloa Golf Course</b><span>Waikoloa, Hawaii Island, Hawaii, USA</span><a href="https://commons.wikimedia.org/wiki/File:Waikoloa_Golf_Course_(53313145298).jpg">Raita Futo from Tokyo, Japan, CC BY 2.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-35.jpg" data-portrait="img/phone-35.jpg" alt="Ka&#x27;anapali Golf Courses. Palms and ocean along the fairway."><figcaption><b>Ka&#x27;anapali Golf Courses</b><span>Ka&#x27;anapali, Maui, Hawaii, USA</span><a href="https://commons.wikimedia.org/wiki/File:Golf_course_Ka%E2%80%99anapali_Beach_Maui_Hawaii_(43922528080).jpg">dronepicr, CC BY 2.0</a></figcaption></figure>
+    </div>
+    <h3>Mainland United States</h3>
+    <div class="shots">
+      <figure class="half tall"><img loading="lazy" width="640" height="360" src="img/card-51.jpg" srcset="img/card-51.jpg 640w, img/lead-51.jpg 1200w" sizes="(max-width: 899px) 78vw, 50vw" data-portrait="img/phone-51.jpg" alt="Mount Washington Resort. Canada geese on the grass, under early snow on the mountains."><figcaption><b>Mount Washington Resort</b><span>Bretton Woods, New Hampshire, USA</span><a href="https://commons.wikimedia.org/wiki/File:Mount_Washington_Hotel_Resort_golf_course.JPG">Buddymydog1972, CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-43.jpg" data-portrait="img/phone-43.jpg" alt="The Ranch at Laguna Beach. Aerial of the nine-hole canyon course, with the Pacific beyond."><figcaption><b>The Ranch at Laguna Beach</b><span>Laguna Beach, California, USA</span><a href="https://commons.wikimedia.org/wiki/File:ResortAerialView.jpg">Ranchlb, CC BY 4.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-42.jpg" data-portrait="img/phone-42.jpg" alt="Half Moon Bay Golf Links. Green above the beach and rocky shoreline."><figcaption><b>Half Moon Bay Golf Links</b><span>Half Moon Bay, California, USA</span><a href="https://commons.wikimedia.org/wiki/File:Half_Moon_Bay_-_panoramio.jpg">Eduardo Manchon, CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-52.jpg" data-portrait="img/phone-52.jpg" alt="Rancho Mañana Golf Club. Desert 9th with Black Mountain behind."><figcaption><b>Rancho Mañana Golf Club</b><span>Cave Creek, Arizona, USA</span><a href="https://commons.wikimedia.org/wiki/File:Hole_9_Rancho_Manana.jpg">Jeff, CC BY 2.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-44.jpg" data-portrait="img/phone-44.jpg" alt="Pelican Hill Golf Club. Aerial along the Corona del Mar coastline."><figcaption><b>Pelican Hill Golf Club</b><span>Newport Coast, California, USA</span><a href="https://commons.wikimedia.org/wiki/File:Pelican_Hill_and_South_CDM_by_Don_Ramey_Logan.jpg">Don Ramey Logan, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-11.jpg" data-portrait="img/phone-11.jpg" alt="Bandon Dunes Golf Resort. Links terrain above the Pacific."><figcaption><b>Bandon Dunes Golf Resort</b><span>Bandon, Oregon, USA</span><a href="https://commons.wikimedia.org/wiki/File:Bandon_Dunes_Resort-7.jpg">Visitor7, CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-46.jpg" data-portrait="img/phone-46.jpg" alt="TPC Harding Park. Sunrise through the cypress at the first tee."><figcaption><b>TPC Harding Park</b><span>San Francisco, California, USA</span><a href="https://commons.wikimedia.org/wiki/File:TPC_Harding_Park_-_First_Tee_(15519189052).jpg">Tinou Bao from San Francisco, USA, CC BY 2.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-50.jpg" data-portrait="img/phone-50.jpg" alt="Sunriver Meadows Golf Course. Autumn reflections in the pond."><figcaption><b>Sunriver Meadows Golf Course</b><span>Sunriver, Oregon, USA</span><a href="https://commons.wikimedia.org/wiki/File:Pond_at_Sunriver_Meadows_course.jpg">Kirt Edblom from Corvallis, Oregon, United States, CC BY-SA 2.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-53.jpg" data-portrait="img/phone-53.jpg" alt="Sunset Golf Course. Aerial at golden hour."><figcaption><b>Sunset Golf Course</b><span>Middletown, Dauphin County, Pennsylvania, USA</span><a href="https://commons.wikimedia.org/wiki/File:Sunset_Golf_Course_Aerial_-_Middletown_(51146830409).jpg">formulanone, CC BY-SA 2.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-48.jpg" data-portrait="img/phone-48.jpg" alt="St. Regis Monarch Beach Golf Links. Water feature and fountains before the sea."><figcaption><b>St. Regis Monarch Beach Golf Links</b><span>Dana Point, California, USA</span><a href="https://commons.wikimedia.org/wiki/File:St._Regis_Monarch_Beach_Golf_Link_(14415546379).jpg">Prayitno / Thank you for (12 millions +) view from Los Angeles, USA, CC BY 2.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-49.jpg" data-portrait="img/phone-49.jpg" alt="Solvang Golf Course. Pond and oak-covered hills."><figcaption><b>Solvang Golf Course</b><span>Santa Ynez Valley, California, USA</span><a href="https://commons.wikimedia.org/wiki/File:Golfbane_i_Santa_Ynez_Valley.jpg">Gema98, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-41.jpg" data-portrait="img/phone-41.jpg" alt="Half Moon Bay Golf Links. Cypress and water on the San Mateo coast."><figcaption><b>Half Moon Bay Golf Links</b><span>Half Moon Bay, California, USA</span><a href="https://commons.wikimedia.org/wiki/File:Half_Moon_Bay,_CA_(San_Matteo_Coast)_-_panoramio.jpg">MARELBU, CC BY 3.0</a></figcaption></figure>
+      <figure class="quarter"><img loading="lazy" width="640" height="360" src="img/card-47.jpg" data-portrait="img/phone-47.jpg" alt="St. Regis Monarch Beach Golf Links. Fairways running down to the ocean."><figcaption><b>St. Regis Monarch Beach Golf Links</b><span>Dana Point, California, USA</span><a href="https://commons.wikimedia.org/wiki/File:St._Regis_Monarch_Beach_Golf_Links_(14596531495).jpg">Prayitno / Thank you for (12 millions +) view from Los Angeles, USA, CC BY 2.0</a></figcaption></figure>
+    </div>
+    <h3>New Zealand, Japan, Australia, Egypt, South Africa and Thailand</h3>
+    <div class="shots">
+      <figure class="half"><img loading="lazy" width="640" height="360" src="img/card-23.jpg" srcset="img/card-23.jpg 640w, img/lead-23.jpg 1200w" sizes="(max-width: 899px) 78vw, 50vw" data-portrait="img/phone-23.jpg" alt="The Hills Golf Club. Red grasses and golden hills, with Lake Hayes behind."><figcaption><b>The Hills Golf Club</b><span>Arrowtown, Otago, New Zealand</span><a href="https://commons.wikimedia.org/wiki/File:The_Hills_Golf_Course,_Queenstown,_New_Zealand_-_panoramio.jpg">Michelle Maria, CC BY 3.0</a></figcaption></figure>
+      <figure class="half"><img loading="lazy" width="640" height="360" src="img/card-17.jpg" srcset="img/card-17.jpg 640w, img/lead-17.jpg 1200w" sizes="(max-width: 899px) 78vw, 50vw" data-portrait="img/phone-17.jpg" alt="Kanucha Golf Course. Green hills running down to the bay."><figcaption><b>Kanucha Golf Course</b><span>Nago, Okinawa, Japan</span><a href="https://commons.wikimedia.org/wiki/File:Golf_course_at_Kanucha_Resort_202111_01.jpg">Kugel~commonswiki, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-27.jpg" data-portrait="img/phone-27.jpg" alt="Long Reef Golf Club. Aerial of the headland course between two beaches."><figcaption><b>Long Reef Golf Club</b><span>Collaroy, Sydney, Australia</span><a href="https://commons.wikimedia.org/wiki/File:Sydney_(AU),_Long_Reef_Beach_--_2019_--_2616.jpg">Dietmar Rabich, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-45.jpg" data-portrait="img/phone-45.jpg" alt="El Gouna Golf Club. Low sun over the lagoon and palms."><figcaption><b>El Gouna Golf Club</b><span>El Gouna, Red Sea, Egypt</span><a href="https://commons.wikimedia.org/wiki/File:Viewpoint_%E2%80%93_El_Gouna_2023-04-13_df71b7c4b3e9.jpg">Krille von Stralau, CC BY 4.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-54.jpg" data-portrait="img/phone-54.jpg" alt="Copperleaf Golf &amp; Country Estate. Central vista from the 10th tee."><figcaption><b>Copperleaf Golf &amp; Country Estate</b><span>Centurion, Gauteng, South Africa</span><a href="https://commons.wikimedia.org/wiki/File:Copperleaf_Estate_Central_Vista_from_10th_Tee.jpg">The05boy, CC BY 4.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-55.jpg" data-portrait="img/phone-55.jpg" alt="Lake Karrinyup Country Club. 8th hole with lake and gum trees."><figcaption><b>Lake Karrinyup Country Club</b><span>Perth, Western Australia, Australia</span><a href="https://commons.wikimedia.org/wiki/File:8th_Hole_Lake_Karrinyup.jpg">Lukas.j.michel, CC BY-SA 3.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-59.jpg" data-portrait="img/phone-59.jpg" alt="Golf course in Rayong. Sun through the palm fronds. Course not named by the source."><figcaption><b>Golf course in Rayong</b><span>Ban Chang, Rayong Province, Thailand</span><a href="https://commons.wikimedia.org/wiki/File:DZ6_2501_Sunny_day_on_the_green_palm_trees_blue_skies_and_a_peaceful_fairway_awaiting_the_next_shot.jpg">PattayaPatrol, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-60.jpg" data-portrait="img/phone-60.jpg" alt="Golf course in Rayong. Yellow flag on a well-kept green. Course not named by the source."><figcaption><b>Golf course in Rayong</b><span>Ban Chang, Rayong Province, Thailand</span><a href="https://commons.wikimedia.org/wiki/File:DZ6_2525_Sunny_day_on_the_green_a_yellow_flag_flutters_as_golfers_line_up_their_next_putt.jpg">PattayaPatrol, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-57.jpg" data-portrait="img/phone-57.jpg" alt="Golf course in Rayong. Raked bunker in the foreground. Course not named by the source."><figcaption><b>Golf course in Rayong</b><span>Ban Chang, Rayong Province, Thailand</span><a href="https://commons.wikimedia.org/wiki/File:DZ6_2423_A_sunlit_golf_course_with_a_neatly_raked_bunker_in_the_foreground_and_palm_trees_lining_the_fairway.jpg">PattayaPatrol, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-56.jpg" data-portrait="img/phone-56.jpg" alt="Golf course in Rayong. Flag on the green under clear skies. Course not named by the source."><figcaption><b>Golf course in Rayong</b><span>Ban Chang, Rayong Province, Thailand</span><a href="https://commons.wikimedia.org/wiki/File:DZ6_2470_Perfect_day_on_the_green_-_calm_skies_crisp_fairways_and_a_flag_waiting_for_the_next_putt.jpg">PattayaPatrol, CC BY-SA 4.0</a></figcaption></figure>
+      <figure class="third"><img loading="lazy" width="640" height="360" src="img/card-58.jpg" data-portrait="img/phone-58.jpg" alt="Golf course in Rayong. Sunlit fairway and sand bunker. Course not named by the source."><figcaption><b>Golf course in Rayong</b><span>Ban Chang, Rayong Province, Thailand</span><a href="https://commons.wikimedia.org/wiki/File:DZ6_2459_Sunlit_golf_course_fairway_with_a_sand_bunker_in_the_foreground_and_trees_under_a_clear_blue_sky.jpg">PattayaPatrol, CC BY-SA 4.0</a></figcaption></figure>
+    </div>
+    <!-- gallery:end -->
+  </div>
+</section>
 
-    <div class="panel is-on" id="tab-macos" role="tabpanel">
-      <ol class="steps">
-        <li><b>Unzip</b> somewhere permanent — <code>~/Pictures/background.golf</code> works well.</li>
+<section id="phone" class="wrap">
+  <h2>How the phone packs are cropped</h2>
+  <div class="crop">
+    <figure class="crop-from">
+      <div class="marked"><img loading="lazy" src="img/lead-23.jpg" width="1200" height="675" alt="The Hills Golf Club, with a tall rectangle marking the middle third of the photo"></div>
+      <figcaption>The Hills Golf Club, desktop pack</figcaption>
+    </figure>
+    <figure class="crop-to">
+      <img loading="lazy" src="img/phone-23.jpg" width="360" height="780" alt="The same photo cropped to the marked rectangle">
+      <figcaption>Phone pack</figcaption>
+    </figure>
+    <div class="crop-note">
+      <p>Every source photo is wider than it is tall. The iPhone and Android packs keep the middle
+        of each one at full height, so the far left and right of a wide view are missing.</p>
+      <p>If you want the whole view, take a desktop pack.</p>
+    </div>
+  </div>
+</section>
+
+<section id="setup" class="wrap split">
+  <div>
+    <h2>Setup</h2>
+    <p class="sub">Unzip the download and point your device at the images. macOS, Windows, KDE
+      Plasma and iPhone can rotate through them without extra software.</p>
+  </div>
+
+  <div class="folds" id="guides">
+    <details data-platform="macos" open>
+      <summary>Mac</summary>
+      <ol>
+        <li>Unzip the download somewhere permanent, such as <code>~/Pictures/background.golf</code>.</li>
         <li>Open <b>System Settings → Wallpaper</b>.</li>
-        <li>Scroll to the bottom and click <b>Add Folder…</b>, then choose the folder.</li>
+        <li>Scroll to the bottom, click <b>Add Folder…</b> and choose the folder.</li>
         <li>Turn on <b>Rotate every</b> and pick an interval.</li>
       </ol>
-      <p class="note">
-        <b>Keep the folder images-only.</b> If you unzipped the pack, move
-        <code>CREDITS.md</code>, <code>LICENSE</code>, <code>live-wallpaper.html</code>
-        and <code>wallpapers.js</code> elsewhere first — macOS can refuse a folder
-        containing other files. Skip this if you are using the live wallpaper, which
-        needs those last two sitting with the images.
-      </p>
-      <p class="note">
-        macOS 14 Sonoma removed the scriptable wallpaper API, so this step is manual on
-        current macOS. That is also why this project ships no install script.
-      </p>
-    </div>
+      <p>macOS can refuse a folder that contains anything other than images. Before you add it, move
+        <code>CREDITS.md</code>, <code>LICENSE</code>, <code>live-wallpaper.html</code> and
+        <code>wallpapers.js</code> somewhere else. If you plan to use the live wallpaper, leave
+        the last two where they are, because it needs them next to the images.</p>
+      <p>macOS 14 Sonoma removed the scriptable wallpaper API, so there is no install script.</p>
+    </details>
 
-    <div class="panel" id="tab-windows" role="tabpanel">
-      <ol class="steps">
-        <li><b>Unzip</b> somewhere permanent — <code>Pictures\background.golf</code> works well.</li>
+    <details data-platform="windows">
+      <summary>Windows</summary>
+      <ol>
+        <li>Unzip the download somewhere permanent, such as <code>Pictures\background.golf</code>.</li>
         <li>Open <b>Settings → Personalization → Background</b>.</li>
         <li>Set <b>Personalize your background</b> to <b>Slideshow</b>.</li>
-        <li><b>Browse</b> to the unzipped folder.</li>
+        <li>Click <b>Browse</b> and choose the unzipped folder.</li>
         <li>Pick how often to change, and set <b>Choose a fit</b> to <b>Fill</b>.</li>
       </ol>
-      <p class="note">
-        Take the <b>16:9</b> pack on Windows — it matches almost every PC monitor exactly,
-        with no cropping.
-      </p>
-    </div>
+      <p>The Windows pack is 16:9, the shape of almost every PC monitor, so most screens show the
+        whole image.</p>
+    </details>
 
-    <div class="panel" id="tab-linux" role="tabpanel">
-      <ol class="steps">
-        <li><b>KDE Plasma</b> — right-click the desktop → <b>Configure Desktop and Wallpaper</b>
-            → set type to <b>Slideshow</b> → add the folder.</li>
-        <li><b>GNOME</b> — no built-in slideshow UI. <a target="_blank" rel="noopener" href="https://peterlevi.com/variety/">Variety</a>
-            handles rotation and points straight at a folder.</li>
-        <li><b>Sway / Hyprland</b> — point <code>swaybg</code> or <code>hyprpaper</code> at the
-            folder from a shell loop.</li>
-      </ol>
-    </div>
+    <details data-platform="linux">
+      <summary>Linux</summary>
+      <dl>
+        <dt>KDE Plasma</dt>
+        <dd>Right-click the desktop, open <b>Configure Desktop and Wallpaper</b>, set the type to
+          <b>Slideshow</b> and add the folder.</dd>
+        <dt>GNOME</dt>
+        <dd>GNOME has no slideshow setting. <a href="https://peterlevi.com/variety/">Variety</a>
+          rotates wallpapers from a folder.</dd>
+        <dt>Sway and Hyprland</dt>
+        <dd>Point <code>swaybg</code> or <code>hyprpaper</code> at the folder from a shell loop.</dd>
+      </dl>
+    </details>
 
-    <div class="panel" id="tab-ios" role="tabpanel">
-      <ol class="steps">
-        <li>Tap the downloaded ZIP in the <b>Files</b> app — it unzips in place. Open the
-            folder it creates, then open <b>Wallpapers</b>.</li>
-        <li><b>Select → Select All → Share</b>, scroll past the row of apps, and choose
-            <b>Save 60 Images</b>.</li>
-        <li>In <b>Photos → Recents</b>, tap <b>Select</b> and drag across the images you
-            just saved, then <b>Add To → New Album</b>.</li>
-        <li><b>Settings → Wallpaper → Add New Wallpaper</b>.</li>
-        <li>Choose <b>Photo Shuffle</b>, pick the album, and set <b>Shuffle Frequency</b> —
-            on tap, on lock, hourly or daily.</li>
+    <details data-platform="ios">
+      <summary>iPhone</summary>
+      <ol>
+        <li>Tap the downloaded ZIP in the <b>Files</b> app to unzip it. Open the folder it creates,
+          then open <b>Wallpapers</b>.</li>
+        <li>Tap <b>Select → Select All → Share</b>, scroll past the row of apps and choose
+          <b>Save 60 Images</b>.</li>
+        <li>In <b>Photos → Recents</b>, tap <b>Select</b> and drag across the images you just saved.
+          Hold near the bottom edge and the grid keeps scrolling. Then choose
+          <b>Add To → New Album</b>.</li>
+        <li>Open <b>Settings → Wallpaper → Add New Wallpaper</b>.</li>
+        <li>Choose <b>Photo Shuffle</b>, pick the album and set <b>Shuffle Frequency</b> to on tap,
+          on lock, hourly or daily.</li>
       </ol>
-      <p class="note">
-        Drag rather than tap for both selections — hold near the bottom edge and the grid
-        keeps scrolling. The <b>Wallpapers</b> folder holds nothing but images on purpose:
-        Files hides <b>Save Images</b> the moment a selection contains anything else, so
-        <b>CREDITS.md</b> and <b>LICENSE</b> sit outside it.
-      </p>
-      <p class="note">
-        <b>Two things iOS does afterwards.</b> Your home screen becomes a blurred copy of the
-        lock screen, because wallpapers are set as a pair — tap <b>Customize</b> under the
-        home screen preview in <b>Settings → Wallpaper</b> to turn the blur off, or set it to
-        a plain colour so only the lock screen shuffles. Setting a wallpaper also resets your
-        home screen icon appearance; restore it with a long press on an empty spot →
-        <b>Edit → Customize → Clear</b>.
-      </p>
-      <p class="note">
-        Photo Shuffle needs iOS 16 or later. On older versions, set a single image with
-        <b>Settings → Wallpaper → Add New Wallpaper → Photos</b>.
-      </p>
-    </div>
+      <p>Files hides <b>Save Images</b> when the selection contains anything that isn't an image, so
+        <code>CREDITS.md</code> and <code>LICENSE</code> sit outside the <b>Wallpapers</b> folder.</p>
+      <p>iOS sets the lock screen and home screen as a pair, so your home screen becomes a blurred copy
+        of the lock screen. To turn the blur off, or to use a plain color on the home screen, tap
+        <b>Customize</b> under the home screen preview in <b>Settings → Wallpaper</b>.</p>
+      <p>Setting a wallpaper also resets the look of your home screen icons. To restore it, long-press
+        an empty spot and choose <b>Edit → Customize → Clear</b>.</p>
+      <p>Photo Shuffle needs iOS 16 or later. On older versions, set a single image in
+        <b>Settings → Wallpaper</b>.</p>
+    </details>
 
-    <div class="panel" id="tab-android" role="tabpanel">
-      <ol class="steps">
-        <li>Unzip and save the images — they're in the <b>Wallpapers</b> folder — to your
-            gallery.</li>
-        <li><b>Settings → Wallpaper &amp; style → Change wallpaper → My photos</b>
-            <span class="dim">(wording varies by manufacturer)</span>.</li>
-        <li>Pick an image and choose whether to apply it to the home screen, lock screen or both.</li>
+    <details data-platform="android">
+      <summary>Android</summary>
+      <ol>
+        <li>Unzip the download and save the images from the <b>Wallpapers</b> folder to your gallery.</li>
+        <li>Open <b>Settings → Wallpaper &amp; style → Change wallpaper → My photos</b>. The wording
+          varies by manufacturer.</li>
+        <li>Pick an image and apply it to the home screen, the lock screen or both.</li>
       </ol>
-      <p class="note">
-        Android has no built-in folder rotation. Most launchers offer it, or a wallpaper
-        changer app can point at the folder.
-      </p>
-    </div>
+      <p>Android has no built-in folder rotation. Most launchers offer it, or a wallpaper changer app
+        can use the folder.</p>
+    </details>
   </div>
 </section>
 
-<!-- ══ live ══ -->
-<section id="live" class="section section-alt">
-  <div class="wrap live-grid">
-    <div>
-      <h2>Live wallpaper</h2>
-      <p class="sub">
-        Every desktop pack includes <b>live-wallpaper.html</b> — a single page that cross-fades
-        the whole set with a slow drifting zoom. The hero at the top of this page is exactly that
-        effect.
-      </p>
+<section id="live" class="wrap split">
+  <div>
+    <h2>Live wallpaper</h2>
+    <p class="sub">The Mac, Windows and Linux packs include <code>live-wallpaper.html</code>, a page that
+      fades through the whole set with a slow zoom. The preview shows the same effect, sped up.</p>
 
-      <h3>macOS — Plash</h3>
-      <ol class="steps">
-        <li>Install <a target="_blank" rel="noopener" href="https://sindresorhus.com/plash">Plash</a> (free, App Store).</li>
-        <li>Plash menu → <b>Open URL…</b> → <b>Choose File…</b></li>
-        <li>Pick <code>live-wallpaper.html</code> from the unzipped pack.</li>
-      </ol>
-
-      <h3>Windows — Lively Wallpaper</h3>
-      <ol class="steps">
-        <li>Install <a target="_blank" rel="noopener" href="https://github.com/rocksdanister/lively">Lively Wallpaper</a>
-            (free, Microsoft Store).</li>
-        <li><b>Add Wallpaper</b> → <b>Browse</b> → select <code>live-wallpaper.html</code>.</li>
-      </ol>
-
-      <p class="note">
-        <b>Leave it where it is.</b> <code>live-wallpaper.html</code> and
-        <code>wallpapers.js</code> have to stay in the same folder as the images. Both apps
-        give the page access to its own folder and nothing else, so a copy moved out on its
-        own has no photographs to show.
-      </p>
-      <p class="note">
-        <b>Battery:</b> an always-animating desktop keeps the GPU awake. The default drift is
-        deliberately slow, and both apps pause it when a window covers the desktop.
-      </p>
-      <p class="note">
-        <b>Tune it</b> by adding options to the file path:
-        <code>index.html?duration=45&amp;fade=3&amp;zoom=1.05</code> — seconds per image,
-        cross-fade length, and how far it pushes in. Add <code>shuffle=0</code> to keep
-        the set in order.
-      </p>
-    </div>
-
-    <aside class="live-demo">
-      <div class="frame">
-        <div class="frame-bar"><i></i><i></i><i></i></div>
-        <div class="frame-screen" id="demoStage">
-          <div class="hero-layer"><img alt=""></div>
-          <div class="hero-layer"><img alt=""></div>
-        </div>
-      </div>
-      <p class="frame-cap">Live preview — the same page that ships in every pack</p>
-    </aside>
-  </div>
-</section>
-
-<!-- ══ gallery ══ -->
-<section id="gallery" class="section">
-  <div class="wrap">
-    <h2>A few of the sixty</h2>
-    <p class="sub" id="gallerySub">Each wallpaper carries its course, photographer and license quietly in the corner.</p>
-    <div class="grid" id="galleryGrid">
-      <figure><img loading="lazy" src="img/card-20.jpg" data-portrait="img/phone-20.jpg" alt="Old Head Golf Links"><figcaption><b>Old Head Golf Links</b><span>County Cork, Ireland</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-25.jpg" data-portrait="img/phone-25.jpg" alt="Vestmannaeyjar Golf Club"><figcaption><b>Vestmannaeyjar Golf Club</b><span>Heimaey, Iceland</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-06.jpg" data-portrait="img/phone-06.jpg" alt="Lofoten Links"><figcaption><b>Lofoten Links</b><span>Lofoten Islands, Norway</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-08.jpg" data-portrait="img/phone-08.jpg" alt="Ballybunion Golf Club"><figcaption><b>Ballybunion Golf Club</b><span>County Kerry, Ireland</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-01.jpg" data-portrait="img/phone-01.jpg" alt="Banff Springs Golf Course"><figcaption><b>Banff Springs Golf Course</b><span>Alberta, Canada</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-32.jpg" data-portrait="img/phone-32.jpg" alt="Banff Springs Golf Course"><figcaption><b>Banff Springs Golf Course</b><span>Alberta, Canada</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-11.jpg" data-portrait="img/phone-11.jpg" alt="Bandon Dunes Golf Resort"><figcaption><b>Bandon Dunes</b><span>Oregon, USA</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-38.jpg" data-portrait="img/phone-38.jpg" alt="Ko Olina Golf Club"><figcaption><b>Ko Olina Golf Club</b><span>Oahu, Hawaii</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-37.jpg" data-portrait="img/phone-37.jpg" alt="Makai Golf Club"><figcaption><b>Makai Golf Club</b><span>Kauai, Hawaii</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-39.jpg" data-portrait="img/phone-39.jpg" alt="Ala Wai Golf Course"><figcaption><b>Ala Wai Golf Course</b><span>Honolulu, Hawaii</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-44.jpg" data-portrait="img/phone-44.jpg" alt="Pelican Hill Golf Club"><figcaption><b>Pelican Hill Golf Club</b><span>California, USA</span></figcaption></figure>
-      <figure><img loading="lazy" src="img/card-46.jpg" data-portrait="img/phone-46.jpg" alt="TPC Harding Park"><figcaption><b>TPC Harding Park</b><span>San Francisco, USA</span></figcaption></figure>
+    <div class="folds">
+      <details>
+        <summary>On a Mac, with Plash</summary>
+        <ol>
+          <li>Install <a href="https://sindresorhus.com/plash">Plash</a>, free on the App Store.</li>
+          <li>In the Plash menu, choose <b>Open URL…</b> and then <b>Choose File…</b>.</li>
+          <li>Pick <code>live-wallpaper.html</code> from the unzipped pack.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>On Windows, with Lively Wallpaper</summary>
+        <ol>
+          <li>Install <a href="https://github.com/rocksdanister/lively">Lively Wallpaper</a>, free on
+            the Microsoft Store.</li>
+          <li>Choose <b>Add Wallpaper → Browse</b> and select <code>live-wallpaper.html</code>.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Files, battery and timing</summary>
+        <p>Keep <code>live-wallpaper.html</code> and <code>wallpapers.js</code> in the same folder as the
+          images. Plash and Lively only let the page read its own folder, so a copy moved elsewhere
+          has no photos to show.</p>
+        <p>An animated desktop keeps the GPU awake. The zoom is slow by default, and both apps pause
+          it when a window covers the desktop.</p>
+        <p>To change the timing, add options to the file path:
+          <code>live-wallpaper.html?duration=45&amp;fade=3&amp;zoom=1.05</code> sets the seconds per image,
+          the length of the fade and how far it zooms in. Add <code>shuffle=0</code> to keep the
+          photos in order.</p>
+      </details>
     </div>
   </div>
-</section>
 
-<!-- ══ phone ══ -->
-<section id="phone" class="section section-alt">
-  <div class="wrap">
-    <h2>On your phone too</h2>
-    <p class="sub">Separate packs for iPhone and Android, cropped to portrait.</p>
-
-    <div class="phones">
-      <figure class="phone">
-        <span class="phone-screen"><img loading="lazy" src="img/phone-20.jpg" alt="Old Head Golf Links"></span>
-        <figcaption>Old Head Golf Links</figcaption>
-      </figure>
-      <figure class="phone">
-        <span class="phone-screen"><img loading="lazy" src="img/phone-13.jpg" alt="Turnberry, Ailsa Course"></span>
-        <figcaption>Turnberry, Ailsa</figcaption>
-      </figure>
-      <figure class="phone">
-        <span class="phone-screen"><img loading="lazy" src="img/phone-33.jpg" alt="Banff Springs Golf Course"></span>
-        <figcaption>Banff Springs</figcaption>
-      </figure>
-      <figure class="phone">
-        <span class="phone-screen"><img loading="lazy" src="img/phone-38.jpg" alt="Ko Olina Golf Club"></span>
-        <figcaption>Ko Olina</figcaption>
-      </figure>
-      <figure class="phone">
-        <span class="phone-screen"><img loading="lazy" src="img/phone-25.jpg" alt="Vestmannaeyjar Golf Club"></span>
-        <figcaption>Vestmannaeyjar</figcaption>
-      </figure>
+  <figure class="live">
+    <div class="stage" id="stage">
+      <div class="layer visible"><img loading="lazy" src="img/lead-51.jpg" alt=""></div>
+      <div class="layer"><img alt=""></div>
+      <figcaption><b>Mount Washington Resort</b><span>Buddymydog1972, CC BY-SA 3.0</span></figcaption>
     </div>
-
-    <p class="note">
-      <b>These are cropped, not the same photo.</b> Every source photograph is landscape, so the
-      phone packs take the middle of the frame — dramatic and full-bleed, but the far edges of a
-      wide panorama are not in it. Want the whole composition? Take a desktop pack.
-    </p>
-  </div>
+    <button type="button" id="pause" hidden>Pause the preview</button>
+  </figure>
 </section>
 
-<!-- ══ licensing ══ -->
-<section class="section">
-  <div class="wrap narrow">
-    <h2>About the photographs</h2>
-    <p>
-      Every image comes from <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/">Wikimedia Commons</a> under a
-      free Creative Commons license, and every photographer is credited — in the corner of the
-      image itself, and in full in <b>CREDITS.md</b>, which ships inside each download.
-    </p>
-    <p class="callout">
-      <b>None of these photographs are public domain.</b> All 60 require attribution: 38 are
-      CC BY-SA, which additionally requires that adaptations be shared alike. Using them as your
-      desktop asks nothing of you. Redistributing or remixing them means keeping the credit and
-      honouring each image's license.
-    </p>
-    <p>
-      The wallpapers are cropped to fit common screen shapes and have a credit composited into the
-      corner. Nothing else is altered — no colour grading, no retouching. The build scripts are
-      MIT licensed; that covers the code only, never the photographs.
-    </p>
+<section id="license" class="wrap split">
+  <h2>Photo credits and licenses</h2>
+  <div class="prose">
+    <p>Every photo comes from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> under a
+      Creative Commons license. The photographer is credited on the image itself and in
+      <code>CREDITS.md</code>, which is in every download.</p>
+    <p>None of the photos are public domain, and all 60 require attribution. 22 are CC BY. The other 38
+      are CC BY-SA, which also requires you to share adaptations under the same license. Using
+      a photo as your own wallpaper asks nothing of you. If you redistribute or remix one, keep the
+      credit and follow that photo's license.</p>
+    <p>The photos are cropped and resized to fit common screens, and a credit is added in the corner.
+      The colors are untouched and nothing is retouched. The build scripts are MIT licensed. The MIT
+      license covers the code and does not cover the photos.</p>
   </div>
 </section>
 
 </main>
 
-<footer class="footer">
-  <div class="wrap footer-in">
-    <div>
-      <b class="mark-sm">background<span>.golf</span></b>
-      <p>Photographs by their respective photographers, via Wikimedia Commons.
-         Built by <a target="_blank" rel="noopener" href="https://x.com/bobbyg603">@bobbyg603</a>.</p>
-    </div>
-    <nav class="footer-links">
-      <a target="_blank" rel="noopener" href="https://github.com/bobbyg603/background-golf">GitHub</a>
-      <a target="_blank" rel="noopener" href="https://x.com/bobbyg603">X</a>
-      <a target="_blank" rel="noopener" href="https://github.com/bobbyg603/background-golf/releases/latest">Download</a>
+<footer>
+  <div class="wrap">
+    <p>Made by <a href="https://x.com/bobbyg603">@bobbyg603</a>. Photos by the credited photographers,
+      via Wikimedia Commons.</p>
+    <nav aria-label="Links">
+      <a href="https://github.com/bobbyg603/background-golf">GitHub</a>
+      <a href="https://github.com/bobbyg603/background-golf/releases/latest">All downloads</a>
     </nav>
   </div>
 </footer>
