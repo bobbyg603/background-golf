@@ -231,6 +231,10 @@ TARGETS = {
 }
 ```
 
+Wallpaper file names are plain ASCII (`29 Skafto Golfklubb.jpg`), because Windows may garble
+accents when it unzips a pack. Everywhere else a course keeps its accents. `wallpaper_name` in
+`scripts/render.py` does this.
+
 Because rendering always starts from the untouched originals, restyling is lossless —
 nothing is ever re-encoded from an already-compressed wallpaper.
 

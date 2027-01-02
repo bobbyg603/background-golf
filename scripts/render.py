@@ -22,7 +22,7 @@ stays in the picture. It is where the middle of the crop sits across the photo:
 0 is the left edge, 1 the right edge, and 0.5 (the default) the middle. The
 desktop sizes ignore it and always crop from the middle.
 """
-import glob, json, math, os, re, sys
+import glob, json, math, os, re, sys, unicodedata
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,6 +44,13 @@ STYLES = {
     "landscape": {"course": 0.0098, "credit": 0.0064, "margin": 0.023, "bottom": 0.023},
     "portrait":  {"course": 0.0300, "credit": 0.0200, "margin": 0.060, "bottom": 0.090},
 }
+
+# Letters and punctuation that don't come apart into an ASCII character and an accent.
+ASCII_SPELLINGS = str.maketrans({
+    "Æ": "AE", "æ": "ae", "Œ": "OE", "œ": "oe", "Ø": "O", "ø": "o", "Ł": "L", "ł": "l",
+    "Đ": "D", "đ": "d", "Ð": "D", "ð": "d", "Þ": "Th", "þ": "th", "ß": "ss", "ı": "i",
+    "‘": "'", "’": "'", "–": "-", "—": "-",
+})
 
 COURSE_ALPHA = 235
 CREDIT_ALPHA = 158
@@ -108,6 +115,27 @@ def crop_left(image_width, width, focus=0.5):
     return min(max(left, 0), image_width - width)
 
 
+def wallpaper_name(row):
+    """
+    File name of a rendered wallpaper: "15 Golf d'Etretat.jpg".
+
+    Plain ASCII, because the release ZIPs don't mark names as UTF-8 and Windows may
+    garble accents. Only the file name changes; the course keeps its accents elsewhere.
+    """
+    course = re.sub(r"[/:]", "-", row["course"]).translate(ASCII_SPELLINGS)
+    plain = "".join(c for c in unicodedata.normalize("NFD", course) if not unicodedata.combining(c))
+    if not plain.isascii():
+        raise ValueError(f"No ASCII file name for {row['course']!r}. Add its letters to ASCII_SPELLINGS.")
+    return f"{row['number']:02d} {plain}.jpg"
+
+
+def remove_older_names(outdir, number, name):
+    """Delete this photo's renders under other names, so a pack never holds it twice."""
+    for path in glob.glob(os.path.join(outdir, f"{number:02d} *.jpg")):
+        if os.path.basename(path) != name:
+            os.remove(path)
+
+
 def main():
     wanted = sys.argv[1:] or list(TARGETS)
     rows = {r["number"]: r for r in CREDITS}
@@ -139,9 +167,10 @@ def main():
             l, t = crop_left(im.width, W, focus), (im.height - H) // 2
             im = im.crop((l, t, l + W, t + H))
             im = draw_credit(im, r["course"], r["photographer"], r["license"], style)
-            safe = re.sub(r"[/:]", "-", r["course"])
-            im.save(os.path.join(outdir, f"{n:02d} {safe}.jpg"),
+            filename = wallpaper_name(r)
+            im.save(os.path.join(outdir, filename),
                     "JPEG", quality=92, optimize=True, progressive=True)
+            remove_older_names(outdir, n, filename)
             count += 1
         print(f"{name:8s} {count:3d} rendered at {W}×{H} -> wallpapers/{name}/")
 
