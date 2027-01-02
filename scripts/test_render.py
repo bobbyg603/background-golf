@@ -144,6 +144,17 @@ class FileNames(unittest.TestCase):
 
 
 class Website(unittest.TestCase):
+    def test_a_missing_phone_render_is_an_error(self):
+        # A phone preview made from the 16:9 version would be cropped tighter than the phone pack.
+        with tempfile.TemporaryDirectory() as tmp:
+            desktop, phone = os.path.join(tmp, "16x9"), os.path.join(tmp, "ios")
+            os.mkdir(desktop)
+            os.mkdir(phone)
+            Image.new("RGB", (64, 36)).save(os.path.join(desktop, "01 Test.jpg"))
+            with mock.patch.multiple(site, SRC=desktop, SRC_IOS=phone, OUT=tmp), \
+                    self.assertRaisesRegex(SystemExit, "Missing photo 01"):
+                site.make_images([1])
+
     def test_marked_rectangle_matches_the_crop(self):
         row = {"original_resolution": "1600x900"}
         width = 100 * (900 * 1290 / 2796) / 1600
